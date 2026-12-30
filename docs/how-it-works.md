@@ -8,7 +8,8 @@
 | 2. Filter | Drop jobs that break a hard rule | Script | Tested |
 | 3. Score | Rate each posting, then rank by weighted score | AI rates, script does the math | Tested |
 | 4. Sort | Assign AUTO, READY, or SKIP | Script | Tested on sample data |
-| 5. Tailor | Draft a resume version from real experience only | AI drafts, person edits | Planned |
+| 5. Review | Grade the resume against the posting and quote the proof | Script | Tested |
+| 5b. Tailor | Show which lines to move up and what's missing | Script suggests, person edits | Tested |
 | 6. Apply | AUTO jobs go out under rules I approved. I submit READY jobs | Agent and person | Planned |
 | 7. Track | Log each job's score, lane, and status in a private sheet | AI and person | Set up |
 
@@ -50,3 +51,18 @@ Hard rules run first: posting age, clearance, engineering roles, location, and m
 Change the job titles and locations in `search.example.json` and the rules in `rubric.example.json`. Ready-made settings cover IT, sales, marketing, finance, HR, and health care. I haven't tested other fields yet.
 
 [Back to the main page](../README.md)
+
+## How the resume grade works
+
+[`resume_match.py`](../resume_match.py) splits a posting into what's required, what's nice to have, and what you'd do. It looks for each line on the resume and quotes the best match.
+
+| Part | Weight |
+|---|---|
+| What they require | 50 |
+| What you'd do | 25 |
+| Your past roles | 15 |
+| Nice to have | 10 |
+
+A is 80 and up, B is 65, C is 50, and anything lower is D. A missing clearance keeps the grade at 49 or below. A missing license, or far fewer years than they ask for, keeps it at 59 or below. Lines a resume can't show, like "team player," don't count.
+
+**Limits:** it compares words, so it can miss something said another way. It works best in English. An employer may see it differently, so use it as a guide.

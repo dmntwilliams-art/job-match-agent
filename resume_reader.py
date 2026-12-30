@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import zipfile
+from datetime import date
 
 from experience_match import SKILLS, plain
 
@@ -33,6 +34,7 @@ def docx_text(data):
         parts = [n for n in z.namelist() if re.match(r"word/(document|header\d*|footer\d*)\.xml$", n)]
         xml = "\n".join(z.read(n).decode("utf-8", "ignore") for n in parts)
     xml = re.sub(r"<w:(?:tab|br)\b[^>]*/>", " ", xml)
+    xml = re.sub(r"<w:p\b[^>]*>(?=<w:pPr>(?:(?!</w:pPr>).)*<w:numPr>)", "\u2022 ", xml, flags=re.S)  # Keep list items marked.
     return plain(re.sub(r"</w:p>", "\n", xml).replace("<w:", "<").replace("</w:", "</"))
 
 
@@ -55,6 +57,27 @@ def read(name, data):
     if len(text.split()) < 20:
         raise ValueError("There's no readable text in that file. It may be a scanned picture.")
     return text
+
+
+RANGE = re.compile(r"\b((?:19|20)\d\d)\s*(?:-|\u2013|\u2014|to)\s*(?:[A-Z][a-z]{2,8}\.?\s+)?((?:19|20)\d\d|present|current|now)\b", re.I)
+
+
+def years_on(text, today=None):
+    """Years the resume states. If it doesn't say, add up the date ranges of the jobs, counting overlaps once."""
+    flat = re.sub(r"\s+", " ", text)
+    stated = [int(next(g for g in m.groups() if g)) for m in STATED_YEARS.finditer(flat)]
+    stated = [y for y in stated if 0 < y <= 45]
+    if stated:
+        return max(stated)
+    now, spans = today or date.today().year, set()
+    for line in text.splitlines():
+        if re.search(r"bachelor|master|associate|diploma|degree|university|college|school|ged\b", line, re.I):
+            continue
+        for a, b in RANGE.findall(line):
+            end = int(b) if b.isdigit() else now
+            if 1960 < int(a) <= end <= now:
+                spans.update(range(int(a), end))
+    return len(spans) or None
 
 
 def summarize(text):

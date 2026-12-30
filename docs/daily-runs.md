@@ -8,7 +8,7 @@ A scheduled task runs this project every weekday morning. It started on December
 4. It adds one row to the [run log](../RUN_LOG.md). The row has counts only, never job titles, employers, or applications.
 5. It reads new feedback and reports it. A person decides what to change.
 
-The form and pay tests (`test_form.py` and `test_pay.py`) also run each weekday. [`privacy_check.py`](../privacy_check.py) runs when the demo's code changes.
+The form, pay, and resume review tests (`test_form.py`, `test_pay.py`, and `test_match.py`) also run each weekday. [`privacy_check.py`](../privacy_check.py) runs when the demo's code changes.
 
 If something fails, the run finds the cause and tries again, up to 3 times. It can fix a small bug if every test and the privacy check pass, and it notes the change in the [project log](../PROJECT_LOG.md).
 

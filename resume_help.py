@@ -4,7 +4,8 @@ It sorts and quotes the person's own lines. It doesn't write new claims for them
 """
 import re
 
-from experience_match import SKILLS, posting_text
+import resume_match
+from experience_match import SKILLS, posting_text, raw_posting
 
 ASKS = re.compile(r"experience|knowledge|degree|bachelor|clearance|certif|ability to|proficien|familiar|understanding", re.I)
 
@@ -45,7 +46,11 @@ def plan(resume_text, job):
         if hits:
             ranked.append((-len(hits), order, line, hits))
     ranked.sort()
+    post, me = resume_match.read_posting(raw_posting(job)), resume_match.read_resume(resume_text)
     return {
+        "post": post, "years": me["years"],
+        "review": resume_match.grade(post, me, job["title"]),
+        "check": resume_match.resume_check(resume_text, me),
         "readable": bool(posting.strip()),
         "lead_with": [(line, hits) for _, _, line, hits in ranked[:6]],
         "have": sorted(wanted & mine),

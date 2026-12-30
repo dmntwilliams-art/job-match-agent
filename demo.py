@@ -10,6 +10,7 @@ import find_jobs as feeds
 import form_help
 import personal_search
 import resume_help
+import resume_match
 import resume_reader
 
 FIELDS = {
@@ -344,6 +345,74 @@ def show_results(more=False):
     ))
 
 
+LETTERS = {"A": ("#00705f", "Strong fit. Apply with confidence."), "B": ("#0b57d0", "Good fit. A few changes could make it stronger."),
+           "C": ("#8a5a00", "Worth a try. Tailor your resume first."), "D": ("#a5324f", "A stretch right now. Look at what's missing before you decide.")}
+PARTS = {"must": "What they require", "duty": "What you'd do", "role": "Your past roles", "nice": "Nice to have"}
+CAPS = {"clearance": "a clearance I don't see on your resume", "years": "a lot more years than you have", "license": "a license or certification I don't see on your resume"}
+WHY = {
+    "degree": "Your degree covers this.", "degree_equal": "They accept experience in place of a degree.", "degree_going": "Your degree is still in progress.", "degree_no": "I don't see this degree.",
+    "clearance": "Your clearance covers this.", "clearance_later": "They may help you get it later.", "clearance_no": "I don't see this clearance.",
+    "license": "Your license covers this.", "license_no": "I don't see this license.", "years_unknown": "Your resume doesn't say how many years you have.",
+}
+PERKS = {"health": "health insurance", "retire": "a retirement plan", "timeoff": "paid time off", "parent": "family leave", "tuition": "help with school costs", "training": "training on the job",
+         "bonus": "bonuses", "equity": "a share in the company", "flex": "a flexible schedule", "growth": "room to grow"}
+CHECKS = {
+    "contact": ("Your email and phone are easy to find.", "I couldn't find both an email and a phone number."),
+    "sections": ("It has clear sections.", "Add clear headings, like Experience, Education, and Skills."),
+    "numbers": ("You use numbers to show your results.", "Few lines have numbers. How many people, calls, or sales?"),
+    "weak": ("Your lines start with strong action words.", "{n} lines start weakly, like \"Responsible for.\" Start with what you did."),
+    "long": ("Your lines are a good length.", "{n} lines are very long. Aim for two lines or less."),
+    "length": ("The length is about right.", "It has {n} words. Most good resumes have 200 to 1,000."),
+    "dates": ("Your jobs have dates.", "Add dates to your jobs."),
+}
+
+
+def and_list(items):
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + (", and " if len(items) > 2 else " and ") + items[-1]
+
+
+def summary(job, post):
+    """Three short lines about the job, built only from what the posting says."""
+    lines = [f"{job['company']} is hiring for {job['title'].strip()}."]
+    duties = resume_match.short_duties(post["duty"], 2)
+    if duties:
+        lines.append("You'd spend your time on work like this: " + "; ".join(d if re.match(r"[A-Z]{2}", d) else d[0].lower() + d[1:] for d in duties) + ".")
+    good = (["they tell you the pay up front"] if job.get("pay") else []) + [PERKS[k] for k in post["perks"]]
+    if good:
+        lines.append(f"What's good about it: {and_list(good[:4])}.")
+    return lines
+
+
+def review(found):
+    """The grade, then each line of the job next to the line on the resume that answers it."""
+    g = found["review"]
+    if g["score"] is None:
+        return "<p>I couldn't read this posting closely enough to grade it.</p>"
+    color, words = LETTERS[g["letter"]]
+    out = (f"<p><span style='display:inline-block;background:{color};color:#fff;border-radius:14px;padding:6px 18px;font-size:32px;font-weight:700'>{g['letter']}</span> "
+           f"&nbsp;<b>{g['score']} out of 100.</b> {words}</p>")
+    if g["cap"]:
+        out += f"<p>The grade is held down because they ask for {CAPS[g['cap']]}.</p>"
+    out += "<table>" + "".join(
+        f"<tr><td>{PARTS[k]}</td><td><div style='width:180px;background:#8884;border-radius:6px'><div style='width:{v}%;background:{color};height:12px;border-radius:6px'></div></div></td><td>{v}%</td></tr>"
+        for k, v in g["parts"].items()) + "</table>"
+    rows = g["must"] + g["duty"] + g["nice"]
+    for status, title, most in (("met", "You have this", 8), ("partly", "You're close", 6), ("missing", "I didn't find this", 8), ("ask", "Be ready to talk about", 5)):
+        here = [x for x in rows if x["status"] == status]
+        if not here:
+            continue
+        out += f"<h4>{title} ({len(here)})</h4><ul style='max-width:900px'>"
+        for x in here[:most]:
+            why = WHY.get(x["why"], "")
+            if x["why"] in ("years", "years_no") and found["years"]:
+                why = f"You have {found['years']} years. They ask for {x['asked']}." if x.get("asked") else ""
+            if x.get("lack") and status != "met":
+                why += f" Not on your resume: {', '.join(x['lack'][:6])}."
+            out += f"<li>{e(x['text'])}" + (f"<br><small><b>On your resume:</b> {e(x['proof'][:260])}</small>" if x["proof"] else "") + (f"<br><small>{e(why.strip())}</small>" if why and status != "ask" else "") + "</li>"
+        out += "</ul>" + (f"<p><small>And {len(here) - most} more.</small></p>" if len(here) > most else "")
+    return out
+
+
 def resume_for_job(number):
     """Step 2."""
     jobs = session["jobs"]
@@ -367,12 +436,14 @@ def resume_for_job(number):
     lead = [f"{e(line)}<br><small>Shows: {e(', '.join(hits))}</small>" for line, hits in found["lead_with"]]
     return display(HTML(
         f"<h3>{e(job['title'].strip())} at {e(job['company'])}</h3>"
-        "<h4>1. Move these lines closer to the top</h4><p>They're already on your resume and fit this job best.</p>"
+        + "".join(f"<p>{e(x)}</p>" for x in summary(job, found["post"]))
+        + "<h3>How your resume fits</h3>" + review(found)
+        + "<h3>Tailor your resume</h3><h4>1. Move these lines closer to the top</h4><p>They're already on your resume and fit this job best.</p>"
         + items(lead, "None of your lines mention the skills I found in this posting.")
         + "<h4>2. They want these, and I didn't see them on your resume</h4><p>Add one only if you've really done it.</p>"
         + f"<p>{e(', '.join(found['missing'])) or 'Nothing found.'}</p>"
-        + "<h4>3. What the job asks for</h4>"
-        + items([e(x) for x in found["asks"]], "I couldn't find a clear list. Read the posting.")
+        + "<h4>3. Your resume in general</h4>"
+        + items([("&#10003; " if ok else "&#9888; ") + e(CHECKS[k][not ok].format(n=n)) for k, ok, n in found["check"]], "")
         + "<h4>4. Want help rewriting it?</h4><p>Copy everything in this box into an AI tool you trust, then paste your "
         "resume after it. Take out your phone, email, and address first, because that company's privacy rules apply.</p>"
         f"<textarea readonly rows='12' style='width:100%;max-width:900px'>{e(resume_help.prompt(job, found))}</textarea>"

@@ -55,12 +55,20 @@ SKILLS = compiled({name: p for group in reversed(GROUPS.values()) for name, p in
 SKILL_SETS = {group: set(patterns) for group, patterns in GROUPS.items()}
 YEARS = re.compile(r"\b(\d{1,2})\s*(?:\+|\(\d+\)|or more|plus)?\s*(?:(?:-|–|—|to)\s*(\d{1,2})\s*\+?\s*)?(?:years?|yrs?)\b", re.I)
 _texts = {}
+_raw = {}
 
 
 def plain(text):
     text = html.unescape(html.unescape(text or ""))
     text = re.sub(r"</(p|li|h\d|div)>|<br\s*/?>", "\n", text)
     return re.sub(r"[ \t\xa0]+", " ", re.sub(r"<[^>]+>", " ", text))
+
+
+def raw_posting(job):
+    """The posting with its headings and bullets still marked, which the resume review needs."""
+    if not job.get("text"):
+        posting_text(job)
+    return job.get("text") or _raw.get(job["url"], "")
 
 
 def posting_text(job):
@@ -74,6 +82,7 @@ def posting_text(job):
         raw = d.get("content") or "\n".join(
             s.get("text") or "" for s in ((d.get("jobAd") or {}).get("sections") or {}).values()
         )
+        _raw[job["url"]] = raw
         _texts[job["url"]] = plain(raw)
     return _texts.get(job["url"], "")
 

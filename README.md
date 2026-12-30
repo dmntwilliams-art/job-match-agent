@@ -14,7 +14,7 @@ Job searching means checking dozens of career pages and reading old posts that d
 2. In **Step 1**, check **Use_my_resume** at the top if you want to see how well each job fits you. Then start typing a job, like "accounting" or "help desk," or pick one from the list. You can add more than one job and more than one state.
 3. Press the play button (the circle with a triangle). Your jobs show up in a minute or two.
 
-Found one you like? **Step 2** shows how to point your resume at it. It uses only what's already there and never makes up experience.
+Found one you like? **Step 2** sums up the job, then grades your resume against it from A to D. You see what they ask for next to the line on your resume that answers it, what's missing, and which lines to move up. It uses only what's already there and never makes up experience.
 
 Want more control? **More options** covers entry-level jobs, part-time or contract work, lowest pay, skills, years, clearance, posting age, and showing only new jobs. Job titles also take [searches like `(soc OR cyber*) AND analy*`](docs/search-tips.md).
 
@@ -41,7 +41,9 @@ If a site's rules are unknown, the job goes to READY, never AUTO. No site has be
 | Find, filter, and score | Tested on live jobs |
 | Sort | Tested on sample data |
 | Track | Set up in a private sheet |
-| Tailor resumes and apply | Planned |
+| Grade a resume against a job, line by line | Tested on made-up resumes and live postings |
+| Tailor a resume | Shows what to move up and what's missing. The person edits |
+| Apply | Planned |
 
 [Scoring, safeguards, and known limits](docs/how-it-works.md)
 

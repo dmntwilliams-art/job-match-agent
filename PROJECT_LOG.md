@@ -249,3 +249,11 @@
 - The job box starts blank, so nobody searches cybersecurity by accident.
 - Half-typed jobs work. "surg" finds surgeon, surgical, and surgery.
 - Fixed "teach," which was being read as "tech" and showing computer support jobs.
+
+## 2026-12-30: Full resume review
+
+- Step 2 now sums up the job in a few lines and grades the whole resume against the posting, A to D. Before, it only compared skills.
+- Each requirement shows as "You have this," "You're close," or "I didn't find this," with the exact line from the resume.
+- It also checks the resume itself: contact details, sections, numbers, weak openings, length, and dates.
+- Jobs in other countries stay out of the results, even when the posting says "Vilnius; Remote" or pays in euros. Dozens had been getting through.
+- Added `test_match.py`, which checks the grades, the quotes, and the places. It needs no internet.

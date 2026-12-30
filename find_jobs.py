@@ -174,6 +174,14 @@ def matches(job, search):
         if places and not named and any(any_of(search["location_never"], p) for p in re.split(r"[;\u2022]", places)):
             return False
         places = "; ".join(p.strip() for p in kept)
+    in_us = any_of(search["location_keep"], job["location"])
+    if not in_us and search.get("no_place_words"):
+        # "Vilnius; Remote" names a place that isn't in the U.S. "Remote" alone doesn't, so it stays.
+        if re.search(r"[^\W\d_]{3}", re.sub(search["no_place_words"], " ", job["location"], flags=re.I)):
+            return False
+        # Pay in euros or Canadian dollars gives it away too.
+        if re.search(search["other_money"], job.get("pay") or ""):
+            return False
     if search.get("check_title_for_place"):
         places += "; " + job["title"]
 
