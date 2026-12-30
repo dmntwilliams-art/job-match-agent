@@ -34,6 +34,7 @@ These tools can make scans public. That's fine for this link, but don't paste pr
 Everything it runs is public:
 
 - [try_it.ipynb](../try_it.ipynb): the page you use
+- [demo.py](../demo.py): what each box does when you press play
 - [personal_search.py](../personal_search.py) and [find_jobs.py](../find_jobs.py): find the jobs
 - [word_search.py](../word_search.py): understands searches like `cyber* NOT manager`
 - [experience_match.py](../experience_match.py): compares postings with what you type
@@ -46,14 +47,14 @@ In Colab, click **Show code** to see it before you press play.
 
 - **Reads** public job listings from five hiring systems: Greenhouse, Lever, Ashby, Workable, and SmartRecruiters.
 - **Doesn't ask** for your name, email, password, or payment.
-- **Resume is optional.** If you check `use_my_resume`, your file is read in your own Google session for skills and stated years. The uploaded copy is deleted right after, and what it found is forgotten when the session ends or you uncheck the box. [More on privacy](privacy.md).
+- **Resume is optional.** If you check **Use_my_resume**, your file is read in your own Google session for skills and stated years. The uploaded copy is deleted right after, and what it found is forgotten when the session ends or you uncheck the box. [More on privacy](privacy.md).
 - **Doesn't send** what you type or upload to me or to employers.
 - **Doesn't apply** to anything.
 
 ## Two Google messages you may see
 
 - **"This notebook was not authored by Google."** That's normal for any notebook from GitHub. It's Google telling you to check the source first.
-- **A request to access your Drive.** This only happens if you check `remember_between_visits`. Google's permission covers your Drive files, not one folder, but this code only reads and writes one file: `job-match-agent/seen_jobs.json`. Leave the box unchecked and it never asks.
+- **A request to access your Drive.** This only happens if you check **Remember_jobs_I_have_seen**. Google's permission covers your Drive files, not one folder, but this code only reads and writes one file: `job-match-agent/seen_jobs.json`. Leave the box unchecked and it never asks.
 
 Your job links open the employer's own hiring page. Before you apply anywhere, confirm the job is also on the company's website. Real employers don't ask for payment or bank details to apply.
 

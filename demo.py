@@ -1,0 +1,264 @@
+"""The screens behind try_it.ipynb. Each box in the notebook calls one function here."""
+import html
+import os
+import re
+
+from IPython.display import HTML, display
+
+import experience_match
+import personal_search
+import resume_help
+import resume_reader
+
+FIELDS = {
+    "Cybersecurity": "cybersecurity",
+    "Penetration testing": "penetration-testing",
+    "Software engineering": "software-engineering",
+    "Cloud and DevOps": "cloud-devops",
+    "Architecture": "architecture",
+    "Data and AI": "data-ai",
+    "IT support and networking": "it-support-networking",
+}
+MOST = 150  # Reading more postings than this at once takes too long.
+COLORS = {"Strong": "#1a7f37", "Possible": "#8a5a00", "Stretch": "#5f6368"}
+ORDER = {"Strong": 0, "Possible": 1, "Stretch": 2, "Couldn't read": 3}
+DRIVE_FILE = "/content/drive/MyDrive/job-match-agent/seen_jobs.json"
+# The choices in "More options," and what they mean if someone skips that box.
+DEFAULTS = {
+    "skip_words": "", "level": "Any level", "posted": "14 days", "skills": "", "years": "",
+    "clearance": "Prefer not to say", "show": "Strong and possible", "only_new": False, "remember": False,
+}
+STYLE = """<style>
+.jobs{border-collapse:collapse}.jobs td,.jobs th{text-align:left!important;vertical-align:top;padding:10px;max-width:420px}
+.jobs tr{border-bottom:1px solid rgba(128,128,128,.35)}.jobs details div{margin-top:4px}.jobs summary{cursor:pointer}
+@media(max-width:640px){.jobs tr,.jobs td{display:block;max-width:none}.jobs th{display:none}.jobs td{padding:3px 0}.jobs tr{padding:12px 0}}
+</style>"""
+e = html.escape
+session = {}
+
+
+def reset():
+    session.clear()
+    session.update(basics=None, options=dict(DEFAULTS), resume=None, jobs=[], seen=experience_match.SeenJobs())
+
+
+reset()
+
+
+def pick_file(use):
+    """Show the upload button. Returns None, with a plain message, if it doesn't work out."""
+    try:
+        from google.colab import files
+    except ImportError:
+        print("Adding a resume only works in Google Colab.")
+        return None
+    try:
+        found = resume_reader.from_upload(files.upload, use)
+    except ValueError as problem:
+        print(f"That resume didn't work. {problem}")
+        return None
+    if found is None:
+        print("No file was picked.")
+    return found
+
+
+def pill(text, color):
+    return (
+        f"<span style='background:{color};color:#fff;border-radius:10px;padding:2px 8px;"
+        f"white-space:nowrap;font-size:12px'>{e(text)}</span>"
+    )
+
+
+def listed(items, limit=20):
+    extra = f" and {len(items) - limit} more" if len(items) > limit else ""
+    return e(", ".join(items[:limit])) + extra
+
+
+def row(number, j, skills, personal):
+    link = f"<a href='{e(j['url'], quote=True)}' target='_blank' rel='noopener'><b>{e(j['title'].strip())}</b></a>"
+    new = pill("NEW", "#0b57d0") + " " if j["new"] else ""
+    short = [f"{len(j['have'])} of {len(j['have']) + len(j['missing'])} skills"] if skills else []
+    short += [a.split(" (")[0] for a in j["asks"]]
+    more = [
+        ("Keep in mind", e("; ".join(j.get("concerns") or []).capitalize())),
+        ("You have", listed(j["have"]) if skills else ""),
+        ("Also mentions" if skills else "Skills mentioned", listed(j["missing"])),
+        ("They ask for", "; ".join(e(a) for a in j["asks"])),
+    ]
+    more = "".join(f"<div><b>{k}:</b> {v}</div>" for k, v in more if v)
+    wants = e(" \u00b7 ".join(short) or "Not listed")
+    cells = [f"<b>{number}</b>"]
+    if personal:
+        cells.append(pill(j["match"], COLORS.get(j["match"], "#5f6368")))
+    cells += [
+        f"{new}{link}<br>{e(j['company'])} \u00b7 {e(j['location'])}",
+        f"{wants}<details><summary>Details</summary>{more}</details>" if more else wants,
+        e(j["pay"]) or "Pay not listed",
+        f"<span style='white-space:nowrap'>{e(j['posted'])}</span>",
+    ]
+    return "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
+
+
+def find_jobs(field, job_title="", state="", where="", use_my_resume=False):
+    """Step 1."""
+    session["basics"] = dict(field=field, job_title=job_title.strip(), state=state, where=where)
+    if not use_my_resume:
+        session["resume"] = None  # Unchecking the box forgets it.
+    elif not session["resume"]:
+        print("Click the button below and pick your resume (PDF, Word, or text file).")
+        session["resume"] = pick_file(resume_reader.summarize)
+        if session["resume"] is None:
+            print("Searching without it.\n")
+    show_results()
+
+
+def more_options(**choices):
+    """The optional box. Runs the same search again with these choices added."""
+    if not session["basics"]:
+        return print("Start with Step 1. Press its play button first, then come back here.")
+    if choices == DEFAULTS and session["options"] == DEFAULTS:
+        return print("Nothing was changed here, so your results from Step 1 still stand.")
+    session["options"] = {**DEFAULTS, **choices}
+    return show_results()
+
+
+def show_results():
+    basics, options, resume = session["basics"], session["options"], session["resume"]
+    seen = session["seen"]
+    if options["remember"] and not seen.path:
+        try:
+            from google.colab import drive
+            print("Google will ask if this can use your Drive. That's how it remembers the jobs you've seen.")
+            drive.mount("/content/drive")
+            seen.use_file(DRIVE_FILE)
+        except Exception:
+            print("Drive didn't connect, so new jobs are only tracked until you close this page.")
+
+    skills = personal_search.words(options["skills"])
+    typed = {s.lower() for s in skills}
+    skills += [s for s in (resume or {}).get("skills", []) if s.lower() not in typed]
+    number = re.search(r"\d+", options["years"])
+    years = int(number.group()) if number else (resume or {}).get("years")
+    if options["years"].strip() and not number:
+        print("Type your years as a number, like 5. They weren't used this time.")
+    if resume:
+        print(f"Found on your resume: {', '.join(resume['skills']) or 'no skills I recognize'}.")
+        if years is None:
+            print("It doesn't say how many years you have. You can add that in More options.")
+        elif not number:
+            print(f"Using {years} years of experience, from your resume.")
+    personal = bool(skills) or years is not None
+    if options != DEFAULTS:
+        print("Your choices in More options are on. To turn them off, set them back and press play there.")
+
+    days = 36500 if options["posted"] == "Any time" else int(options["posted"].split()[0])
+    everything = personal_search.read_all()
+    field = FIELDS[basics["field"]]
+    jobs = personal_search.search(
+        everything, field, basics["job_title"], basics["state"], basics["where"],
+        options["level"], options["skip_words"], days,
+    )
+    total = len(jobs)
+    first, jobs = seen.mark(jobs, MOST)
+    new_count = sum(j["new"] for j in jobs)
+    if options["only_new"] and not first:
+        jobs = [j for j in jobs if j["new"]]
+    if jobs:
+        print("Comparing the postings...")
+    jobs = experience_match.add_matches(jobs, skills, years, options["clearance"], MOST)
+    jobs = [personal_search.tidy(j) for j in jobs]
+    hidden = 0
+    if personal and options["show"] != "Everything":
+        keep = ["Strong"] if options["show"] == "Strong only" else ["Strong", "Possible", "Couldn't read"]
+        hidden = len(jobs)
+        jobs = [j for j in jobs if j["match"] in keep]
+        hidden -= len(jobs)
+    jobs.sort(key=lambda j: (ORDER.get(j["match"], 3), not j["new"], -len(j["have"])))
+    session["jobs"] = jobs
+
+    name = e(basics["job_title"] or basics["field"])
+    if not total:
+        print(f"\nNo matches this time. I checked {len(everything):,} open jobs. Try one of these:")
+        print("- Use a shorter job title, or clear it and pick a field.")
+        print("- Set State to Anywhere in the U.S.")
+        print("- Open More options and look further back than 14 days.")
+        return
+    if not jobs and hidden:
+        print(f"\nNo close matches, but there are {hidden} weaker ones. In More options, set What_to_show to Everything.")
+        return
+    if not jobs:
+        print(f"\nNothing new. You've already seen all {total} matches. Job lists refresh every 30 minutes.")
+        return
+
+    notes = []
+    if not first:
+        notes.append(f"{new_count} new since your last search.")
+    if hidden:
+        notes.append(f"{hidden} weaker matches are hidden.")
+    if total > MOST and len(jobs) + hidden >= MOST:
+        notes.append(f"Read {MOST} of {total}. Check Only_new_jobs in More options and run it again for the rest.")
+    if days > 14:
+        notes.append("Some posts are older, so check that the job is still open.")
+    if personal:
+        key = (
+            f"<p>{pill('Strong', COLORS['Strong'])} you meet most of it &nbsp; {pill('Possible', COLORS['Possible'])} "
+            f"worth a look &nbsp; {pill('Stretch', COLORS['Stretch'])} asks for more than you listed</p>"
+        )
+    else:
+        key = "<p><b>Want to know which ones fit you?</b> Check <b>Use_my_resume</b> in Step 1 and press play again.</p>"
+    heads = ["#"] + (["Match"] if personal else []) + ["Job", "What they want", "Pay", "Posted"]
+    display(HTML(
+        STYLE + f"<h3>{name}: {len(jobs)} job{'s' if len(jobs) != 1 else ''} for you</h3>{key}<p>{e(' '.join(notes))}</p>"
+        "<table class='jobs'><tr>" + "".join(f"<th>{h}</th>" for h in heads) + "</tr>"
+        + "".join(row(i, j, skills, personal) for i, j in enumerate(jobs, 1)) + "</table>"
+        "<p><b>Next:</b> click a job title to read it. If you like one, remember its number and go to Step 2.</p>"
+        "<p><small>This compares keywords, so it can miss things. Always read the posting yourself.</small></p>"
+    ))
+
+
+def resume_for_job(number):
+    """Step 2."""
+    jobs = session["jobs"]
+    if not jobs:
+        return print("Start with Step 1. When you see a job you like, come back with its number.")
+    if not number:
+        return print("Type the number next to a job in your results, then press play again.")
+    if not 1 <= number <= len(jobs):
+        return print(f"Your results go from 1 to {len(jobs)}. Pick one of those numbers.")
+    job = jobs[number - 1]
+    print(f"Click the button below and pick your resume for: {job['title'].strip()} at {job['company']}")
+    found = pick_file(lambda text: resume_help.plan(text, job))
+    if not found:
+        return None
+    if not found["readable"]:
+        return print("I couldn't read that posting. Open its link and compare it yourself.")
+
+    def items(lines, empty):
+        return "<ul>" + "".join(f"<li>{x}</li>" for x in lines) + "</ul>" if lines else f"<p>{empty}</p>"
+
+    lead = [f"{e(line)}<br><small>Shows: {e(', '.join(hits))}</small>" for line, hits in found["lead_with"]]
+    return display(HTML(
+        f"<h3>{e(job['title'].strip())} at {e(job['company'])}</h3>"
+        "<h4>1. Move these lines closer to the top</h4><p>They're already on your resume and fit this job best.</p>"
+        + items(lead, "None of your lines mention the skills I found in this posting.")
+        + "<h4>2. They want these, and I didn't see them on your resume</h4><p>Add one only if you've really done it.</p>"
+        + f"<p>{e(', '.join(found['missing'])) or 'Nothing found.'}</p>"
+        + "<h4>3. What the job asks for</h4>"
+        + items([e(x) for x in found["asks"]], "I couldn't find a clear list. Read the posting.")
+        + "<h4>4. Want help rewriting it?</h4><p>Copy everything in this box into an AI tool you trust, then paste your "
+        "resume after it. Take out your phone, email, and address first, because that company's privacy rules apply.</p>"
+        f"<textarea readonly rows='12' style='width:100%;max-width:900px'>{e(resume_help.prompt(job, found))}</textarea>"
+    ))
+
+
+def erase(sure):
+    if not sure:
+        return print("Nothing was erased. To erase your info, check the box and press play.")
+    path = session["seen"].path
+    if path and os.path.exists(path):
+        os.remove(path)
+        print("Deleted the saved file in your Drive. Empty your Drive trash to remove it for good.")
+    reset()
+    print("Your info is cleared from this session.")
+    print("To clear the results on this page too, choose Edit, then Clear all outputs.")
+    return None

@@ -1,0 +1,33 @@
+# Search tips
+
+You don't need any of this. A plain job title like `help desk` works fine. These are for when you want more control.
+
+## In the job title box
+
+| Type this | To find |
+|---|---|
+| `help desk` | Help desk jobs, including "service desk" |
+| `soc analyst, incident response` | Either one |
+| `ai, soc, cyber analyst` | AI analyst, SOC analyst, or cyber analyst |
+| `analy*` | Analyst, analysts, analytics |
+| `(soc OR cyber*) AND analyst` | A cyber or SOC analyst |
+| `security NOT manager` | Security jobs, no managers |
+| `"data center"` | Those words together |
+
+Short forms work too, like `sysadmin`, `sre`, `ir`, `dba`, and `pm`.
+
+## Reading your results
+
+- **Strong:** you meet the years it asks for, and it mentions several of your skills.
+- **Possible:** some overlap, or not enough detail to tell. Worth a look.
+- **Stretch:** it asks for more years or a higher clearance than you listed, or mentions few of your skills. These are hidden unless you set **What_to_show** to Everything.
+
+These are keyword checks, not a prediction. If you've done something a posting asks for but it isn't on your resume, add it under **My_skills** in More options.
+
+## Good to know
+
+- It checks 65 employers, mostly tech companies, security firms, and government contractors. IT jobs turn up the most.
+- Pay shows up only when the employer includes it.
+- To keep your choices for next time, choose **File > Save a copy in Drive**. Your answers and results are saved in that copy, so clear them before you share it.
+
+[Back to the main page](../README.md)

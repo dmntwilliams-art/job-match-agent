@@ -9,7 +9,7 @@
 | Resume | Read in your own Google Colab session for skills and stated years. The uploaded copy and its text are deleted right after. |
 | Resume help for one job | Your file is read the same way. The page quotes your own lines back to you, then drops the file. The AI prompt it gives you holds job details, never your resume. If you paste your resume into an AI tool, that company's privacy rules apply. |
 | Skills, years, clearance, job titles | Used in your session to compare jobs. Never sent to job sites, employers, or me. |
-| Jobs you've already seen | Kept in your session. Saved to your own Google Drive only if you check `remember_between_visits`. That file holds job links and dates, nothing about you. |
+| Jobs you've already seen | Kept in your session. Saved to your own Google Drive only if you check **Remember_jobs_I_have_seen**. That file holds job links and dates, nothing about you. |
 
 The only sites it asks for jobs are Greenhouse, Lever, Ashby, Workable, and SmartRecruiters. Those requests ask for public postings and include nothing you typed. It also downloads the project from GitHub, and a free PDF reader if your resume needs one.
 
@@ -22,7 +22,7 @@ The only sites it asks for jobs are Greenhouse, Lever, Ashby, Workable, and Smar
 
 ## Erase your info
 
-Press play on **Erase my info** below the search form. It clears your details from the session and deletes the Drive file if you made one. Then choose **Edit > Clear all outputs**. Closing the session with **Runtime > Disconnect and delete runtime** wipes the rest.
+Go to the **Erase my info** box, check **Yes_erase_it**, and press play. It clears your details from the session and deletes the Drive file if you made one. Then choose **Edit > Clear all outputs**. Closing the session with **Runtime > Disconnect and delete runtime** wipes the rest.
 
 ## Check it yourself
 

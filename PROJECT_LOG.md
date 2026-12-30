@@ -163,3 +163,10 @@
 - Results are shorter now, with extra information under Details. Weaker matches are hidden by default.
 - Added resume help for one job. It sorts the person's own lines and flags gaps. It doesn't write new claims.
 - Added a feedback page and form.
+
+## 2026-12-29: Made the page easier for beginners
+
+- Cut the first screen from 13 settings to 5. It's now Step 1 (find jobs) and Step 2 (resume help), with everything else in an optional box.
+- Found that Colab's "Run all" would have erased people's results. Erasing now needs a checkbox.
+- Every mistake I could think of gets a plain message with what to do next: no resume picked, wrong file type, steps out of order, no matches.
+- Results stack into cards on small screens.

@@ -30,6 +30,13 @@ RESUME = (
 ).encode()
 
 
+def set_values(code, **values):
+    for name, value in values.items():
+        code, changed = re.subn(rf"(?m)^{name} = .*? #@param", f"{name} = {value!r} #@param", code)
+        assert changed == 1, name
+    return code
+
+
 def main():
     sys.path.insert(0, HERE)
     requests, writes, saved = [], [], io.StringIO()
@@ -67,19 +74,22 @@ def main():
             cells = json.load(f)["cells"]
         code = "".join(cells[1]["source"])
         # Use this copy of the project and skip the download from GitHub.
-        code = code[:code.index("PROJECT = ")] + code[code.index("import personal_search"):]
-        for name, value in {"use_my_resume": True, "my_skills": "zzskillzz, Splunk", "my_clearance": "Secret"}.items():
-            code = re.sub(rf"(?m)^{name} = .*? #@param", f"{name} = {value!r} #@param", code)
+        code = code[:code.index("PROJECT = ")] + code[code.index("import demo"):]
+        code = set_values(code, Use_my_resume=True)
+        extra = set_values("".join(cells[3]["source"]), My_skills="zzskillzz, Splunk", Security_clearance="Secret")
+        step_two = set_values("".join(cells[2]["source"]), Job_number=1)
+        erase = set_values("".join(cells[4]["source"]), Yes_erase_it=True)
         builtins.open, urllib.request.urlopen = watch_open, watch_url
         space = {}
         try:
             exec(code, space)
-            exec("".join(cells[2]["source"]), space)  # The resume help.
+            exec(extra, space)
+            exec(step_two, space)
         finally:
             builtins.open, urllib.request.urlopen = real_open, real_urlopen
         left_behind = os.listdir(".")
-        kept = json.dumps(space["my_resume"])
-        exec("".join(cells[3]["source"]), space)
+        kept = json.dumps(space["demo"].session["resume"])
+        exec(erase, space)
         os.chdir(HERE)
 
     problems = []
@@ -94,7 +104,7 @@ def main():
     problems += [f"wrote {w}" for w in writes]
     problems += [f"left {x} on disk" for x in left_behind]
     problems += [f"kept {m!r} from the resume" for m in MARKERS[:4] if m in kept]
-    problems += [f"still holds {k} after erasing" for k in ("my_resume", "skills", "jobs") if k in space]
+    problems += [f"still holds {k} after erasing" for k in ("resume", "jobs", "basics") if space["demo"].session[k]]
 
     print(f"\nWatched {len(requests)} web requests to {len({urllib.parse.urlsplit(r[0]).hostname for r in requests})} job sites.")
     print(f"Files written: {len(writes)}. Left on disk: {len(left_behind)}.")

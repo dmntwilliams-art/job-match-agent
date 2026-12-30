@@ -8,12 +8,15 @@ Job searching means checking dozens of career pages and reading old posts that d
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dmntwilliams-art/job-match-agent/blob/main/try_it.ipynb)
 
-Click the button and press play. The first search takes a minute or two. There's nothing to install. You need a free Google account.
+**New to this? It takes three clicks:**
 
-- **Search your way:** pick a field or type job titles, then narrow by state, remote, level, and age. Boolean searches like `(soc OR cyber*) AND analy* NOT manager` work.
-- **See if it fits you:** add your skills, years, and clearance, or upload your resume. It's optional, and it stays in your own Google session. Each job shows as Strong, Possible, or Stretch, with what they ask for next to what you have.
-- **Point your resume at one job:** see which of your own lines to move up and what the job asks for that you don't show. It never makes up experience.
-- **Spot what's new:** every search marks the jobs you haven't seen.
+1. Click the button above and sign in with a free Google account.
+2. In **Step 1**, pick a field or type a job title. Check **Use_my_resume** if you want to see how well each job fits you.
+3. Press the play button (the circle with a triangle). Your jobs show up in a minute or two.
+
+Found one you like? **Step 2** shows how to point your resume at it. It uses only what's already there and never makes up experience.
+
+Want more control? **More options** covers skills, years, clearance, posting age, and showing only new jobs. Job titles also take [searches like `(soc OR cyber*) AND analy*`](docs/search-tips.md).
 
 **Your information isn't collected.** There's no server, account, or database behind this, so your details never come to me or to employers. [How that works, and what I can't control](docs/privacy.md).
 
