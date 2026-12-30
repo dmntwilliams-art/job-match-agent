@@ -119,3 +119,8 @@
 - Added support for Workable and SmartRecruiters.
 - The payoff was small: 3 more firms, 39 open jobs, and 1 new match. Adding hiring systems one at a time isn't a fast way to reach small service providers.
 - Workable limits how fast it can be read. The finder now waits and tries again when a site says to slow down, then moves on.
+
+## 2026-12-29: New look
+
+- Added a banner with my logo, a flowchart, and a shorter main page.
+- Moved scoring, safeguards, and known limits to docs/how-it-works.md.

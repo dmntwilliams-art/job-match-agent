@@ -1,0 +1,52 @@
+# How it works
+
+## Steps
+
+| Step | What happens | Who does it | Status |
+|---|---|---|---|
+| 1. Find | Read public employer job feeds, plus job board searches | Script and AI | Tested |
+| 2. Filter | Drop jobs that break a hard rule | Script | Tested |
+| 3. Score | Rate each posting, then rank by weighted score | AI rates, script does the math | Tested |
+| 4. Sort | Assign AUTO, READY, or SKIP | Script | Tested on sample data |
+| 5. Tailor | Draft a resume version from real experience only | AI drafts, person edits | Planned |
+| 6. Apply | AUTO jobs go out under rules I approved. I submit READY jobs | Agent and person | Planned |
+| 7. Track | Log each job's score, lane, and status in a private sheet | AI and person | Set up |
+
+## Lanes
+
+- **AUTO:** The site permits automation, there's no human check, the answers are ready, and the score is at least 80.
+- **READY:** The application is prepared and I submit it.
+- **SKIP:** The site asks for human verification. The agent doesn't try to solve it or retry. It logs the job and moves on.
+
+## Scoring
+
+| Factor | Weight |
+|---|---|
+| Role fit | 40 |
+| Skills match | 30 |
+| Requirements met | 20 |
+| Freshness of posting | 10 |
+
+Hard rules run first: posting age, clearance, engineering roles, location, and minimum pay. Jobs posted more than 14 days ago are dropped, and so are jobs with no posting date. If pay isn't listed, the job stays in.
+
+## Safeguards
+
+- **Human control:** I approve the rules and the standard answers before anything can go out automatically.
+- **No verification workarounds:** A human check ends the attempt.
+- **Platform rules:** No bots, scraping, or workarounds on sites that prohibit them.
+- **No invented experience:** Resume drafts can only use facts the person supplied.
+- **Visible reasons:** Every dropped job is listed with the rule it broke.
+- **Privacy:** Resumes, pay requirements, and real job lists stay in a `private/` folder that Git ignores.
+
+## Known limits
+
+- The feed reader matches on title and location only. Someone still has to read each posting.
+- The 0-5 ratings are judgment calls made by an AI reading the posting. They can be wrong.
+- Listing sites can show jobs that have already closed. Check the employer's page before applying.
+- A high score measures fit on paper. It doesn't predict an interview.
+
+## Use it for other fields
+
+Change the job titles and locations in `search.example.json` and the rules in `rubric.example.json`. I haven't tested fields outside IT, cybersecurity, and AI governance yet.
+
+[Back to the main page](../README.md)
