@@ -4,7 +4,7 @@ An AI-assisted workflow that finds job postings, filters them against hard rules
 
 **Goal:** Automate as much of the job search as site rules allow. If a site asks for human verification, the agent moves on.
 
-**Status:** Steps 1 to 3 have had a first test run. Step 4 works on sample data. Step 7 has a private tracker. Steps 5 and 6 are planned. Nothing here submits applications yet.
+**Status:** Steps 1 to 3 have had a first test run. Step 4 works on sample data. Step 7 has a private tracker. A weekday run of steps 1 to 4 is scheduled, with its first run due December 30, 2026. Steps 5 and 6 are planned. Nothing here submits applications yet.
 
 ## Why it doesn't auto-apply everywhere
 

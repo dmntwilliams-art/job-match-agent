@@ -48,3 +48,14 @@
 - Record which application system each company uses.
 - Read jobs from public job feeds instead of searching one company at a time.
 - Add companies in batches and check rules before each batch.
+
+## 2026-12-29: Weekday run scheduled
+
+- Scheduled a weekday run that searches, filters, scores, and logs new jobs without a prompt.
+- Each run can also add up to 10 companies and check the application system and rules for up to 5.
+- Limited the run on purpose: no applications, sign-ins, messages, LinkedIn automation, or human verification attempts.
+- Repeat jobs are matched on company and title, because job board links change with each search.
+
+**Next**
+
+- Review the first week of runs for bad matches and missed jobs.
