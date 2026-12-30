@@ -321,7 +321,10 @@ def show_results(more=False):
             f"worth a look &nbsp; {pill('Stretch', COLORS['Stretch'])} asks for more than you listed</p>"
         )
     else:
-        key = "<p><b>Want to know which ones fit you?</b> Check <b>Use_my_resume</b> in Step 1 and press play again.</p>"
+        key = (
+            "<p style='background:#fff3c4;color:#3a2600;padding:12px 16px;border-radius:12px;font-size:16px'><b>Add your resume to see which ones fit you.</b> "
+            "Check <b>Use_my_resume</b> at the top of Step 1, then press play again. It isn't saved.</p>"
+        )
     count = len(jobs) if jobs else len(weaker)
     kind = "more " if more else ""
     heading = f"{count} {kind}job{'s' if count != 1 else ''} for you" if jobs else f"no close matches, but {count} weaker one{'s' if count != 1 else ''}"

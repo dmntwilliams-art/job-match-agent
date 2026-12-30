@@ -11,7 +11,7 @@ Job searching means checking dozens of career pages and reading old posts that d
 **New to this? It takes three clicks:**
 
 1. Click the button above and sign in with a free Google account.
-2. In **Step 1**, start typing a job, like "accounting" or "help desk," or pick one from the list. You can add more than one job and more than one state. Check **Use_my_resume** if you want to see how well each job fits you.
+2. In **Step 1**, check **Use_my_resume** at the top if you want to see how well each job fits you. Then start typing a job, like "accounting" or "help desk," or pick one from the list. You can add more than one job and more than one state.
 3. Press the play button (the circle with a triangle). Your jobs show up in a minute or two.
 
 Found one you like? **Step 2** shows how to point your resume at it. It uses only what's already there and never makes up experience.

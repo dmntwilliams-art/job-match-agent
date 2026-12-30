@@ -75,7 +75,7 @@ def main():
         code = "".join(cells[1]["source"])
         # Use this copy of the project and skip the download from GitHub.
         code = code[:code.index("PROJECT = ")] + code[code.index("import demo"):]
-        code = set_values(code, Use_my_resume=True)
+        code = set_values(code, Use_my_resume=True, What_job_do_you_want="Cybersecurity")
         extra = set_values("".join(cells[4]["source"]), My_skills="zzskillzz, Splunk", Security_clearance="Secret")
         more = "".join(cells[2]["source"])
         step_two = set_values("".join(cells[3]["source"]), Job_number=1)

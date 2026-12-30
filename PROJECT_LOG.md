@@ -242,3 +242,10 @@
 
 - Added [a page](docs/daily-runs.md) on what runs every weekday, what it updates, and what it never does.
 - The form and pay tests now run each weekday too.
+
+## 2026-12-30: Clearer first step
+
+- The resume option moved to the top of Step 1 with its own heading, and results now show a bright reminder when no resume was added.
+- The job box starts blank, so nobody searches cybersecurity by accident.
+- Half-typed jobs work. "surg" finds surgeon, surgical, and surgery.
+- Fixed "teach," which was being read as "tech" and showing computer support jobs.

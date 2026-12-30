@@ -98,7 +98,7 @@ def job(typed):
     # "OR tech" means operating room, not the search word OR.
     typed = re.sub(r"^o\.?r\.? (?=(tech|nurse|rn|assistant|aide)\b)", "operating room ", typed.strip(), flags=re.I)
     if not typed:
-        return "", "", "Type a job or pick one from the list, then press play again."
+        return "", "", "Start with the job box. Type a job, like cashier or accountant, or pick one from the list. Then press play again."
     names = {plain(f): f for f in OTHER_NAMES}
     names.update({plain(n): f for f, others in OTHER_NAMES.items() for n in others.split(",")})
     words = re.sub(r" (jobs?|roles?|positions?|careers?)$", "", plain(typed))
@@ -111,6 +111,10 @@ def job(typed):
     titles = {**{plain(t): t for t in JOB_TITLES}, **SAME_AS}
     if words in titles:
         return "", titles[words], ""
+    # "surg" is the start of a word it knows, so look for every word that starts that way.
+    known = {w for n in [*names, *titles] for w in n.split()}
+    if len(words) >= 3 and " " not in words and words not in known and any(w.startswith(words) for w in known):
+        return "", f"{words}*", f'Showing jobs with a word that starts with "{words}". For fewer, type the whole word.'
     guess = closest(words, [*names, *titles])
     if guess in names:
         return names[guess], "", f'Showing {names[guess]}, the closest match to "{typed}".'
@@ -131,7 +135,7 @@ def jobs(*typed):
     if not wanted:
         notes = [job("")[2]]
     elif len(wanted) > 1:
-        notes = [n for n in notes if "closest match" in n]
+        notes = [n for n in notes if "closest match" in n or "starts with" in n]
     return wanted, list(filter(None, notes))
 
 
