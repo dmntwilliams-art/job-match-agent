@@ -237,3 +237,8 @@
 - These jobs were already in the feeds, just not labeled. The same test now finds 4,075 different recent matches, up from 3,572.
 - Added 13 job titles to the list, like electrician, nanny, and security guard, and 39 everyday skills, like forklift, cash handling, and HVAC.
 - Food service, teaching, and retail are still thin. Many of those employers use hiring systems without a public feed.
+
+## 2026-12-30: Daily runs documented
+
+- Added [a page](docs/daily-runs.md) on what runs every weekday, what it updates, and what it never does.
+- The form and pay tests now run each weekday too.

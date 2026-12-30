@@ -143,6 +143,7 @@ python3 score_jobs.py jobs.example.csv rubric.example.json 2026-12-29
 - [Roadmap](ROADMAP.md): what's built and what's next
 - [Project log](PROJECT_LOG.md): decisions, mistakes, and lessons
 - [Run log](RUN_LOG.md): results of each run
+- [Daily runs](docs/daily-runs.md): what happens every weekday morning
 
 ## How it was built
 
