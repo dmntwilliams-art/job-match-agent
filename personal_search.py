@@ -123,7 +123,7 @@ def search(jobs, field_file, titles="", state="", remote="", level="", skip="", 
             and not (skipped and skipped(title))
             and not (remote == "Remote only" and not is_remote)
             and not (remote == "In person or hybrid" and is_remote)
-            and not (level == "Skip senior roles" and re.search(SENIOR, title, re.I))
+            and not (level in ("Skip senior roles", "Entry level") and re.search(SENIOR, title, re.I))
             and not (level == "Senior roles only" and not re.search(SENIOR, title, re.I))
             and (not in_state or is_remote or re.search(place_pattern(state), place, re.I))
         ):

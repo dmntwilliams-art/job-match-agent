@@ -28,7 +28,9 @@ These are keyword checks, not a prediction. If you've done something a posting a
 ## Good to know
 
 - It checks almost 400 employers. Most are tech companies, with some agencies, retailers, media, and finance companies. [Other places to look](job-boards.md).
-- Pay shows up only when the employer includes it.
+- Pay comes from the job feed or the posting itself. If it depends on location or level, you'll see the full range. Some employers don't list it.
+- **Lowest_pay_I_want** compares with the top of the range, and keeps jobs that don't list pay.
+- **Entry level** means the posting asks for 2 years or less, or the title says it's a starter job.
 - To keep your choices for next time, choose **File > Save a copy in Drive**. Your answers and results are saved in that copy, so clear them before you share it.
 
 [Back to the main page](../README.md)

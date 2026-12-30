@@ -16,7 +16,7 @@ Job searching means checking dozens of career pages and reading old posts that d
 
 Found one you like? **Step 2** shows how to point your resume at it. It uses only what's already there and never makes up experience.
 
-Want more control? **More options** covers skills, years, clearance, posting age, and showing only new jobs. Job titles also take [searches like `(soc OR cyber*) AND analy*`](docs/search-tips.md).
+Want more control? **More options** covers entry-level jobs, part-time or contract work, lowest pay, skills, years, clearance, posting age, and showing only new jobs. Job titles also take [searches like `(soc OR cyber*) AND analy*`](docs/search-tips.md).
 
 **Your information isn't collected.** There's no server, account, or database behind this, so your details never come to me or to employers. [How that works, and what I can't control](docs/privacy.md).
 

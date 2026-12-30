@@ -195,3 +195,11 @@
 - Fixed location mistakes. "Toronto, CA" was read as California, and Bogota, DC as Washington.
 - Added a list of other job boards by field.
 - Checked matching with made-up skills. Nobody who works in these fields has tested it yet.
+
+## 2026-12-30: Pay, entry level, and job type
+
+- Looked at Built In, eFinancialCareers, Mediabistro, and the AICPA job board to see what they give job seekers that this didn't.
+- Most of them show pay on each job. This often said "Pay not listed," because employers put it in the posting instead of the feed. In a sample of 250 jobs, 56 showed pay. Now it reads the posting too. In a full test of all 11 fields, 656 of 770 listed jobs showed pay.
+- Added entry level, job type, and lowest pay to More options. The first screen didn't change.
+- Added `test_pay.py`, so a later change can't quietly break pay.
+- Not built: job alerts and saved jobs. Both need to store something about the person, so they need a privacy plan first.

@@ -12,6 +12,7 @@ from datetime import date, timedelta
 
 import find_jobs
 import industry_skills
+import pay
 import word_search
 
 CLEARANCES = ["None", "Public Trust", "Secret", "Top Secret", "TS/SCI"]
@@ -179,7 +180,31 @@ def add_matches(jobs, skills=(), years=None, clearance="", limit=80, skill_set="
     with ThreadPoolExecutor(4) as pool:
         texts = list(pool.map(posting_text, jobs[:limit]))
     texts += [""] * (len(jobs) - len(texts))
-    return [{**j, **compare(t, skills, years, clearance, skill_set)} for j, t in zip(jobs, texts)]
+    return [{**j, **compare(t, skills, years, clearance, skill_set), **extras(j, t)} for j, t in zip(jobs, texts)]
+
+
+ENTRY = r"\b(entry|junior|jr|trainee|apprentice|new grad|graduate|early career|assistant|coordinator|i)\b"
+
+
+def extras(job, text):
+    """Pay, job type, and whether it's a starter job, from the posting itself."""
+    listed = re.sub(r"^([\d.]+)-([\d.]+)", r"$\1 - $\2", job["pay"])  # Lever leaves out the dollar signs.
+    found = pay.find(listed) or pay.find(text)
+    asked = years_asked(text)
+    kind = f"{job['title']} {job.get('type', '')}"
+    if re.search(r"part[- ]?time", kind, re.I):
+        kind = "Part time"
+    elif re.search(r"contract\b|contractor|temporary|\btemp\b|fixed[- ]term|seasonal", kind, re.I):
+        kind = "Contract or temporary"
+    else:
+        kind = "Full time" if re.search(r"full[- ]?time|permanent|regular", kind, re.I) else ""
+    return {
+        "pay": pay.words(found) if found else job["pay"],
+        "pay_varies": bool(found) and len({r[:2] for r in pay.ranges(text) if r[2] == found[2]}) > 1,
+        "top_pay": pay.most(found) if found else None,
+        "kind": kind,
+        "entry": asked[-1] <= 2 if asked else bool(re.search(ENTRY, job["title"], re.I)),
+    }
 
 
 class SeenJobs:

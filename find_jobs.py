@@ -89,6 +89,7 @@ def read_jobs(system, data, token=""):
                 "pay": f"{pay['min']}-{pay['max']} {pay.get('interval', '')}"
                 if pay.get("min") and pay.get("max")
                 else "",
+                "type": c.get("commitment") or "",
                 "url": j["hostedUrl"],
                 "text": " ".join(
                     [j.get("descriptionPlain") or ""]
@@ -109,6 +110,7 @@ def read_jobs(system, data, token=""):
                 "location": "; ".join(places),
                 "posted": (j.get("published_on") or "")[:10],
                 "pay": "",
+                "type": j.get("employment_type") or "",
                 "url": j["url"],
                 "text": j.get("description") or "",
             }
@@ -126,6 +128,7 @@ def read_jobs(system, data, token=""):
                 "location": ", ".join(filter(None, parts)),
                 "posted": (j.get("releasedDate") or "")[:10],
                 "pay": "",
+                "type": (j.get("typeOfEmployment") or {}).get("label") or "",
                 "url": f"https://jobs.smartrecruiters.com/{company}/{j['id']}",
                 "detail": f"https://api.smartrecruiters.com/v1/companies/{company}/postings/{j['id']}",
             }
@@ -142,6 +145,7 @@ def read_jobs(system, data, token=""):
                 "location": "; ".join(places),
                 "posted": (j.get("publishedAt") or "")[:10],
                 "pay": (j.get("compensation") or {}).get("compensationTierSummary") or "",
+                "type": j.get("employmentType") or "",
                 "url": j["jobUrl"],
                 "text": j.get("descriptionPlain") or "",
             }

@@ -30,7 +30,7 @@ ORDER = {"Strong": 0, "Possible": 1, "Stretch": 2, "Couldn't read": 3}
 DRIVE_FILE = "/content/drive/MyDrive/job-match-agent/seen_jobs.json"
 # The choices in "More options," and what they mean if someone skips that box.
 DEFAULTS = {
-    "skip_words": "", "level": "Any level", "posted": "14 days", "skills": "", "years": "",
+    "skip_words": "", "level": "Any level", "job_type": "Any type", "min_pay": "", "posted": "14 days", "skills": "", "years": "",
     "clearance": "Prefer not to say", "show": "Strong and possible", "only_new": False, "remember": False,
 }
 STYLE = """<style>
@@ -80,16 +80,27 @@ def listed(items, limit=20):
     return e(", ".join(items[:limit])) + extra
 
 
+def yearly(text):
+    """Turn "60000", "$60k", or "25 an hour" into yearly pay."""
+    m = re.search(r"(\d[\d,]*(?:\.\d+)?)\s*(k)?", text, re.I)
+    if not m:
+        return None
+    amount = float(m.group(1).replace(",", "")) * (1000 if m.group(2) else 1)
+    return amount * 2080 if amount < 400 else amount
+
+
 def row(number, j, skills, personal):
     link = f"<a href='{e(j['url'], quote=True)}' target='_blank' rel='noopener'><b>{e(j['title'].strip())}</b></a>"
     new = pill("NEW", "#0b57d0") + " " if j["new"] else ""
     short = [f"{len(j['have'])} of {len(j['have']) + len(j['missing'])} skills"] if skills else []
     short += [a.split(" (")[0] for a in j["asks"]]
+    short += [j["kind"]] if j["kind"] in ("Part time", "Contract or temporary") else []
     more = [
         ("Keep in mind", e("; ".join(j.get("concerns") or []).capitalize())),
         ("You have", listed(j["have"]) if skills else ""),
         ("Also mentions" if skills else "Skills mentioned", listed(j["missing"])),
         ("They ask for", "; ".join(e(a) for a in j["asks"])),
+        ("Pay", "It depends on location or level. This is the full range." if j["pay_varies"] else ""),
     ]
     more = "".join(f"<div><b>{k}:</b> {v}</div>" for k, v in more if v)
     wants = e(" \u00b7 ".join(short) or "Not listed")
@@ -176,6 +187,21 @@ def show_results():
     skill_set = "" if basics["job_title"] else rules.get("skill_set", "it")
     jobs = experience_match.add_matches(jobs, skills, years, options["clearance"], MOST, skill_set)
     jobs = [personal_search.tidy(j) for j in jobs]
+    read, asked_pay = len(jobs), yearly(options["min_pay"])
+    if options["min_pay"].strip() and not asked_pay:
+        print("Type your lowest pay as a number, like 60000 or 25 an hour. It wasn't used this time.")
+    if options["level"] == "Entry level":
+        jobs = [j for j in jobs if j["entry"]]
+    if options["job_type"] == "Full time":  # Most full-time jobs don't say so.
+        jobs = [j for j in jobs if j["kind"] in ("Full time", "")]
+    elif options["job_type"] != "Any type":
+        jobs = [j for j in jobs if j["kind"] == options["job_type"]]
+    if asked_pay:
+        jobs = [j for j in jobs if j["top_pay"] is None or j["top_pay"] >= asked_pay]
+    if read and not jobs:
+        print(f"\nI found {read} jobs, but none fit your level, job type, or pay. Loosen one of those in More options.")
+        session["jobs"] = []
+        return
     hidden = 0
     if personal and options["show"] != "Everything":
         keep = ["Strong"] if options["show"] == "Strong only" else ["Strong", "Possible", "Couldn't read"]
@@ -207,6 +233,8 @@ def show_results():
         notes.append(f"{hidden} weaker matches are hidden.")
     if total > MOST and len(jobs) + hidden >= MOST:
         notes.append(f"Read {MOST} of {total}. Check Only_new_jobs in More options and run it again for the rest.")
+    if asked_pay and any(j["top_pay"] is None for j in jobs):
+        notes.append("Jobs that don't list pay are still shown.")
     if days > 14:
         notes.append("Some posts are older, so check that the job is still open.")
     if personal:
