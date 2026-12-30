@@ -124,3 +124,12 @@
 
 - Added a banner with my logo, a flowchart, and a shorter main page.
 - Moved scoring, safeguards, and known limits to docs/how-it-works.md.
+
+## 2026-12-29: Personal search and experience match
+
+- The browser demo now takes job titles, words to skip, state, work type, level, and age.
+- Added an experience match. It reads each posting for years, degree, clearance, and about 100 common skills, then shows Strong, Possible, or Stretch.
+- First version rated good fits too low, because postings list far more tools than anyone has. Loosened the skills cutoff after reading results against real postings.
+- Every search marks jobs the person hasn't seen. Saving that between visits is off by default, because it needs access to Google Drive.
+- Added docs/verify.md so people can check the link and code before running it.
+- Fixed jobs in countries like Estonia showing up as U.S. remote.

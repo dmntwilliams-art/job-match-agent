@@ -25,7 +25,7 @@ FEEDS = {
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs",
     "lever": "https://api.lever.co/v0/postings/{}?mode=json",
     "ashby": "https://api.ashbyhq.com/posting-api/job-board/{}?includeCompensation=true",
-    "workable": "https://www.workable.com/api/accounts/{}",
+    "workable": "https://www.workable.com/api/accounts/{}?details=true",
     "smartrecruiters": "https://api.smartrecruiters.com/v1/companies/{}/postings?limit=100",
 }
 FIELDS = ["company", "title", "location", "posted", "pay", "url"]
@@ -58,8 +58,11 @@ def fetch(system, token):
     return data
 
 
-def read_jobs(system, data):
-    """Turn each system's format into one common shape."""
+def read_jobs(system, data, token=""):
+    """Turn each system's format into one common shape.
+
+    "text" is the full posting. When a feed leaves it out, "detail" says where to get it.
+    """
     if system == "greenhouse":
         for j in data["jobs"]:
             yield {
@@ -68,6 +71,7 @@ def read_jobs(system, data):
                 "posted": (j.get("first_published") or "")[:10],
                 "pay": "",
                 "url": j["absolute_url"],
+                "detail": f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs/{j['id']}",
             }
     elif system == "lever":
         for j in data:
@@ -85,6 +89,11 @@ def read_jobs(system, data):
                 if pay.get("min") and pay.get("max")
                 else "",
                 "url": j["hostedUrl"],
+                "text": " ".join(
+                    [j.get("descriptionPlain") or ""]
+                    + [f"{x.get('text')}: {x.get('content')}" for x in j.get("lists") or []]
+                    + [j.get("additionalPlain") or ""]
+                ),
             }
     elif system == "workable":
         for j in data["jobs"]:
@@ -100,6 +109,7 @@ def read_jobs(system, data):
                 "posted": (j.get("published_on") or "")[:10],
                 "pay": "",
                 "url": j["url"],
+                "text": j.get("description") or "",
             }
     elif system == "smartrecruiters":
         for j in data["content"]:
@@ -116,6 +126,7 @@ def read_jobs(system, data):
                 "posted": (j.get("releasedDate") or "")[:10],
                 "pay": "",
                 "url": f"https://jobs.smartrecruiters.com/{company}/{j['id']}",
+                "detail": f"https://api.smartrecruiters.com/v1/companies/{company}/postings/{j['id']}",
             }
     else:
         for j in data["jobs"]:
@@ -131,6 +142,7 @@ def read_jobs(system, data):
                 "posted": (j.get("publishedAt") or "")[:10],
                 "pay": (j.get("compensation") or {}).get("compensationTierSummary") or "",
                 "url": j["jobUrl"],
+                "text": j.get("descriptionPlain") or "",
             }
 
 
@@ -181,7 +193,7 @@ def main():
     found, read, feeds = {}, 0, 0
     for c in companies:
         try:
-            jobs = list(read_jobs(c["system"], fetch(c["system"], c["token"])))
+            jobs = list(read_jobs(c["system"], fetch(c["system"], c["token"]), c["token"]))
         except urllib.error.HTTPError as error:
             problem = "busy, try again later" if error.code == 429 else "no feed found"
             print(f"{c['company']}: {problem} (HTTP {error.code})")
@@ -202,7 +214,7 @@ def main():
         time.sleep(0.5)  # Go easy on the feeds.
     rows = sorted(found.values(), key=lambda j: j["posted"], reverse=True)
     with open(sys.argv[3], "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, FIELDS)
+        writer = csv.DictWriter(f, FIELDS, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
     print(f"\nRead {read} jobs from {feeds} company feeds. Kept {len(rows)}.")

@@ -39,4 +39,4 @@ Open `found.csv` to see the matches. To rank them, rate each job and use `rubric
 - The architecture file leaves out "solutions architect," because the ones found in testing were mostly at software vendors, where the job is often tied to sales. If you want those jobs, delete the `solutions? architect` line.
 - Penetration testing jobs often stay open for months. With no age limit, the search finds 53 instead of 4. To see more, raise `max_age_days` in that file. Check that an older posting is still open before you apply.
 - Standing ads like "future opportunity" and "evergreen" are left out, because they aren't a specific opening.
-- There are no filters for experience level or certifications yet.
+- Experience level, skills, and clearance are compared in the browser demo only, not in the main scripts.

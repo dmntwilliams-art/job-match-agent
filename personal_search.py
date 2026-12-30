@@ -1,0 +1,123 @@
+"""Narrow a job search by title, place, level, and age. Used by try_it.ipynb.
+
+Nothing here is saved or sent anywhere. It only reads public job feeds.
+"""
+import csv
+import os
+import re
+import time
+from datetime import date
+
+import find_jobs
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SENIOR = r"\b(senior|sr|staff|principal|lead|head|director|manager|chief|vp|vice president|iii|iv)\b"
+STATES = dict(pair.split(":") for pair in (
+    "Alabama:AL Alaska:AK Arizona:AZ Arkansas:AR California:CA Colorado:CO Connecticut:CT Delaware:DE "
+    "Florida:FL Georgia:GA Hawaii:HI Idaho:ID Illinois:IL Indiana:IN Iowa:IA Kansas:KS Kentucky:KY "
+    "Louisiana:LA Maine:ME Maryland:MD Massachusetts:MA Michigan:MI Minnesota:MN Mississippi:MS Missouri:MO "
+    "Montana:MT Nebraska:NE Nevada:NV New_Hampshire:NH New_Jersey:NJ New_Mexico:NM New_York:NY "
+    "North_Carolina:NC North_Dakota:ND Ohio:OH Oklahoma:OK Oregon:OR Pennsylvania:PA Rhode_Island:RI "
+    "South_Carolina:SC South_Dakota:SD Tennessee:TN Texas:TX Utah:UT Vermont:VT Virginia:VA Washington:WA "
+    "West_Virginia:WV Wisconsin:WI Wyoming:WY"
+).split())
+STATES = {name.replace("_", " "): code for name, code in STATES.items()}
+# Some employers list a big city with no state.
+CITIES = {
+    "California": "san francisco|bay area|los angeles|san diego|palo alto|mountain view|sunnyvale",
+    "Colorado": "denver|boulder", "Georgia": "atlanta", "Illinois": "chicago",
+    "Massachusetts": "boston", "New York": r"nyc|\bny\b", "Texas": "austin|dallas|houston",
+    "Washington": "seattle|bellevue", "Maryland": "baltimore|annapolis|fort meade",
+    "Virginia": "reston|mclean|chantilly|herndon",
+}
+REFRESH_MINUTES = 30
+_cache = {"jobs": [], "read_at": 0}
+
+
+def words(text):
+    return [w.strip() for w in text.split(",") if w.strip()]
+
+
+def place_pattern(state):
+    if state == "Washington, D.C.":
+        return r"washington,?\s*d\.?\s?c\b|district of columbia|\bd\.c\."
+    name = re.escape(state)
+    if state == "Washington":
+        name = r"washington(?!,?\s*(d\.?\s?c\b|district))"
+    if state == "Virginia":
+        name = r"(?<!west )virginia"
+    parts = [rf"\b{name}\b", rf"(?-i:,\s*{STATES[state]}\b)"]
+    if state in CITIES:
+        parts.append(CITIES[state])
+    return "|".join(parts)
+
+
+def has_phrase(phrase, title):
+    """True if every word in the phrase starts a word in the title, in any order."""
+    return all(re.search(r"(?<!\w)" + re.escape(w), title, re.I) for w in phrase.split())
+
+
+def read_all(companies="companies.it.example.csv"):
+    """Read every feed. Searches within 30 minutes reuse the results, then it reads again."""
+    if _cache["jobs"] and time.time() - _cache["read_at"] < REFRESH_MINUTES * 60:
+        return _cache["jobs"]
+    print("Reading job feeds. This takes a minute or two...")
+    with open(os.path.join(HERE, companies), newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    jobs = []
+    for c in rows:
+        try:
+            data = find_jobs.fetch(c["system"], c["token"])
+            jobs += [{"company": c["company"], **j} for j in find_jobs.read_jobs(c["system"], data, c["token"])]
+        except Exception:  # One broken feed shouldn't stop the search.
+            print(f"Skipped {c['company']}. Its feed didn't answer.")
+        time.sleep(0.3)
+    _cache.update(jobs=jobs, read_at=time.time())
+    return jobs
+
+
+def search(jobs, field_file, titles="", state="", remote="", level="", skip="", days=14, today=None):
+    today = today or date.today()
+    rules = find_jobs.load_search(os.path.join(HERE, "fields", field_file + ".json"))
+    if words(titles):
+        # Their own titles replace the ready-made ones.
+        rules = {**rules, "title_include": [""], "title_exclude": []}
+    found = {}
+    for job in jobs:
+        title, place = job["title"], job["location"]
+        is_remote = "remote" in place.lower()
+        in_state = state in STATES or state == "Washington, D.C."
+        if (
+            find_jobs.recent(job, days, today)
+            and find_jobs.matches(job, rules)
+            and (not words(titles) or any(has_phrase(t, title) for t in words(titles)))
+            and not any(has_phrase(s, title) for s in words(skip))
+            and not (remote == "Remote only" and not is_remote)
+            and not (remote == "In person or hybrid" and is_remote)
+            and not (level == "Skip senior roles" and re.search(SENIOR, title, re.I))
+            and not (level == "Senior roles only" and not re.search(SENIOR, title, re.I))
+            and (not in_state or is_remote or re.search(place_pattern(state), place, re.I))
+        ):
+            # The same opening is sometimes posted twice.
+            found.setdefault((job["company"], title.strip().lower(), place), job)
+    return sorted(found.values(), key=lambda j: j["posted"], reverse=True)
+
+
+def tidy(job):
+    """Make pay and location easier to read."""
+    pay = job["pay"]
+    range_ = re.match(r"([\d.]+)-([\d.]+)\s*(.*)", pay)
+    if range_:
+        low, high = (f"${float(x):,.0f}" for x in range_.groups()[:2])
+        unit = "an hour" if "hour" in range_.group(3) else "a year" if "year" in range_.group(3) else ""
+        pay = f"{low} to {high} {unit}".strip()
+    places = []
+    for place in job["location"].split(";"):
+        place = place.strip()
+        place = {"onsite": "In person", "remote": "Remote", "hybrid": "Hybrid"}.get(place, place)
+        if place and place not in places:
+            places.append(place)
+    if any("remote" in p.lower() and p != "Remote" for p in places) and "Remote" in places:
+        places.remove("Remote")
+    more = f" and {len(places) - 4} more" if len(places) > 4 else ""
+    return {**job, "pay": pay, "location": "; ".join(places[:4]) + more}

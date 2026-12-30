@@ -22,7 +22,8 @@ On December 29, 2026, they found 320 different recent jobs at 73 companies, anyw
 **What has to be built**
 
 - [x] A settings file for each field
-- [ ] Rules for experience level and certifications
+- [x] Compare each job with a person's skills, years, and clearance in the browser demo
+- [ ] The same comparison in the main scoring script
 - [x] First 47 feeds from consulting firms, IT service providers, and government contractors
 - [x] Support for Workable and SmartRecruiters
 - [x] A demo anyone can run in a browser

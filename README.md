@@ -8,7 +8,13 @@ Job searching means checking dozens of career pages and reading old posts that d
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dmntwilliams-art/job-match-agent/blob/main/try_it.ipynb)
 
-Click the button, pick an IT field, and press play. You'll see recent U.S. jobs in a minute or two. There's nothing to install, and it doesn't ask for your resume. You need a free Google account.
+Click the button and press play. The first search takes a minute or two. There's nothing to install, and it doesn't ask for your resume. You need a free Google account.
+
+- **Search your way:** pick a field or type job titles, then narrow by state, remote, level, and age.
+- **See if it fits you:** add your skills, years, and clearance. Each job shows as Strong, Possible, or Stretch, with what they ask for next to what you have.
+- **Spot what's new:** every search marks the jobs you haven't seen.
+
+**Not sure about the link?** [Check it yourself](docs/verify.md) with VirusTotal, urlscan.io, or Google Safe Browsing, and see exactly what the code does.
 
 ## How it works
 
