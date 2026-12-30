@@ -102,7 +102,7 @@ def row(number, j, skills, personal):
     short += [a.split(" (")[0] for a in j["asks"]]
     short += [j["kind"]] if j["kind"] in ("Part time", "Contract or temporary", "As needed (PRN)") else []
     short += ["Oral surgery office"] if j["oral"] else []
-    short += [" or ".join(j["licenses"][:3]) + (" and more" if len(j["licenses"]) > 3 else "")] if j["licenses"] else []
+    short += ["Mentions " + ", ".join(j["licenses"][:3]) + (" and more" if len(j["licenses"]) > 3 else "")] if j["licenses"] else []
     more = [
         ("Keep in mind", e("; ".join(j.get("concerns") or []).capitalize())),
         ("You have", listed(j["have"]) if skills else ""),
