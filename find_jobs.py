@@ -5,6 +5,7 @@ Usage: python3 find_jobs.py <companies.csv> <search.json> <output.csv>
 companies.csv needs three columns: company, system, token.
 The token is the last part of a careers link, for example:
   boards.greenhouse.io/TOKEN, jobs.lever.co/TOKEN, jobs.ashbyhq.com/TOKEN
+  apply.workable.com/TOKEN, jobs.smartrecruiters.com/TOKEN
 
 search.json can be a ready-made field file, such as fields/cloud-devops.json.
 
@@ -24,16 +25,30 @@ FEEDS = {
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs",
     "lever": "https://api.lever.co/v0/postings/{}?mode=json",
     "ashby": "https://api.ashbyhq.com/posting-api/job-board/{}?includeCompensation=true",
+    "workable": "https://www.workable.com/api/accounts/{}",
+    "smartrecruiters": "https://api.smartrecruiters.com/v1/companies/{}/postings?limit=100",
 }
 FIELDS = ["company", "title", "location", "posted", "pay", "url"]
 
 
-def fetch(system, token):
-    request = urllib.request.Request(
-        FEEDS[system].format(token), headers={"User-Agent": "job-match-agent"}
-    )
+def fetch_page(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "job-match-agent"})
     with urllib.request.urlopen(request, timeout=60) as response:
         return json.load(response)
+
+
+def fetch(system, token):
+    url = FEEDS[system].format(token)
+    data = fetch_page(url)
+    # SmartRecruiters sends 100 jobs at a time. The others send everything at once.
+    if system == "smartrecruiters":
+        while len(data["content"]) < data["totalFound"]:
+            time.sleep(0.5)
+            page = fetch_page(f"{url}&offset={len(data['content'])}")["content"]
+            if not page:
+                break
+            data["content"] += page
+    return data
 
 
 def read_jobs(system, data):
@@ -63,6 +78,37 @@ def read_jobs(system, data):
                 if pay.get("min") and pay.get("max")
                 else "",
                 "url": j["hostedUrl"],
+            }
+    elif system == "workable":
+        for j in data["jobs"]:
+            places = [
+                ", ".join(filter(None, [p.get("city"), p.get("region"), p.get("country")]))
+                for p in j.get("locations") or [j]
+            ]
+            if j.get("telecommuting"):
+                places.append("Remote")
+            yield {
+                "title": j["title"],
+                "location": "; ".join(places),
+                "posted": (j.get("published_on") or "")[:10],
+                "pay": "",
+                "url": j["url"],
+            }
+    elif system == "smartrecruiters":
+        for j in data["content"]:
+            place = j.get("location") or {}
+            country = (place.get("country") or "").upper()
+            parts = [place.get("city"), place.get("region")]
+            parts.append("United States" if country == "US" else place.get("fullLocation") or country)
+            if place.get("remote"):
+                parts.append("Remote")
+            company = j["company"]["identifier"]
+            yield {
+                "title": j["name"],
+                "location": ", ".join(filter(None, parts)),
+                "posted": (j.get("releasedDate") or "")[:10],
+                "pay": "",
+                "url": f"https://jobs.smartrecruiters.com/{company}/{j['id']}",
             }
     else:
         for j in data["jobs"]:

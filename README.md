@@ -6,6 +6,12 @@ An AI-assisted workflow that finds job postings, filters them against hard rules
 
 **Status:** Steps 1 to 3 have had a first test run. Step 4 works on sample data. Step 7 has a private tracker. A weekday run of steps 1 to 4 is scheduled, with its first run due December 30, 2026. Steps 5 and 6 are planned. Nothing here submits applications yet.
 
+## Try it in your browser
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dmntwilliams-art/job-match-agent/blob/main/try_it.ipynb)
+
+Click the button, pick an IT field, and press play. You'll get a list of recent U.S. jobs in a minute or two. There's nothing to install, and it doesn't ask for your resume. You need a free Google account to run it.
+
 ## Who this helps right now
 
 **Best fit:** people looking for cybersecurity, AI governance, AI safety, trust and safety, or governance, risk, and compliance (GRC) work in the U.S. The sample settings are written for these roles, with a focus on remote jobs and the Washington, D.C. and Maryland area.
@@ -17,15 +23,15 @@ It's most useful if you:
 - Want recent postings only, nothing older than 14 days
 - Want to decide for yourself what gets submitted
 
-**Can work with new settings:** other roles at companies that post jobs through Greenhouse, Lever, or Ashby, such as operations, finance, marketing, or customer support. Change the job titles and locations in `search.example.json` and the rules in `rubric.example.json`. I haven't tested these fields yet.
+**Can work with new settings:** other roles at companies that post jobs through Greenhouse, Lever, Ashby, Workable, or SmartRecruiters, such as operations, finance, marketing, or customer support. Change the job titles and locations in `search.example.json` and the rules in `rubric.example.json`. I haven't tested these fields yet.
 
 **New, early version:** ready-made settings for seven IT fields: cybersecurity, penetration testing, software engineering, cloud and DevOps, architecture, data and AI, and IT support and networking. [Pick your field here](fields/README.md). Penetration testing and architecture still find few recent jobs.
 
 **Not a good fit yet:**
 
-- Fields where most employers use other hiring systems. The feed reader only covers the three above.
+- Fields where most employers use other hiring systems. The feed reader only covers the five above.
 - Jobs that depend on a state license, shift, or commute distance. There are no rules for those.
-- Anyone who wants a ready-made app. You need to run Python commands and edit text files, and each job has to be rated by you or an AI tool before it can be ranked.
+- Anyone who wants a ready-made app. The browser demo finds jobs. Going further means running Python commands and editing text files, and each job has to be rated by you or an AI tool before it can be ranked.
 - Anyone who wants applications sent for them. Nothing here submits applications.
 
 ## Why it doesn't auto-apply everywhere
@@ -72,11 +78,11 @@ If the site's rules are unknown, the job goes to READY, never AUTO. [APPLY_RULES
 
 Hard rules run first: posting age, clearance, engineering roles, location, and minimum pay. Jobs posted more than 14 days ago are dropped, and so are jobs with no posting date. If pay isn't listed, the job stays in. A job needs a score of at least 80 to reach AUTO.
 
-## Try it
+## Run it on your own computer
 
 Needs Python 3 and nothing else.
 
-Read live jobs from a few public employer feeds (Greenhouse, Lever, and Ashby):
+Read live jobs from a few public employer feeds (Greenhouse, Lever, Ashby, Workable, and SmartRecruiters):
 
 ```
 python3 find_jobs.py companies.example.csv search.example.json found.csv
