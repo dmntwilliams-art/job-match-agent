@@ -104,3 +104,10 @@
 - Checked short feed names by reading the postings. Left out two that belonged to other companies.
 - Totals went from 268 recent jobs at 56 companies to 320 at 73. IT support gained the most ground, from 17 to 28.
 - Found that the 14-day limit hides most penetration testing jobs. 53 matched with no age limit, 4 with it.
+
+## 2026-12-29: Other hiring systems
+
+- Looked up which hiring systems a sample of security firms use. Seven firms used seven different setups: Workday, Dayforce, UKG Ready, JazzHR, Workable, Paylocity, and a plain web page.
+- Workable and SmartRecruiters document public job feeds that need no login. They're next to add.
+- Not built yet. Both need to be tested on live jobs first.
+- No single system covers most of these firms, so some will still need a web search.
