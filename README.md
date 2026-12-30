@@ -4,7 +4,7 @@ An AI-assisted workflow that finds job postings, filters them against hard rules
 
 **Goal:** Automate as much of the job search as site rules allow. If a site asks for human verification, the agent moves on.
 
-**Status:** Steps 1 to 3 have had a first test run. Step 4 works on sample data. Steps 5 to 7 are planned. Nothing here submits applications yet.
+**Status:** Steps 1 to 3 have had a first test run. Step 4 works on sample data. Step 7 has a private tracker. Steps 5 and 6 are planned. Nothing here submits applications yet.
 
 ## Why it doesn't auto-apply everywhere
 
@@ -16,7 +16,7 @@ So I changed the design. Every job gets one of three lanes:
 - **READY:** The application is prepared and I submit it.
 - **SKIP:** The site asks for human verification. The agent doesn't try to solve it or retry. It logs the job and moves on.
 
-If the site's rules are unknown, the job goes to READY, never AUTO.
+If the site's rules are unknown, the job goes to READY, never AUTO. [APPLY_RULES.md](APPLY_RULES.md) lists what I've checked so far.
 
 ## How it works
 
@@ -28,7 +28,7 @@ If the site's rules are unknown, the job goes to READY, never AUTO.
 | 4. Sort | Assign AUTO, READY, or SKIP | Script | Tested on sample data |
 | 5. Tailor | Draft a resume version from real experience only | AI drafts, person edits | Planned |
 | 6. Apply | AUTO jobs go out under rules I approved. I submit READY jobs | Agent and person | Planned |
-| 7. Track | Log status and follow-up dates | AI and person | Planned |
+| 7. Track | Log each job's score, lane, and status in a private sheet | AI and person | Set up |
 
 ## Safeguards
 

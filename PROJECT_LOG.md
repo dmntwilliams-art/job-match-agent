@@ -31,3 +31,20 @@
 - Record whether I agree with each score, then adjust the weights.
 - Read each site's terms and record whether automation is permitted.
 - Build step 5, resume tailoring.
+
+## 2026-12-29: Tracker, company list, and apply rules
+
+**Goal:** Grow to about 1,000 companies and find out which ones permit automated applications.
+
+- Moved real results into a private tracker outside this repo.
+- Started a private company list from the US firms on an industry ranking of managed security providers.
+- Added APPLY_RULES.md. A site needs written permission to reach AUTO.
+- Checked four sites and systems. None is confirmed to permit automatic submission.
+
+**What this changed:** Reading jobs can grow to many companies. Submitting can't, so a person submits for now.
+
+**Next**
+
+- Record which application system each company uses.
+- Read jobs from public job feeds instead of searching one company at a time.
+- Add companies in batches and check rules before each batch.
