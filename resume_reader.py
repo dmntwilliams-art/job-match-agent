@@ -3,6 +3,7 @@
 The resume is read in memory in the person's own session. It isn't saved or sent anywhere.
 """
 import io
+import os
 import re
 import subprocess
 import sys
@@ -63,3 +64,17 @@ def summarize(text):
     stated = [int(next(g for g in m.groups() if g)) for m in STATED_YEARS.finditer(text)]
     stated = [y for y in stated if 0 < y <= 45]
     return {"skills": skills, "years": max(stated) if stated else None}
+
+
+def from_upload(upload):
+    """Run the upload button, keep only the skills and years, and drop the file and its text."""
+    picked = upload()
+    try:
+        for name, data in picked.items():
+            return summarize(read(name, data))
+        return None
+    finally:
+        for name in list(picked):
+            if os.path.exists(name):
+                os.remove(name)
+        picked.clear()

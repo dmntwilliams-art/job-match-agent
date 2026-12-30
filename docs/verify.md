@@ -45,7 +45,7 @@ In Colab, click **Show code** to see it before you press play.
 
 - **Reads** public job listings from five hiring systems: Greenhouse, Lever, Ashby, Workable, and SmartRecruiters.
 - **Doesn't ask** for your name, email, password, or payment.
-- **Resume is optional.** If you check `use_my_resume`, your file is read in your own Google session for skills and stated years. The uploaded copy is deleted right after, and what it found is forgotten when the session ends or you uncheck the box.
+- **Resume is optional.** If you check `use_my_resume`, your file is read in your own Google session for skills and stated years. The uploaded copy is deleted right after, and what it found is forgotten when the session ends or you uncheck the box. [More on privacy](privacy.md).
 - **Doesn't send** what you type or upload to me or to employers.
 - **Doesn't apply** to anything.
 

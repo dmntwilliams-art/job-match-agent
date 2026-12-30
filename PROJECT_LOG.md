@@ -146,3 +146,10 @@
 - People can upload a resume (PDF, Word, or text) to fill in skills and stated years. It's off by default, read in the person's own session, and the uploaded copy is deleted.
 - It doesn't guess total years from job dates, because overlapping jobs and gaps make that unreliable.
 - Searches can go past 14 days, up to any time.
+
+## 2026-12-29: Privacy check
+
+- Traced where personal details go. Found that the raw resume stayed in session memory after it was read, and fixed it so only skills and years are kept.
+- Added privacy_check.py, which runs the demo with a made-up resume and fails if anything personal leaves or gets saved.
+- Added a privacy page and an "Erase my info" button. The page also says what I can't control, like Google's own terms.
+- Testing the published copy caught a missing file: the rule that keeps resumes off GitHub had also blocked the code that reads them.

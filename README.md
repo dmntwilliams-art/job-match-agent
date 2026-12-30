@@ -14,6 +14,8 @@ Click the button and press play. The first search takes a minute or two. There's
 - **See if it fits you:** add your skills, years, and clearance, or upload your resume. It's optional, and it stays in your own Google session. Each job shows as Strong, Possible, or Stretch, with what they ask for next to what you have.
 - **Spot what's new:** every search marks the jobs you haven't seen.
 
+**Your information isn't collected.** There's no server, account, or database behind this, so your details never come to me or to employers. [How that works, and what I can't control](docs/privacy.md).
+
 **Not sure about the link?** [Check it yourself](docs/verify.md) with VirusTotal, urlscan.io, or Google Safe Browsing, and see exactly what the code does.
 
 ## How it works
