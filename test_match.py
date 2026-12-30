@@ -35,10 +35,14 @@ flat = " ".join(NURSE.split())
 place = find_jobs.load_search("fields/it.json" if __import__("os").path.exists("fields/it.json") else "fields/nursing.json")
 place = {**place, "title_include": [""], "title_exclude": []}
 job = lambda where, pay="": find_jobs.matches({"title": "Analyst", "location": where, "pay": pay}, place)
+student = rm.read_resume("Maya Brooks\nEDUCATION\nBachelor of Science in Marketing, State University, Expected May 2028\nGPA: 3.6\nSKILLS\nCanva, Excel, writing")
 checks = {
     "a matching nurse gets an A": good["letter"] == "A",
     "a nurse gets a D for a software job": bad["letter"] == "D",
     "a missing clearance holds the grade down": held["score"] <= 49 and held["cap"] == "clearance",
+    "a student counts as in school": rm.judge("Must be enrolled in a bachelor's degree program in marketing or business", student)["status"] == "met",
+    "the wrong major isn't a full match": rm.judge("Currently pursuing a bachelor's degree in computer science", student)["status"] == "partly",
+    "a GPA is compared": [rm.judge(f"GPA of {x} or above", student)["status"] for x in ("3.0", "3.8")] == ["met", "missing"],
     "it quotes the resume": len(quoted) >= 3,
     "every quote is really on the resume": all(" ".join(q.split()) in flat for q in quoted),
     "years come from the resume": me["years"] == 6,

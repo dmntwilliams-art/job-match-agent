@@ -263,3 +263,9 @@
 - Step 2 now asks about gaps as plain questions, like "Have you managed a team of sales reps?", and shows how to start the resume line. Lines that only introduce or describe the company don't count as requirements anymore.
 - Added 18 fields: engineering, legal, compliance and policy, operations, project and product management, design, science, manufacturing, construction, auto repair, real estate, social services, hospitality, doctors and other providers, solutions engineering, internships, and babysitting and pet care.
 - Added 65 employers with store, restaurant, school, and care jobs. Chains now show each store's job separately.
+
+## 2026-12-30: Fair grades for students
+
+- A posting that wants someone "currently enrolled" now counts being in school as a match. Before, it counted as a missing degree.
+- It compares majors and GPA when the posting names them.
+- "DaVinci Resolve," a video editor, is no longer read as robotic surgery.

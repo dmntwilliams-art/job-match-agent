@@ -58,7 +58,7 @@ HEALTH = {
     "First assisting": "first assist(?:ing|s|ant)?|assist(?:s|ing)? (?:the )?surgeons?", "Sterile technique": "steril(?:e|ity) (?:technique|field)|aseptic", "Scrubbing": "scrub(?:s|bing)?",
     "Suturing": "sutur(?:e|es|ing)|wound closure|closing incisions?", "Retraction": "retract(?:ion|ing|ors?)", "Hemostasis": "hemostasis|cauter\\w*", "Patient positioning": "position(?:s|ing)? (?:the )?patients?|patient positioning",
     "Instrument counts": "(?:sponge|instrument|needle|sharps)[^.]{0,30}counts?|counts? (?:sponges|instruments|needles)", "Vein harvesting": "vein harvest\\w*|(?-i:EVH)",
-    "Robotic surgery": "robot(?:ic|ics)?|da ?vinci", "Laparoscopic": "laparoscop\\w*", "Orthopedics": "orthop(?:a)?edic\\w*", "Cardiovascular": "cardio(?:vascular|thoracic)|(?-i:CVOR)|cardiac",
+    "Robotic surgery": "robot(?:ic|ics)?|da ?vinci(?! ?resolve)", "Laparoscopic": "laparoscop\\w*", "Orthopedics": "orthop(?:a)?edic\\w*", "Cardiovascular": "cardio(?:vascular|thoracic)|(?-i:CVOR)|cardiac",
     "Neurosurgery and spine": "neurosurg\\w*|spine", "General surgery": "general surgery", "OB/GYN": "ob/?gyn|gynecolog\\w*|labor (?:and|&) delivery", "Plastics": "plastic surgery|plastics", "Oral surgery": "oral (?:surg\\w*|(?:and|&) maxillofacial)|(?-i:OMFS)",
     "Ophthalmology": "ophthalm\\w*|cataract", "Sterile processing": "sterile processing|steriliz\\w*|autoclav\\w*|decontaminat\\w*", "Operating room": "operating rooms?|(?-i:\\bOR\\b(?= (?:staff|team|experience|setting|environment)))",
     "Ambulatory surgery": "ambulatory surg\\w*|(?-i:ASC)|surgery centers?", "PACU": "(?-i:PACU)|post[- ]anesthesia", "ICU": "(?-i:ICU)|critical care|intensive care", "Emergency": "emergency (?:room|department)|(?-i:\\bED\\b)",

@@ -368,7 +368,7 @@ LETTERS = {"A": ("#00705f", "Strong fit. Apply with confidence."), "B": ("#0b57d
 PARTS = {"must": "What they require", "duty": "What you'd do", "role": "Your past roles", "nice": "Nice to have"}
 CAPS = {"clearance": "a clearance I don't see on your resume", "years": "a lot more years than you have", "license": "a license or certification I don't see on your resume"}
 WHY = {
-    "degree": "Your degree covers this.", "degree_equal": "They accept experience in place of a degree.", "degree_going": "Your degree is still in progress.", "degree_no": "I don't see this degree.",
+    "degree": "Your degree covers this.", "degree_equal": "They accept experience in place of a degree.", "degree_going": "Your degree is still in progress.", "degree_no": "I don't see this degree.", "enrolled": "You're in school for this now.", "enrolled_major": "You're in school, but they name other majors.", "gpa": "Your GPA covers this.", "gpa_no": "They ask for a higher GPA.",
     "clearance": "Your clearance covers this.", "clearance_later": "They may help you get it later.", "clearance_no": "I don't see this clearance.",
     "license": "Your license covers this.", "license_no": "I don't see this license.", "years_unknown": "Your resume doesn't say how many years you have.",
 }

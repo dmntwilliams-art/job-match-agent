@@ -232,6 +232,16 @@ DEGREES = (("doctorate", 4, r"\bph\.?\s?d\b|doctorate|doctoral|juris doctor|\bM\
            ("bachelor's", 2, r"\bbachelor|\bb\.?\s?[as]\.?(?:\s?n\.?)?(?:,| in| degree|\s+[A-Z])|\bbsn\b|undergraduate degree|(?:college|university|4-year|four-year) degree"), ("associate degree", 1, r"\bassociate(?:['\u2019]?s)? (?:degree|of (?:science|arts|applied))\b|2-year degree|graduat(?:e|ed|ion) (?:of|from) (?:an? )?[\w ,]*(?:nursing|program|school)"),
            ("high school diploma", 0, r"high school|\bged\b"))
 GOING = r"in progress|expected|anticipated|pursuing|currently enrolled|candidate for|completing"
+ENROLLED = r"\b(?:must be|currently|actively|be|are|is)\s+(?:currently |actively )?(?:enrolled|pursuing|working toward)|\bcurrent (?:\w+ ){0,3}student|\brising (?:junior|senior|sophomore)|^(?:enrolled|pursuing|enrollment) \b|students? (?:currently )?pursuing"
+GPA = r"\bGPA\b|grade[- ]point average"
+MAJORS = (r"computer|software|information (?:systems|technology|security)|cyber|data (?:science|analytics)", r"engineer|construction|architect", r"business|marketing|financ|accounting|economic|management|supply chain|\bMBA\b", r"communication|journalis|marketing|english|public relations|media", r"nurs|pharm|medic|health|kinesi|therap|dental",
+          r"biolog|chemi|physic|food|math|statistic|environment|science(?! in)(?!.{0,30}(?:program|degree))", r"social work|psycholog|counsel|human services|education|sociolog|child", r"design|film|\barts?\b(?! in)|music|fashion|animation", r"\blaw\b|legal|criminal justice|politic|government|public policy")
+
+
+def majors_fit(line, proof):
+    """False only when the posting names majors and the resume's degree names different ones."""
+    want, mine = ({i for i, p in enumerate(MAJORS) if re.search(p, re.sub(r"(?i)(?:bachelor|master|associate)(?:['\u2019]?s)? of (?:science|arts)|\b(?:university|college|school) of \w+|\w+ (?:university|college)|field of study", " ", x), re.I)} for x in (line, proof))
+    return not want or not mine or bool(want & mine) or bool(re.search(r"any (?:major|field|discipline)|all majors", line, re.I))
 CLEAR = (("TS/SCI", 4, r"ts\s?/\s?sci|top secret\s?/\s?sci"), ("Top Secret", 3, r"top[- ]secret|\bts clearance"), ("Secret", 2, r"\bsecret\b"), ("Public Trust", 1, r"public trust"))
 
 
@@ -303,6 +313,9 @@ def judge(line, r):
             out.update(status="met", value=1.0, why="degree")
         elif equal and (r["years"] or 0) >= 4:
             out.update(status="met", value=.85, why="degree_equal")
+        elif r["going"] >= asked and re.search(ENROLLED, line, re.I):  # They want someone who is still in school.
+            fits = majors_fit(line, find_line(r, "|".join(p for _, level, p in DEGREES if level <= r["going"])))
+            out.update(status="met" if fits else "partly", value=1.0 if fits else .5, why="enrolled" if fits else "enrolled_major")
         elif r["going"] >= asked:
             out.update(status="partly", value=.55, why="degree_going")
         elif asked == 0 and (r["degree"] > 0 or r["going"] > 0):
@@ -313,6 +326,26 @@ def judge(line, r):
         rest = [y for y in [years] if y and not equal]
         if rest and r["years"] is not None and r["years"] < years:
             out.update(status="partly" if out["value"] > 0 else "missing", value=min(out["value"], .5), why="years_no")
+        return out
+    if re.search(GPA, line, re.I):
+        out["hard"] = True
+        proof = find_line(r, GPA)
+        mine, want = (re.search(r"\b[0-4]\.\d{1,2}\b", x) for x in (proof, line))
+        if not mine or not want:
+            out.update(status="ask", why="gpa_ask")
+        elif float(mine.group()) >= float(want.group()):
+            out.update(status="met", value=1.0, why="gpa", proof=proof)
+        else:
+            out.update(why="gpa_no", proof=proof)
+        return out
+    if re.search(ENROLLED, line, re.I) and re.search(r"student|college|universit|undergraduate|degree|\bschool\b", line, re.I):
+        out["hard"] = True
+        if r["going"] >= 0:
+            proof = find_line(r, GOING)
+            fits = majors_fit(line, proof)
+            out.update(status="met" if fits else "partly", value=1.0 if fits else .5, why="enrolled" if fits else "enrolled_major", proof=proof)
+        else:
+            out.update(status="ask", why="enrolled_ask")
         return out
     if re.search(r"\blicen[cs]", line, re.I) and not re.search(r"software licen|licen[cs]ing|licen[cs]e (?:agreement|management)", line, re.I):
         out["hard"] = True
