@@ -1,0 +1,42 @@
+name: Test feedback
+description: Tell me what worked, what didn't, and what you'd change
+title: "Feedback: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing. Answer as many as you like.
+        **This page is public, so leave out your resume, contact details, and anything private.**
+  - type: input
+    id: searched
+    attributes:
+      label: What did you search for?
+      placeholder: Cybersecurity, or your own job titles
+  - type: dropdown
+    id: useful
+    attributes:
+      label: How useful were the results?
+      options: [Very useful, Somewhat useful, Not very useful, It didn't work]
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Which jobs or matches were wrong?
+      description: Name the job and say why it didn't fit.
+  - type: textarea
+    id: missing
+    attributes:
+      label: What was missing?
+      description: Jobs, companies, skills, or industries.
+  - type: textarea
+    id: change
+    attributes:
+      label: What's the one thing you'd change?
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Did you get an error?
+      description: Paste the message or add a screenshot. Crop out anything personal first.

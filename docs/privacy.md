@@ -7,6 +7,7 @@
 | What you enter | What happens to it |
 |---|---|
 | Resume | Read in your own Google Colab session for skills and stated years. The uploaded copy and its text are deleted right after. |
+| Resume help for one job | Your file is read the same way. The page quotes your own lines back to you, then drops the file. The AI prompt it gives you holds job details, never your resume. If you paste your resume into an AI tool, that company's privacy rules apply. |
 | Skills, years, clearance, job titles | Used in your session to compare jobs. Never sent to job sites, employers, or me. |
 | Jobs you've already seen | Kept in your session. Saved to your own Google Drive only if you check `remember_between_visits`. That file holds job links and dates, nothing about you. |
 
@@ -15,13 +16,13 @@ The only sites it asks for jobs are Greenhouse, Lever, Ashby, Workable, and Smar
 ## What I can't control
 
 - **Google runs the session.** You sign in with your Google account, and Google's own privacy terms cover that.
-- **Saving a copy keeps your answers.** If you choose **File > Save a copy in Drive**, your form answers and results are saved in your Drive. Clear them before you share that copy.
+- **Saving a copy keeps your answers.** If you choose **File > Save a copy in Drive**, your form answers and results, including any resume lines shown, are saved in your Drive. Clear them before you share that copy.
 - **Job links open real employer sites.** Once you click one or apply, that company's privacy rules apply.
 - **Someone could copy this project and change it.** Only use the link on [the official page](../README.md), and [check it first](verify.md).
 
 ## Erase your info
 
-Press play on **Erase my info** under the search form. It clears your details from the session and deletes the Drive file if you made one. Then choose **Edit > Clear all outputs**. Closing the session with **Runtime > Disconnect and delete runtime** wipes the rest.
+Press play on **Erase my info** below the search form. It clears your details from the session and deletes the Drive file if you made one. Then choose **Edit > Clear all outputs**. Closing the session with **Runtime > Disconnect and delete runtime** wipes the rest.
 
 ## Check it yourself
 

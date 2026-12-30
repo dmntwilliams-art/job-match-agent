@@ -74,11 +74,12 @@ def main():
         space = {}
         try:
             exec(code, space)
+            exec("".join(cells[2]["source"]), space)  # The resume help.
         finally:
             builtins.open, urllib.request.urlopen = real_open, real_urlopen
         left_behind = os.listdir(".")
         kept = json.dumps(space["my_resume"])
-        exec("".join(cells[2]["source"]), space)
+        exec("".join(cells[3]["source"]), space)
         os.chdir(HERE)
 
     problems = []

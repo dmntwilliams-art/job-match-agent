@@ -153,3 +153,13 @@
 - Added privacy_check.py, which runs the demo with a made-up resume and fails if anything personal leaves or gets saved.
 - Added a privacy page and an "Erase my info" button. The page also says what I can't control, like Google's own terms.
 - Testing the published copy caught a missing file: the rule that keeps resumes off GitHub had also blocked the code that reads them.
+
+## 2026-12-29: Shorter results, resume help, and feedback
+
+- First full run in Colab with a real resume worked, and showed three problems:
+  - A lone star in the skills box counted as every skill.
+  - "AI, SOC, cyber analyst" matched any title with "AI," including a sales job. It's now read as three kinds of analyst.
+  - A "future opportunities" ad showed up as a real job.
+- Results are shorter now, with extra information under Details. Weaker matches are hidden by default.
+- Added resume help for one job. It sorts the person's own lines and flags gaps. It doesn't write new claims.
+- Added a feedback page and form.

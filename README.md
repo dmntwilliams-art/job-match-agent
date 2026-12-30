@@ -12,6 +12,7 @@ Click the button and press play. The first search takes a minute or two. There's
 
 - **Search your way:** pick a field or type job titles, then narrow by state, remote, level, and age. Boolean searches like `(soc OR cyber*) AND analy* NOT manager` work.
 - **See if it fits you:** add your skills, years, and clearance, or upload your resume. It's optional, and it stays in your own Google session. Each job shows as Strong, Possible, or Stretch, with what they ask for next to what you have.
+- **Point your resume at one job:** see which of your own lines to move up and what the job asks for that you don't show. It never makes up experience.
 - **Spot what's new:** every search marks the jobs you haven't seen.
 
 **Your information isn't collected.** There's no server, account, or database behind this, so your details never come to me or to employers. [How that works, and what I can't control](docs/privacy.md).
@@ -87,6 +88,10 @@ python3 score_jobs.py jobs.example.csv rubric.example.json 2026-12-29
 ```
 
 </details>
+
+## Tested it?
+
+[Leave feedback](docs/feedback.md). Tell me what was wrong, what was missing, and what you'd change.
 
 ## Follow the project
 

@@ -8,3 +8,4 @@ __pycache__/
 found.csv
 # The code that reads a resume, not a resume
 !resume_reader.py
+!resume_help.py

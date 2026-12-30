@@ -155,7 +155,7 @@ def compare(text, skills=(), years=None, clearance=""):
         (len(have) >= 2 and share >= 0.4) or (len(have) >= hits_needed and share >= 0.15)
     ):
         match = "Strong"
-    elif skills and (have or len(missing) < 3) or not skills:
+    elif not skills or len(have) >= (2 if len(skills) >= 5 else 1) or (not have and not missing):
         match = "Possible"
     else:
         match = "Stretch"

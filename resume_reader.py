@@ -66,12 +66,12 @@ def summarize(text):
     return {"skills": skills, "years": max(stated) if stated else None}
 
 
-def from_upload(upload):
-    """Run the upload button, keep only the skills and years, and drop the file and its text."""
+def from_upload(upload, use=summarize):
+    """Run the upload button, return only what `use` takes from the text, and drop the rest."""
     picked = upload()
     try:
         for name, data in picked.items():
-            return summarize(read(name, data))
+            return use(read(name, data))
         return None
     finally:
         for name in list(picked):

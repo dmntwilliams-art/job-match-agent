@@ -13,6 +13,7 @@ import word_search
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SENIOR = r"\b(senior|sr|staff|principal|lead|head|director|manager|chief|vp|vice president|iii|iv)\b"
+STANDING_AD = r"future opportunit|evergreen|talent (network|pool|community)|general (application|interest)|resume drop"
 STATES = dict(pair.split(":") for pair in (
     "Alabama:AL Alaska:AK Arizona:AZ Arkansas:AR California:CA Colorado:CO Connecticut:CT Delaware:DE "
     "Florida:FL Georgia:GA Hawaii:HI Idaho:ID Illinois:IL Indiana:IN Iowa:IA Kansas:KS Kentucky:KY "
@@ -36,7 +37,8 @@ _cache = {"jobs": [], "read_at": 0}
 
 
 def words(text):
-    return [w.strip() for w in text.split(",") if w.strip()]
+    """Split on commas. A lone star would match everything, so it's ignored."""
+    return [w.strip() for w in text.split(",") if w.strip(" *\"'")]
 
 
 def place_pattern(state):
@@ -75,7 +77,7 @@ def read_all(companies="companies.it.example.csv"):
 def search(jobs, field_file, titles="", state="", remote="", level="", skip="", days=14, today=None):
     today = today or date.today()
     rules = find_jobs.load_search(os.path.join(HERE, "fields", field_file + ".json"))
-    wanted, skipped = word_search.parse(titles), word_search.parse(skip)
+    wanted, skipped = word_search.parse(word_search.share_role(titles)), word_search.parse(skip)
     if wanted:
         # Their own titles replace the ready-made ones.
         rules = {**rules, "title_include": [""], "title_exclude": []}
@@ -86,6 +88,7 @@ def search(jobs, field_file, titles="", state="", remote="", level="", skip="", 
         in_state = state in STATES or state == "Washington, D.C."
         if (
             find_jobs.recent(job, days, today)
+            and not re.search(STANDING_AD, title, re.I)
             and find_jobs.matches(job, rules)
             and (not wanted or wanted(title))
             and not (skipped and skipped(title))

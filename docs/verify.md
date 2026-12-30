@@ -38,6 +38,7 @@ Everything it runs is public:
 - [word_search.py](../word_search.py): understands searches like `cyber* NOT manager`
 - [experience_match.py](../experience_match.py): compares postings with what you type
 - [resume_reader.py](../resume_reader.py): reads your resume, only if you choose to add it
+- [resume_help.py](../resume_help.py): compares your resume with one job
 
 In Colab, click **Show code** to see it before you press play.
 

@@ -51,6 +51,29 @@ def term_found(term, text):
     return any(found(p, text) for p in [term, *SHORT_FORMS.get(term.lower(), [])])
 
 
+KINDS = set(
+    "ai soc cyber cybersecurity security sec data it cloud network ml grc risk fraud threat privacy compliance policy "
+    "business financial finance software systems infosec appsec dfir ir cti bi legal marketing operations ops hr".split()
+)
+ROLES = set(
+    "analyst engineer manager specialist administrator admin architect consultant developer scientist investigator "
+    "technician lead director coordinator associate officer auditor assessor".split()
+)
+
+
+def share_role(query):
+    """Read "ai, soc, cyber analyst" the way people mean it: three kinds of analyst."""
+    parts = [p.strip() for p in query.split(",") if p.strip()]
+    if len(parts) < 2 or re.search(r'["()*|&]|\b(?:and|or|not)\b', query, re.I):
+        return query
+    last = parts[-1].split()
+    role = last[-1].lower()
+    role = role[:-1] if role.endswith("s") else role
+    if len(last) != 2 or role not in ROLES or last[0].lower() not in KINDS:
+        return query
+    return ", ".join(f"{p} {last[-1]}" if p.lower() in KINDS else p for p in parts)
+
+
 def tokenize(query):
     query = query.replace("\u201c", '"').replace("\u201d", '"')
     if query.count('"') % 2:
