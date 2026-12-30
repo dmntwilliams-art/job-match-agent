@@ -203,3 +203,12 @@
 - Added entry level, job type, and lowest pay to More options. The first screen didn't change.
 - Added `test_pay.py`, so a later change can't quietly break pay.
 - Not built: job alerts and saved jobs. Both need to store something about the person, so they need a privacy plan first.
+
+## 2026-12-30: 480 employers and one search box
+
+- Searched for articles and open lists that show who's hiring in these fields. Tested about 300 names against live feeds and added 82 employers. Each one had a recent U.S. job in one of the 11 fields that day.
+- One source was [open-jobs-data](https://github.com/ConorsCode/open-jobs-data) (MIT license), an open list of employers and their job feeds.
+- The test on all 480 employers read 49,590 open jobs and found 1,120 different recent matches. It took about a minute.
+- Combined the field and job title boxes. People can start typing or pick from the list. "Accounting," "HR," "MD," and small typos all work.
+- `find_jobs.py` now reads several hiring systems at once, like the demo does.
+- Found six more hiring systems with documented public feeds. They're next.

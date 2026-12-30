@@ -33,7 +33,9 @@ See the [field counts](fields/README.md) for the latest test.
 ## Stage 3: Beyond IT (started)
 
 - [x] Sales, marketing, finance, and HR, each with its own title rules and skills list
-- [x] 158 more employers for those fields
+- [x] 240 more employers, for 480 in total
+- [x] Boxes that search as you type and fix small typos
+- [ ] More hiring systems that publish job feeds: Recruitee, Personio, Pinpoint, Gem, Polymer, and Teamtailor
 - [ ] Feedback from people who work in each one
 - [ ] More industries, chosen by where good public feeds exist
 - [ ] License, shift, and commute rules for jobs that need them

@@ -34,7 +34,6 @@ CITIES = {
     "Virginia": "reston|mclean|chantilly|herndon",
 }
 REFRESH_MINUTES = 30
-AT_ONCE = {"greenhouse": 4, "ashby": 3, "lever": 2}  # Requests at the same time, per system.
 _cache = {"jobs": [], "read_at": 0}
 
 
@@ -83,7 +82,7 @@ def read_all(companies=COMPANY_LISTS):
         return c["company"], found
 
     # Each hiring system gets its own small line, so none of them is hit hard.
-    lines = {s: ThreadPoolExecutor(AT_ONCE.get(s, 1)) for s in {c["system"] for c in rows}}
+    lines = {s: ThreadPoolExecutor(find_jobs.AT_ONCE.get(s, 1)) for s in {c["system"] for c in rows}}
     waiting = [lines[c["system"]].submit(read_one, c) for c in rows]
     jobs, skipped = [], []
     for done, result in enumerate(waiting, 1):

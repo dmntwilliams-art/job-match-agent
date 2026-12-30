@@ -19,6 +19,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 
 FEEDS = {
@@ -28,6 +29,7 @@ FEEDS = {
     "workable": "https://www.workable.com/api/accounts/{}?details=true",
     "smartrecruiters": "https://api.smartrecruiters.com/v1/companies/{}/postings?limit=100",
 }
+AT_ONCE = {"greenhouse": 4, "ashby": 3, "lever": 2}  # Requests at the same time, per system.
 BUSY_WAITS = (20, 40, None)  # Seconds to wait when a site says to slow down.
 FIELDS = ["company", "title", "location", "posted", "pay", "url"]
 
@@ -204,9 +206,19 @@ def main():
         companies = list(csv.DictReader(f))
     search = load_search(sys.argv[2])
     found, read, feeds = {}, 0, 0
-    for c in companies:
+
+    def read_one(c):
         try:
-            jobs = list(read_jobs(c["system"], fetch(c["system"], c["token"]), c["token"]))
+            return list(read_jobs(c["system"], fetch(c["system"], c["token"]), c["token"]))
+        finally:
+            time.sleep(0.5)  # Go easy on the feeds.
+
+    # Each hiring system gets its own small line, so none of them is hit hard.
+    lines = {s: ThreadPoolExecutor(AT_ONCE.get(s, 1)) for s in {c["system"] for c in companies}}
+    waiting = [(c, lines[c["system"]].submit(read_one, c)) for c in companies]
+    for c, result in waiting:
+        try:
+            jobs = result.result()
         except urllib.error.HTTPError as error:
             problem = "busy, try again later" if error.code == 429 else "no feed found"
             print(f"{c['company']}: {problem} (HTTP {error.code})")
@@ -224,7 +236,6 @@ def main():
         print(f"{c['company']}: {len(jobs)} open, {len(kept)} relevant")
         for j in kept:
             found[j["url"]] = {"company": c["company"], **j}
-        time.sleep(0.5)  # Go easy on the feeds.
     rows = sorted(found.values(), key=lambda j: j["posted"], reverse=True)
     with open(sys.argv[3], "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, FIELDS, extrasaction="ignore")

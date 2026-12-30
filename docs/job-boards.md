@@ -12,6 +12,8 @@ This project reads employer career pages. It doesn't read the sites below, so se
 | Finance | [eFinancialCareers](https://www.efinancialcareers.com/) | Banking, investing, and finance technology jobs |
 | HR | [SHRM HR Jobs](https://jobs.shrm.org/) | HR jobs from the main HR association |
 
+More sales, marketing, finance, and HR jobs are on [We Work Remotely](https://weworkremotely.com/categories/remote-sales-and-marketing-jobs) (remote sales and marketing) and [FlexJobs' list of 100 remote employers](https://www.flexjobs.com/blog/post/100-top-companies-with-remote-jobs/), which is free to read.
+
 Checked December 30, 2026. Never pay to apply for a job, and be careful with any posting that asks for bank details or your Social Security number before you have an offer.
 
 [Back to the main page](../README.md)

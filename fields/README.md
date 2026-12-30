@@ -4,19 +4,19 @@ Pick the file that matches the job you want. Each one has the job titles to look
 
 | Field | File | Recent jobs, Dec. 30, 2026 |
 |---|---|---|
-| Software engineering | [software-engineering.json](software-engineering.json) | 188 |
-| Cybersecurity | [cybersecurity.json](cybersecurity.json) | 83 |
-| Data and AI | [data-ai.json](data-ai.json) | 68 |
-| Cloud, DevOps, and site reliability | [cloud-devops.json](cloud-devops.json) | 33 |
-| Help desk, systems, and networking | [it-support-networking.json](it-support-networking.json) | 31 |
+| Software engineering | [software-engineering.json](software-engineering.json) | 216 |
+| Cybersecurity | [cybersecurity.json](cybersecurity.json) | 91 |
+| Data and AI | [data-ai.json](data-ai.json) | 83 |
+| Cloud, DevOps, and site reliability | [cloud-devops.json](cloud-devops.json) | 37 |
+| Help desk, systems, and networking | [it-support-networking.json](it-support-networking.json) | 37 |
 | Architecture | [architecture.json](architecture.json) | 8 |
-| Penetration testing and red team | [penetration-testing.json](penetration-testing.json) | 7 |
-| Sales and customer success | [sales.json](sales.json) | 313 |
-| Marketing and creative | [marketing.json](marketing.json) | 124 |
-| Finance and accounting | [finance.json](finance.json) | 58 |
-| HR and recruiting | [hr-recruiting.json](hr-recruiting.json) | 58 |
+| Penetration testing and red team | [penetration-testing.json](penetration-testing.json) | 9 |
+| Sales and customer success | [sales.json](sales.json) | 379 |
+| Marketing and creative | [marketing.json](marketing.json) | 145 |
+| Finance and accounting | [finance.json](finance.json) | 73 |
+| HR and recruiting | [hr-recruiting.json](hr-recruiting.json) | 73 |
 
-Counts are U.S. or remote jobs posted in the last 14 days, from 398 employers. Some jobs match more than one field. A job posted in several cities counts once.
+Counts are U.S. or remote jobs posted in the last 14 days, from 480 employers. Some jobs match more than one field. A job posted in several cities counts once.
 
 ## Use one
 

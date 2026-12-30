@@ -7,6 +7,7 @@ from IPython.display import HTML, display
 
 import experience_match
 import find_jobs as feeds
+import form_help
 import personal_search
 import resume_help
 import resume_reader
@@ -117,8 +118,17 @@ def row(number, j, skills, personal):
 
 
 def find_jobs(field, job_title="", state="", where="", use_my_resume=False):
-    """Step 1."""
-    session["basics"] = dict(field=field, job_title=job_title.strip(), state=state, where=where)
+    """Step 1. The first box takes a field or any job title."""
+    title, note = job_title.strip(), ""
+    if not title:
+        field, title, note = form_help.job(field)
+        if not field and not title:
+            return print(note)
+    state, place_note = form_help.state(state)
+    for line in filter(None, (note, place_note)):
+        print(line)
+    # With a job title, any field file works, because the title replaces its rules.
+    session["basics"] = dict(field=field if field in FIELDS else "Cybersecurity", job_title=title, state=state, where=where)
     if not use_my_resume:
         session["resume"] = None  # Unchecking the box forgets it.
     elif not session["resume"]:
@@ -214,7 +224,7 @@ def show_results():
     name = e(basics["job_title"] or basics["field"])
     if not total:
         print(f"\nNo matches this time. I checked {len(everything):,} open jobs. Try one of these:")
-        print("- Use a shorter job title, or clear it and pick a field.")
+        print("- Use a shorter job title, or pick a field from the list.")
         print("- Set State to Anywhere in the U.S.")
         print("- Open More options and look further back than 14 days.")
         print(f"\nLooking for something that should be here? Tell me: {FEEDBACK}")

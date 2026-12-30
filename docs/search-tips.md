@@ -2,7 +2,9 @@
 
 You don't need any of this. A plain job title like `help desk` works fine. These are for when you want more control.
 
-## In the job title box
+## In the job box
+
+Pick from the list, or type anything. Short names like "accounting" or "HR" show a whole field, and small typos are fixed. For more control:
 
 | Type this | To find |
 |---|---|
@@ -27,7 +29,7 @@ These are keyword checks, not a prediction. If you've done something a posting a
 
 ## Good to know
 
-- It checks almost 400 employers. Most are tech companies, with some agencies, retailers, media, and finance companies. [Other places to look](job-boards.md).
+- It checks 480 employers. Most are tech companies, with some agencies, retailers, media, and finance companies. [Other places to look](job-boards.md).
 - Pay comes from the job feed or the posting itself. If it depends on location or level, you'll see the full range. Some employers don't list it.
 - **Lowest_pay_I_want** compares with the top of the range, and keeps jobs that don't list pay.
 - **Entry level** means the posting asks for 2 years or less, or the title says it's a starter job.

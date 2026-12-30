@@ -1,4 +1,4 @@
-![Job Match Agent. Recent jobs, filtered by your rules. 42,851 open jobs, 944 matches.](assets/banner.png)
+![Job Match Agent. Recent jobs, filtered by your rules. 49,590 open jobs, 1,120 matches.](assets/banner.png)
 
 # Job Match Agent
 
@@ -11,7 +11,7 @@ Job searching means checking dozens of career pages and reading old posts that d
 **New to this? It takes three clicks:**
 
 1. Click the button above and sign in with a free Google account.
-2. In **Step 1**, pick a field or type a job title. Check **Use_my_resume** if you want to see how well each job fits you.
+2. In **Step 1**, start typing a job, like "accounting" or "help desk," or pick one from the list. Check **Use_my_resume** if you want to see how well each job fits you.
 3. Press the play button (the circle with a triangle). Your jobs show up in a minute or two.
 
 Found one you like? **Step 2** shows how to point your resume at it. It uses only what's already there and never makes up experience.
@@ -49,19 +49,19 @@ If a site's rules are unknown, the job goes to READY, never AUTO. No site has be
 
 | Field | Recent jobs found |
 |---|---|
-| Sales and customer success (new) | 313 |
-| Software engineering | 188 |
-| Marketing and creative (new) | 124 |
-| Cybersecurity | 83 |
-| Data and AI | 68 |
-| Finance and accounting (new) | 58 |
-| HR and recruiting (new) | 58 |
-| Cloud and DevOps | 33 |
-| IT support and networking | 31 |
+| Sales and customer success (new) | 379 |
+| Software engineering | 216 |
+| Marketing and creative (new) | 145 |
+| Cybersecurity | 91 |
+| Data and AI | 83 |
+| Finance and accounting (new) | 73 |
+| HR and recruiting (new) | 73 |
+| Cloud and DevOps | 37 |
+| IT support and networking | 37 |
+| Penetration testing | 9 |
 | Architecture | 8 |
-| Penetration testing | 7 |
 
-From a December 30, 2026 test of 398 employers with 42,851 open jobs. Counts are U.S. or remote jobs posted in the last 14 days. That's 944 different jobs, and some match more than one field. A job posted in several cities counts once. The list keeps growing, and the browser demo always uses the latest one. [See the settings](fields/README.md), or [other places to look](docs/job-boards.md).
+From a December 30, 2026 test of 480 employers with 49,590 open jobs. Counts are U.S. or remote jobs posted in the last 14 days. That's 1,120 different jobs, and some match more than one field. A job posted in several cities counts once. The list keeps growing, and the browser demo always uses the latest one. [See the settings](fields/README.md), or [other places to look](docs/job-boards.md).
 
 ## Who it helps right now
 
