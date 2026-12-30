@@ -24,6 +24,11 @@ FIELDS = {
     "Marketing and creative": "marketing",
     "Finance and accounting": "finance",
     "HR and recruiting": "hr-recruiting",
+    "Surgery and operating room": "surgical",
+    "Nursing": "nursing",
+    "Medical assisting and patient care": "patient-care",
+    "Therapy and behavioral health": "therapy",
+    "Medical office and billing": "medical-office",
 }
 MOST = 150  # Reading more postings than this at once takes too long.
 COLORS = {"Strong": "#1a7f37", "Possible": "#8a5a00", "Stretch": "#5f6368"}
@@ -95,11 +100,15 @@ def row(number, j, skills, personal):
     new = pill("NEW", "#0b57d0") + " " if j["new"] else ""
     short = [f"{len(j['have'])} of {len(j['have']) + len(j['missing'])} skills"] if skills else []
     short += [a.split(" (")[0] for a in j["asks"]]
-    short += [j["kind"]] if j["kind"] in ("Part time", "Contract or temporary") else []
+    short += [j["kind"]] if j["kind"] in ("Part time", "Contract or temporary", "As needed (PRN)") else []
+    short += ["Oral surgery office"] if j["oral"] else []
+    short += [" or ".join(j["licenses"][:3]) + (" and more" if len(j["licenses"]) > 3 else "")] if j["licenses"] else []
     more = [
         ("Keep in mind", e("; ".join(j.get("concerns") or []).capitalize())),
         ("You have", listed(j["have"]) if skills else ""),
         ("Also mentions" if skills else "Skills mentioned", listed(j["missing"])),
+        ("Certifications and licenses mentioned", listed(j["licenses"])),
+        ("Schedule mentioned", e(", ".join(j["shifts"]).capitalize())),
         ("They ask for", "; ".join(e(a) for a in j["asks"])),
         ("Pay", "It depends on location or level. This is the full range." if j["pay_varies"] else ""),
     ]
@@ -117,18 +126,18 @@ def row(number, j, skills, personal):
     return "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
 
 
-def find_jobs(field, job_title="", state="", where="", use_my_resume=False):
+def find_jobs(field, job_title="", state="", where="", use_my_resume=False, another_job=""):
     """Step 1. The first box takes a field or any job title."""
-    title, note = job_title.strip(), ""
-    if not title:
-        field, title, note = form_help.job(field)
-        if not field and not title:
-            return print(note)
-    state, place_note = form_help.state(state)
-    for line in filter(None, (note, place_note)):
+    if job_title.strip():  # Pages opened before December 30, 2026 have a separate box for this.
+        wanted, notes = [("", job_title.strip())], []
+    else:
+        wanted, notes = form_help.jobs(field, another_job)
+    if not wanted:
+        return print(notes[0])
+    states, place_note = form_help.states(state)
+    for line in filter(None, (*notes, place_note)):
         print(line)
-    # With a job title, any field file works, because the title replaces its rules.
-    session["basics"] = dict(field=field if field in FIELDS else "Cybersecurity", job_title=title, state=state, where=where)
+    session["basics"] = dict(wanted=wanted, states=states, where=where)
     if not use_my_resume:
         session["resume"] = None  # Unchecking the box forgets it.
     elif not session["resume"]:
@@ -180,11 +189,22 @@ def show_results():
 
     days = 36500 if options["posted"] == "Any time" else int(options["posted"].split()[0])
     everything = personal_search.read_all()
-    field = FIELDS[basics["field"]]
-    jobs = personal_search.search(
-        everything, field, basics["job_title"], basics["state"], basics["where"],
-        options["level"], options["skip_words"], days,
-    )
+
+    def look(within):
+        """Every job asked for, once each."""
+        found = {}
+        for field, title in basics["wanted"]:
+            # With a job title, any field file works, because the title replaces its rules.
+            file = FIELDS.get(field, "cybersecurity")
+            group = "" if title else feeds.load_search(os.path.join(personal_search.HERE, "fields", file + ".json")).get("skill_set", "it")
+            for j in personal_search.search(
+                everything, file, form_help.search_for(title), basics["states"], basics["where"], options["level"], options["skip_words"], within,
+            ):
+                if form_help.right_job(title, j["title"]):
+                    found.setdefault((j["company"], j["title"]), {**j, "group": group})
+        return sorted(found.values(), key=lambda j: j["posted"], reverse=True)
+
+    jobs = look(days)
     total = len(jobs)
     first, jobs = seen.mark(jobs, MOST)
     new_count = sum(j["new"] for j in jobs)
@@ -192,20 +212,18 @@ def show_results():
         jobs = [j for j in jobs if j["new"]]
     if jobs:
         print("Comparing the postings...")
-    # A typed job title could be from any industry, so check every skill.
-    rules = feeds.load_search(os.path.join(personal_search.HERE, "fields", field + ".json"))
-    skill_set = "" if basics["job_title"] else rules.get("skill_set", "it")
-    jobs = experience_match.add_matches(jobs, skills, years, options["clearance"], MOST, skill_set)
+    jobs = experience_match.add_matches(jobs, skills, years, options["clearance"], MOST)
     jobs = [personal_search.tidy(j) for j in jobs]
     read, asked_pay = len(jobs), yearly(options["min_pay"])
     if options["min_pay"].strip() and not asked_pay:
         print("Type your lowest pay as a number, like 60000 or 25 an hour. It wasn't used this time.")
     if options["level"] == "Entry level":
         jobs = [j for j in jobs if j["entry"]]
-    if options["job_type"] == "Full time":  # Most full-time jobs don't say so.
-        jobs = [j for j in jobs if j["kind"] in ("Full time", "")]
-    elif options["job_type"] != "Any type":
-        jobs = [j for j in jobs if j["kind"] == options["job_type"]]
+    kinds = form_help.job_types(options["job_type"])
+    if kinds:
+        if "Full time" in kinds:  # Most full-time jobs don't say so.
+            kinds.append("")
+        jobs = [j for j in jobs if j["kind"] in kinds]
     if asked_pay:
         jobs = [j for j in jobs if j["top_pay"] is None or j["top_pay"] >= asked_pay]
     if read and not jobs:
@@ -221,12 +239,15 @@ def show_results():
     jobs.sort(key=lambda j: (ORDER.get(j["match"], 3), not j["new"], -len(j["have"])))
     session["jobs"] = jobs
 
-    name = e(basics["job_title"] or basics["field"])
+    names = [title or field for field, title in basics["wanted"]]
+    name = e(" + ".join(names))
     if not total:
         print(f"\nNo matches this time. I checked {len(everything):,} open jobs. Try one of these:")
         print("- Use a shorter job title, or pick a field from the list.")
         print("- Set State to Anywhere in the U.S.")
-        print("- Open More options and look further back than 14 days.")
+        older = len(look(60)) if days < 60 else 0
+        found_older = f" That finds {older} from the last 60 days." if older else ""
+        print(f"- Open More options and look further back than {days} days.{found_older}")
         print(f"\nLooking for something that should be here? Tell me: {FEEDBACK}")
         return
     if not jobs and hidden:
@@ -245,6 +266,12 @@ def show_results():
         notes.append(f"Read {MOST} of {total}. Check Only_new_jobs in More options and run it again for the rest.")
     if asked_pay and any(j["top_pay"] is None for j in jobs):
         notes.append("Jobs that don't list pay are still shown.")
+    if any(j["licenses"] for j in jobs):
+        notes.append("Certifications can be required or just preferred, so check the posting. License rules vary by state.")
+    if days == 14 and total < 15:
+        older = len(look(60)) - total
+        if older > 0:
+            notes.append(f"{older} more were posted in the last 60 days. To see them, change Posted_in_the_last in More options.")
     if days > 14:
         notes.append("Some posts are older, so check that the job is still open.")
     if personal:

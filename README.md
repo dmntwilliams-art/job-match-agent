@@ -1,4 +1,4 @@
-![Job Match Agent. Recent jobs, filtered by your rules. 49,590 open jobs, 1,120 matches.](assets/banner.png)
+![Job Match Agent. Recent jobs, filtered by your rules. 87,950 open jobs, 3,572 matches.](assets/banner.png)
 
 # Job Match Agent
 
@@ -11,7 +11,7 @@ Job searching means checking dozens of career pages and reading old posts that d
 **New to this? It takes three clicks:**
 
 1. Click the button above and sign in with a free Google account.
-2. In **Step 1**, start typing a job, like "accounting" or "help desk," or pick one from the list. Check **Use_my_resume** if you want to see how well each job fits you.
+2. In **Step 1**, start typing a job, like "accounting" or "help desk," or pick one from the list. You can add more than one job and more than one state. Check **Use_my_resume** if you want to see how well each job fits you.
 3. Press the play button (the circle with a triangle). Your jobs show up in a minute or two.
 
 Found one you like? **Step 2** shows how to point your resume at it. It uses only what's already there and never makes up experience.
@@ -47,32 +47,55 @@ If a site's rules are unknown, the job goes to READY, never AUTO. No site has be
 
 ## Pick your field
 
+**Technology**
+
 | Field | Recent jobs found |
 |---|---|
-| Sales and customer success (new) | 379 |
-| Software engineering | 216 |
-| Marketing and creative (new) | 145 |
-| Cybersecurity | 91 |
-| Data and AI | 83 |
-| Finance and accounting (new) | 73 |
-| HR and recruiting (new) | 73 |
-| Cloud and DevOps | 37 |
-| IT support and networking | 37 |
-| Penetration testing | 9 |
-| Architecture | 8 |
+| Software engineering | 378 |
+| Data and AI | 175 |
+| Cybersecurity | 164 |
+| IT support and networking | 114 |
+| Cloud and DevOps | 79 |
+| Architecture | 23 |
+| Penetration testing | 13 |
 
-From a December 30, 2026 test of 480 employers with 49,590 open jobs. Counts are U.S. or remote jobs posted in the last 14 days. That's 1,120 different jobs, and some match more than one field. A job posted in several cities counts once. The list keeps growing, and the browser demo always uses the latest one. [See the settings](fields/README.md), or [other places to look](docs/job-boards.md).
+**Business**
+
+| Field | Recent jobs found |
+|---|---|
+| Sales and customer success | 696 |
+| Marketing and creative | 378 |
+| HR and recruiting | 237 |
+| Finance and accounting | 227 |
+
+**Health care (new)**
+
+| Field | Recent jobs found |
+|---|---|
+| Nursing | 440 |
+| Therapy and behavioral health | 359 |
+| Medical assisting and patient care | 271 |
+| Medical office and billing | 69 |
+| Surgery and operating room | 25 |
+
+From a December 30, 2026 test of 1,000 employers with 87,950 open jobs. Counts are U.S. or remote jobs posted in the last 14 days. That's 3,572 different jobs, and some match more than one field. A job posted in several cities counts once. The list keeps growing, and the browser demo always uses the latest one. [See the settings](fields/README.md), or [other places to look](docs/job-boards.md).
 
 ## Who it helps right now
 
-**Good fit:** people in the U.S. looking for work in IT, cybersecurity, sales, marketing, finance, or HR who want recent posts only and want the final say on every application.
+**Good fit:** people in the U.S. looking for work in technology, business, or health care who want recent posts only and want the final say on every application.
 
-The four new fields haven't been tried by people who work in them yet. Many of these employers are tech companies, so an accountant will see tech company jobs more than local firms. If something looks off, [tell me](docs/feedback.md).
+**Health care jobs show more detail:** certifications like CST, CSFA, or BLS, as-needed (PRN) work, and shifts when the posting says so.
+
+**What to know first**
+
+- Many big hospitals use hiring systems this can't read, so surgery is still thin. [Where else to look](docs/job-boards.md).
+- Most business employers here are tech companies, so an accountant will see those more than local firms.
+- The business and health fields haven't been tried by people who work in them yet. If something looks off, [tell me](docs/feedback.md).
 
 **Not a good fit yet:**
 
 - Fields where most employers don't use Greenhouse, Lever, Ashby, Workable, or SmartRecruiters
-- Jobs that depend on a state license, shift, or commute distance
+- Checking that you hold the right state license, or how far the commute is
 - Anyone who wants applications sent for them
 
 ## Why it doesn't auto-apply everywhere

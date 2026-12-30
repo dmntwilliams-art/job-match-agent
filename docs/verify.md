@@ -36,8 +36,10 @@ Everything it runs is public:
 - [try_it.ipynb](../try_it.ipynb): the page you use
 - [demo.py](../demo.py): what each box does when you press play
 - [personal_search.py](../personal_search.py) and [find_jobs.py](../find_jobs.py): find the jobs
+- [form_help.py](../form_help.py): understands what you type in the boxes
 - [word_search.py](../word_search.py): understands searches like `cyber* NOT manager`
 - [experience_match.py](../experience_match.py): compares postings with what you type
+- [pay.py](../pay.py) and [industry_skills.py](../industry_skills.py): find pay, skills, and certifications in a posting
 - [resume_reader.py](../resume_reader.py): reads your resume, only if you choose to add it
 - [resume_help.py](../resume_help.py): compares your resume with one job
 

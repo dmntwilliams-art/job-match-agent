@@ -42,7 +42,39 @@ HR = {
     "Onboarding": "onboarding", "Offboarding": "offboarding", "Training": "training|learning and development|(?-i:L&D)", "Coaching": "coach(?:ing)?", "Change management": "change management", "Workforce planning": "workforce planning|headcount",
     "Organizational design": "org(?:anizational)? design", "Talent acquisition": "talent acquisition", "Leave administration": "leaves? (?:administration|of absence|management)", "Immigration": "immigration|visas?", "Investigations": "investigations?", "Employer branding": "employer brand(?:ing)?",
 }
+# Certifications and licenses. These also show on their own line, because many jobs require them.
+HEALTH_LICENSES = {
+    "CSFA": "(?-i:CSFA)|certified surgical first assist(?:ant)?", "CSA": "(?-i:CSA)|certified surgical assistant",
+    "SA-C": "(?-i:SA-C|SAC)|surgical assistant[- ]certified", "CST": "(?-i:CST)|certified surgical tech(?:nologist|nician)?",
+    "TS-C": "(?-i:TS-C)|nationally certified surgical tech\\w*", "RNFA": "(?-i:C?RNFA)|registered nurse first assistant", "CNOR": "(?-i:CNOR)",
+    "CRCST": "(?-i:CRCST|CSPDT|CBSPD)|sterile processing cert\\w*", "RN": "(?-i:RN)|registered nurse", "LPN": "(?-i:LPN|LVN)|licensed (?:practical|vocational) nurse",
+    "CNA": "(?-i:CNA|GNA)|certified nursing assistant", "CMA/RMA": "(?-i:CMA|RMA|CCMA)|certified medical assistant", "NP": "(?-i:NP|CRNP|APRN)|nurse practitioner",
+    "BLS": "(?-i:BLS|CPR)|basic life support", "ACLS": "(?-i:ACLS)|advanced cardiac life support", "PALS": "(?-i:PALS)|pediatric advanced life support",
+    "ARRT": "(?-i:ARRT)", "Phlebotomy certification": "(?-i:CPT|PBT)|phlebotomy cert\\w*", "Dental radiology": "(?:dental )?radiology (?:license|certificat\\w*)",
+    "LCSW": "(?-i:LCSW-?C?|LICSW)|licensed clinical social worker", "LPC/LMHC": "(?-i:LPC|LCPC|LMHC|LMFT)", "BCBA": "(?-i:BCBA)", "RBT": "(?-i:RBT)|registered behavior technician",
+    "PT license": "licensed physical therapist", "CPC": "(?-i:CPC|CCS)|certified (?:professional )?coder", "Driver's license": "driver.?s licen[cs]e",
+}
+HEALTH = {
+    "First assisting": "first assist(?:ing|s|ant)?|assist(?:s|ing)? (?:the )?surgeons?", "Sterile technique": "steril(?:e|ity) (?:technique|field)|aseptic", "Scrubbing": "scrub(?:s|bing)?",
+    "Suturing": "sutur(?:e|es|ing)|wound closure|closing incisions?", "Retraction": "retract(?:ion|ing|ors?)", "Hemostasis": "hemostasis|cauter\\w*", "Patient positioning": "position(?:s|ing)? (?:the )?patients?|patient positioning",
+    "Instrument counts": "(?:sponge|instrument|needle|sharps)[^.]{0,30}counts?|counts? (?:sponges|instruments|needles)", "Vein harvesting": "vein harvest\\w*|(?-i:EVH)",
+    "Robotic surgery": "robot(?:ic|ics)?|da ?vinci", "Laparoscopic": "laparoscop\\w*", "Orthopedics": "orthop(?:a)?edic\\w*", "Cardiovascular": "cardio(?:vascular|thoracic)|(?-i:CVOR)|cardiac",
+    "Neurosurgery and spine": "neurosurg\\w*|spine", "General surgery": "general surgery", "OB/GYN": "ob/?gyn|gynecolog\\w*|labor (?:and|&) delivery", "Plastics": "plastic surgery|plastics", "Oral surgery": "oral (?:surg\\w*|(?:and|&) maxillofacial)|(?-i:OMFS)",
+    "Ophthalmology": "ophthalm\\w*|cataract", "Sterile processing": "sterile processing|steriliz\\w*|autoclav\\w*|decontaminat\\w*", "Operating room": "operating rooms?|(?-i:\\bOR\\b(?= (?:staff|team|experience|setting|environment)))",
+    "Ambulatory surgery": "ambulatory surg\\w*|(?-i:ASC)|surgery centers?", "PACU": "(?-i:PACU)|post[- ]anesthesia", "ICU": "(?-i:ICU)|critical care|intensive care", "Emergency": "emergency (?:room|department)|(?-i:\\bED\\b)",
+    "Med-surg": "med(?:ical)?[-/ ]?surg(?:ical)?", "Telemetry": "telemetry", "Pediatrics": "pediatric\\w*", "Geriatrics": "geriatric\\w*|elder care", "Home health": "home health|home care", "Vital signs": "vital signs?|vitals",
+    "Phlebotomy": "phlebotom\\w*|venipuncture|blood draws?", "Injections": "injections?", "EKG": "(?-i:EKG|ECG)s?", "Medication administration": "medication administration|administer(?:s|ing)? medications?", "IV therapy": "(?-i:IV) (?:therapy|insertion|starts?|infusion)|intravenous",
+    "Patient education": "patient education|educat(?:e|es|ing) patients", "Triage": "triag(?:e|es|ing)", "Epic": "(?-i:Epic)", "Cerner": "(?-i:Cerner)", "Electronic health records": "electronic (?:health|medical) records?|(?-i:EHR|EMR)",
+    "HIPAA": "(?-i:HIPAA)", "Medical terminology": "medical terminology", "Infection control": "infection (?:control|prevention)", "Medical billing": "medical billing|claims", "Coding (ICD-10, CPT)": "icd-?10|(?-i:CPT) cod\\w*", "Insurance verification": "insurance verif\\w*|prior auth\\w*|eligibility",
+    "Scheduling": "scheduling", "Front desk": "front desk|check-?in", "Telehealth": "telehealth|telemedicine", "Therapy notes": "progress notes|treatment plans?", "CBT": "(?-i:CBT)|cognitive behavioral", "ABA": "(?-i:ABA)|applied behavior analysis",
+    "X-ray": "x-?rays?|radiograph\\w*", "MRI": "(?-i:MRI)", "CT": "(?-i:CT) (?:scan\\w*|tech\\w*)", "Ultrasound": "ultrasound|sonograph\\w*", "Dental assisting": "dental assist\\w*|chairside", "Spanish": "spanish|bilingual", "Customer service": "customer service",
+}
+HEALTH_TITLE = (
+    r"surg(?!e\b)|scrub|first assist|operating room|sterile proc|nurs(?!ery)|\bRN\b|\bLPN\b|\bCNA\b|medical assist|patient|phlebotom|therapist|"
+    r"radiolog|sonograph|hygienist|dental|caregiver|clinic(?:al)? (?!data|research|trial)|medical (?:bill|cod|recept|office)|behavior tech"
+)
 GROUPS = {
+    "health": {**HEALTH_LICENSES, **HEALTH},
     "sales": {**SHARED, **SALES}, "marketing": {**SHARED, **MARKETING},
     "finance": {**SHARED, **FINANCE}, "hr": {**SHARED, **HR},
 }

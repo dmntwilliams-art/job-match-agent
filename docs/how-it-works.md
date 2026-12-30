@@ -47,6 +47,6 @@ Hard rules run first: posting age, clearance, engineering roles, location, and m
 
 ## Use it for other fields
 
-Change the job titles and locations in `search.example.json` and the rules in `rubric.example.json`. Ready-made settings cover IT, sales, marketing, finance, and HR. I haven't tested other fields yet.
+Change the job titles and locations in `search.example.json` and the rules in `rubric.example.json`. Ready-made settings cover IT, sales, marketing, finance, HR, and health care. I haven't tested other fields yet.
 
 [Back to the main page](../README.md)

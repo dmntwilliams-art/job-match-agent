@@ -11,6 +11,10 @@ This project reads employer career pages. It doesn't read the sites below, so se
 | Accounting | [AICPA & CIMA career hub](https://mycareer.aicpa-cima.com/jobs) | Accounting jobs from the CPA association |
 | Finance | [eFinancialCareers](https://www.efinancialcareers.com/) | Banking, investing, and finance technology jobs |
 | HR | [SHRM HR Jobs](https://jobs.shrm.org/) | HR jobs from the main HR association |
+| Surgical assisting | [NSAA job board](https://www.nsaa.net/nsaa-job-board/) | Jobs listed by the National Surgical Assistant Association |
+| Surgery, Maryland and D.C. | [Johns Hopkins surgical technician jobs](https://jobs.hopkinsmedicine.org/jobs/surgical-technician/) | Johns Hopkins hospitals, including Howard County, Suburban, and Sibley |
+| Surgery centers | [USPI careers](https://careers.uspi.com/) | Surgical tech and first assistant jobs at surgery centers around the country |
+| Federal health jobs | [USAJOBS](https://www.usajobs.gov/) | VA and other federal hospitals |
 
 More sales, marketing, finance, and HR jobs are on [We Work Remotely](https://weworkremotely.com/categories/remote-sales-and-marketing-jobs) (remote sales and marketing) and [FlexJobs' list of 100 remote employers](https://www.flexjobs.com/blog/post/100-top-companies-with-remote-jobs/), which is free to read.
 

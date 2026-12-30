@@ -34,6 +34,7 @@ CITIES = {
     "Virginia": "reston|mclean|chantilly|herndon",
 }
 REFRESH_MINUTES = 30
+DMV = "D.C., Maryland, and Virginia"
 _cache = {"jobs": [], "read_at": 0}
 
 
@@ -43,6 +44,8 @@ def words(text):
 
 
 def place_pattern(state):
+    if state == DMV:
+        return "|".join(place_pattern(s) for s in ("Washington, D.C.", "Maryland", "Virginia"))
     if state == "Washington, D.C.":
         return r"washington,?\s*d\.?\s?c\b|district of columbia|\bd\.c\."
     name = re.escape(state)
@@ -56,7 +59,7 @@ def place_pattern(state):
     return "|".join(parts)
 
 
-COMPANY_LISTS = ("companies.it.example.csv", "companies.business.example.csv")
+COMPANY_LISTS = ("companies.it.example.csv", "companies.business.example.csv", "companies.health.example.csv")
 
 
 def read_all(companies=COMPANY_LISTS):
@@ -109,11 +112,13 @@ def search(jobs, field_file, titles="", state="", remote="", level="", skip="", 
     if wanted:
         # Their own titles replace the ready-made ones.
         rules = {**rules, "title_include": [""], "title_exclude": []}
+    # One state, or several.
+    states = [s for s in ([state] if isinstance(state, str) else state) if s in STATES or s in ("Washington, D.C.", DMV)]
+    area = "|".join(place_pattern(s) for s in states)
     found = {}
     for job in jobs:
         title, place = job["title"], job["location"]
         is_remote = "remote" in place.lower()
-        in_state = state in STATES or state == "Washington, D.C."
         if (
             find_jobs.recent(job, days, today)
             and not re.search(STANDING_AD, title, re.I)
@@ -124,7 +129,7 @@ def search(jobs, field_file, titles="", state="", remote="", level="", skip="", 
             and not (remote == "In person or hybrid" and is_remote)
             and not (level in ("Skip senior roles", "Entry level") and re.search(SENIOR, title, re.I))
             and not (level == "Senior roles only" and not re.search(SENIOR, title, re.I))
-            and (not in_state or is_remote or re.search(place_pattern(state), place, re.I))
+            and (not area or is_remote or re.search(area, place, re.I))
         ):
             # One job is often posted once per city. Show it once, with every city.
             key = (job["company"], re.sub(r"\W+", " ", title.lower()).strip())

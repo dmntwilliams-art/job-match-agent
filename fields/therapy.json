@@ -1,0 +1,40 @@
+{
+  "field": "Therapy and behavioral health",
+  "skill_set": "health",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\btherapists?\\b",
+    "psycholog",
+    "\\b(LCSW|LMFT|LPC|LMHC|LICSW)\\b",
+    "social worker",
+    "counselor",
+    "behavior (technician|analyst|specialist)",
+    "\\b(RBT|BCBA)\\b",
+    "behavioral health",
+    "(physical|occupational|speech).*(therap|patholog)",
+    "speech.language",
+    "\\bSLP\\b"
+  ],
+  "title_exclude": [
+    "veterin",
+    "\\bvet\\b",
+    "animal",
+    "\\bDVM\\b",
+    "\\bai (trainer|training)",
+    "trainer.*\\bai\\b",
+    "sales",
+    "account (manager|executive)",
+    "software",
+    "engineer",
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "general (application|interest)",
+    "respiratory",
+    "admissions counselor",
+    "enrollment counselor",
+    "college counselor",
+    "data"
+  ]
+}

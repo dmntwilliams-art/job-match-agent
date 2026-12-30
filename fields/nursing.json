@@ -1,0 +1,35 @@
+{
+  "field": "Nursing",
+  "skill_set": "health",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\bnurs(e|es|ing)\\b",
+    "\\bRN\\b",
+    "\\bL[PV]N\\b",
+    "\\bCRNA\\b",
+    "nurse practitioner",
+    "\\bNP\\b"
+  ],
+  "title_exclude": [
+    "veterin",
+    "\\bvet\\b",
+    "animal",
+    "\\bDVM\\b",
+    "\\bai (trainer|training)",
+    "trainer.*\\bai\\b",
+    "sales",
+    "account (manager|executive)",
+    "software",
+    "engineer",
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "general (application|interest)",
+    "nursing assistant",
+    "nurse (aide|assistant)",
+    "\\bCNA\\b",
+    "recruiter",
+    "home health aide"
+  ]
+}

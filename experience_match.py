@@ -180,29 +180,74 @@ def add_matches(jobs, skills=(), years=None, clearance="", limit=80, skill_set="
     with ThreadPoolExecutor(4) as pool:
         texts = list(pool.map(posting_text, jobs[:limit]))
     texts += [""] * (len(jobs) - len(texts))
-    return [{**j, **compare(t, skills, years, clearance, skill_set), **extras(j, t)} for j, t in zip(jobs, texts)]
+    results = []
+    for j, t in zip(jobs, texts):
+        group = skill_set or j.get("group") or ("health" if re.search(industry_skills.HEALTH_TITLE, j["title"], re.I) else "")
+        results.append({**j, **compare(t, skills, years, clearance, group), **extras(j, t, group)})
+    return results
 
 
 ENTRY = r"\b(entry|junior|jr|trainee|apprentice|new grad|graduate|early career|assistant|coordinator|i)\b"
 
 
-def extras(job, text):
+LICENSES = compiled(industry_skills.HEALTH_LICENSES)
+SHIFTS = {
+    "nights": r"night shift|\bnights?\b|overnight", "evenings": r"evening shift|\bevenings?\b", "days": r"day shift|\bdays\b(?! (?:a|per|of|off|after|prior|from|before|within))|\bday\b(?=\s*$)",
+    "weekends": r"\bweekends?\b", "on call": r"\bon[- ]call\b|\btake call\b|\bcall (?:rotation|coverage)\b",
+}
+NOT_NEEDED = r"\b(?:no|without|never|free)\b[^.;\n]{0,25}$"
+
+
+def shifts(title, text):
+    """Work hours. The title wins, because a posting's text often describes the whole department."""
+    found = [name for name, p in SHIFTS.items() if name != "on call" and re.search(p, title, re.I)]
+    if re.search(r"\bD/[NE]\b", title):
+        found = ["days", "nights" if "D/N" in title else "evenings"]
+    if not found:
+        line = next((x for x in re.split(r"\n|(?<=[.;])\s", text) if re.search(r"\bshifts?\b|schedule|\bhours\b", x, re.I)
+                     and any(re.search(p, x, re.I) for p in SHIFTS.values())), "")[:220]
+        found = [n for n, p in SHIFTS.items() for m in [re.search(p, line, re.I)] if m and not re.search(NOT_NEEDED, line[:m.start()], re.I)]
+    call = re.search(SHIFTS["on call"], text, re.I)
+    if call and "on call" not in found and not re.search(NOT_NEEDED, text[max(0, call.start() - 30): call.start()], re.I):
+        found.append("on call")
+    return found
+
+
+def licenses(title, text):
+    """Certifications a posting asks for. "Reports to the RN" doesn't count."""
+    lines = [title] + [x for x in re.split(r"\n|(?<=[.;])\s", text) if re.search(r"certif|licen[cs]|registr|credential|required|prefer|current|valid|must|\bBLS\b", x, re.I)]
+    lines = [re.sub(r"\s+", " ", x) for x in lines if not re.search(r"supervis|reports? to|direction of|collaborat|assists? (?:the )?(?:RN|nurs)", x, re.I)]
+    return [name for name, p in LICENSES.items() if any(p.search(x) for x in lines)]
+
+
+def group_is_oral(title, text):
+    """"Surgical assistant" is a hospital job or an oral surgery office job. They need different training."""
+    return bool(re.search(r"surg|assist", title, re.I) and re.search(r"oral (?:surg|(?:and|&) maxillofacial)|\bOMFS\b|\bdentist|dental", f"{title} {text}", re.I)
+                and not re.search(r"\bCSFA\b|\bhospital-based\b|perioperative", text, re.I) and len(re.findall(r"oral surg|maxillofacial|OMFS|dentist|dental (?!(?:insurance|coverage|plan|benefit|and vision|, vision|,))", text, re.I)) >= 2)
+
+
+def extras(job, text, skill_set=""):
     """Pay, job type, and whether it's a starter job, from the posting itself."""
     listed = re.sub(r"^([\d.]+)-([\d.]+)", r"$\1 - $\2", job["pay"])  # Lever leaves out the dollar signs.
     found = pay.find(listed) or pay.find(text)
     asked = years_asked(text)
     kind = f"{job['title']} {job.get('type', '')}"
-    if re.search(r"part[- ]?time", kind, re.I):
+    if re.search(r"\bprn\b|per[- ]diem|as needed|\bpool\b", kind, re.I):
+        kind = "As needed (PRN)"
+    elif re.search(r"part[- ]?time|\bPT\b(?!.*(?:therap|rehab))", kind) or re.search(r"part[- ]?time", kind, re.I):
         kind = "Part time"
-    elif re.search(r"contract\b|contractor|temporary|\btemp\b|fixed[- ]term|seasonal", kind, re.I):
+    elif re.search(r"contract\b|contractor|\btravel\b(?= )|temporary|\btemp\b|fixed[- ]term|seasonal", kind, re.I):
         kind = "Contract or temporary"
     else:
-        kind = "Full time" if re.search(r"full[- ]?time|permanent|regular", kind, re.I) else ""
+        kind = "Full time" if re.search(r"full[- ]?time|permanent|regular|\bFT\b", kind, re.I) else ""
     return {
         "pay": pay.words(found) if found else job["pay"],
         "pay_varies": bool(found) and len({r[:2] for r in pay.ranges(text) if r[2] == found[2]}) > 1,
         "top_pay": pay.most(found) if found else None,
         "kind": kind,
+        "licenses": licenses(job["title"], text) if skill_set == "health" else [],
+        "oral": group_is_oral(job["title"], text) if skill_set == "health" else False,
+        "shifts": shifts(job["title"], text) if skill_set == "health" else [],
         "entry": asked[-1] <= 2 if asked else bool(re.search(ENTRY, job["title"], re.I)),
     }
 

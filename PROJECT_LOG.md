@@ -212,3 +212,14 @@
 - Combined the field and job title boxes. People can start typing or pick from the list. "Accounting," "HR," "MD," and small typos all work.
 - `find_jobs.py` now reads several hiring systems at once, like the demo does.
 - Found six more hiring systems with documented public feeds. They're next.
+
+## 2026-12-30: Health care and 1,000 employers
+
+- Reached 1,000 employers. Most of the new ones came from the [ATS Company Directory](https://datahub.io/lastroundai-hiring-data/lastroundai-hiring-data/ats-directory) by LastRound AI ([their pay study](https://lastroundai.com/blog/salary-transparency-study-2026), CC BY 4.0). I checked about 8,200 of its employers against live feeds and kept a selection with recent U.S. jobs. Changes: names cleaned up, and staffing agencies, vet clinics, and closed boards left out.
+- One hiring system asked for fewer requests partway through, so I stopped there. About 1,200 employers are left to check another day.
+- The full test read 87,950 open jobs and found 3,572 different recent matches in 74 seconds.
+- Added five health care fields, starting with surgery. Results show certifications, as-needed (PRN) work, and shifts.
+- "Surgical assistant" is two different jobs, so ones at oral surgery offices are labeled.
+- People can search several jobs, states, and job types at once.
+- Fixed mix-ups: "CST" is a surgical certification and a time zone, and "OR" is an operating room and a word.
+- Surgery is still thin, with 25 recent jobs. Most big hospitals use hiring systems without a public feed.

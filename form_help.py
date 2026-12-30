@@ -3,6 +3,7 @@ import difflib
 import re
 
 import personal_search
+import word_search
 
 # Other names people use for each field.
 OTHER_NAMES = {
@@ -17,14 +18,55 @@ OTHER_NAMES = {
     "Marketing and creative": "marketing, creative, advertising, communications, design, social media, public relations",
     "Finance and accounting": "finance, accounting, bookkeeping, tax, audit",
     "HR and recruiting": "hr, human resources, recruiting, recruitment, people operations, talent acquisition",
+    "Surgery and operating room": "surgery, surgical, operating room, or, scrub, perioperative",
+    "Nursing": "nurse, rn, registered nurse, nurses",
+    "Medical assisting and patient care": "medical, patient care, health, healthcare, health care, hospital, medical assisting",
+    "Therapy and behavioral health": "therapy, therapist, mental health, behavioral health, counseling",
+    "Medical office and billing": "medical office, medical billing, billing and coding, medical coding",
 }
 # Suggested in the list, next to the fields.
 JOB_TITLES = [
     "Account executive", "Accountant", "Customer success manager", "Data analyst", "Financial analyst", "Graphic designer",
     "Help desk", "HR generalist", "Marketing manager", "Payroll", "Recruiter", "Recruiting coordinator", "Sales associate",
     "Sales development representative", "SOC analyst", "Social media manager", "Software engineer", "Systems administrator",
+    "Surgical assistant", "Surgical tech", "Sterile processing", "Operating room nurse", "Medical assistant", "Dental assistant", "Phlebotomist", "Medical biller",
 ]
+# Jobs with several names. The search looks for all of them, as exact phrases.
+SAME_JOB = {
+    "Surgical assistant": '"surgical assist*" OR "surgery assist*" OR "surgical first" OR "first assist*" OR "surgical tech first" OR csfa OR crnfa OR rnfa',
+    "Surgical tech": '"surgical tech*" OR "surgery tech*" OR "surg tech*" OR "scrub tech*" OR "or tech*" OR "operating room tech*" OR cst',
+    "Sterile processing": '"sterile processing" OR "central sterile" OR "spd tech*" OR "instrument tech*"',
+    "Operating room nurse": '"or rn" OR "or registered" OR "or nurse*" OR "or circulator" OR "operating room r*" OR "rn circulator" OR "rn operating room" OR "rn or" OR "registered nurse or" OR "nurse operating room"',
+    "Medical assistant": '"medical assistant*" OR "medical asst" OR cma OR ccma',
+    "Phlebotomist": "phlebotom*",
+    "Medical biller": '"medical bill*" OR "billing special*" OR "medical cod*" OR "patient account*" OR "revenue cycle"',
+}
+SAME_AS = {
+    "surgical first assistant": "Surgical assistant", "first assist": "Surgical assistant", "first assistant": "Surgical assistant", "csfa": "Surgical assistant", "csa": "Surgical assistant",
+    "certified surgical assistant": "Surgical assistant", "certified surgical first assistant": "Surgical assistant",
+    "surgical technologist": "Surgical tech", "surgical technician": "Surgical tech", "scrub tech": "Surgical tech", "operating room tech": "Surgical tech", "cst": "Surgical tech",
+    "certified surgical technologist": "Surgical tech", "or nurse": "Operating room nurse", "operating room rn": "Operating room nurse", "phlebotomy": "Phlebotomist",
+}
+
+
+# Capital letters matter here: "OR nurse" is a job, but "LPN or RN" isn't, and CST is also a time zone.
+TITLE_CHECK = {
+    "Surgical tech": r"(?i:surg\w*\.? tech|scrub|operating room tech)|\bOR Tech|\bO\.R\. Tech",
+    "Operating room nurse": r"(?i:operating room|circulator|perioperative)|(?<!LPN )(?<!LVN )(?<!NP )(?<!PA )\bOR (?:RN|Nurse|Registered|Staff)|\b(?:RN|Nurse)\W{1,4}OR\b(?! (?:LPN|LVN|NP|PA|RN))",
+    "Sterile processing": r"(?i:sterile|\bspd\b|surgical instrument)",
+}
+
+
+def right_job(title, posting_title):
+    return title not in TITLE_CHECK or bool(re.search(TITLE_CHECK[title], posting_title))
+
+
+def search_for(title):
+    return SAME_JOB.get(title, title)
+
+
 ANYWHERE = "Anywhere in the U.S."
+DMV = personal_search.DMV
 
 
 def plain(text):
@@ -41,7 +83,8 @@ def closest(text, choices):
 
 def job(typed):
     """Return (field, job title, message). One of the first two is empty."""
-    typed = typed.strip()
+    # "OR tech" means operating room, not the search word OR.
+    typed = re.sub(r"^o\.?r\.? (?=(tech|nurse|rn|assistant|aide)\b)", "operating room ", typed.strip(), flags=re.I)
     if not typed:
         return "", "", "Type a job or pick one from the list, then press play again."
     names = {plain(f): f for f in OTHER_NAMES}
@@ -53,7 +96,7 @@ def job(typed):
         return field, "", "" if same else f"Showing everything in {field}. For fewer, type a job title, like {hint(field)}."
     if re.search(r'["()*|,]|\b(?:AND|OR|NOT)\b', typed):
         return "", typed, ""  # A detailed search. Leave it as typed.
-    titles = {plain(t): t for t in JOB_TITLES}
+    titles = {**{plain(t): t for t in JOB_TITLES}, **SAME_AS}
     if words in titles:
         return "", titles[words], ""
     guess = closest(words, [*names, *titles])
@@ -64,11 +107,65 @@ def job(typed):
     return "", re.sub(r"\s+(jobs?|roles?|positions?)$", "", typed, flags=re.I), ""
 
 
+def jobs(*typed):
+    """Read one or more jobs from one or more boxes. Returns [(field, job title)], messages."""
+    wanted, notes = [], []
+    for text in filter(None, (t.strip() for t in typed)):
+        for part in split(text):
+            field, title, note = job(part)
+            if (field or title) and (field, title) not in wanted:
+                wanted.append((field, title))
+                notes.append(note)
+    if not wanted:
+        notes = [job("")[2]]
+    elif len(wanted) > 1:
+        notes = [n for n in notes if "closest match" in n]
+    return wanted, list(filter(None, notes))
+
+
+def job_types(typed):
+    """"Part time, PRN" is two types. Any type, or nothing recognized, means no filter."""
+    kinds = {"Full time": r"full", "Part time": r"part", "Contract or temporary": r"contract|temp|travel|season", "As needed (PRN)": r"prn|as needed|per diem"}
+    return [k for k, p in kinds.items() if re.search(p, typed, re.I)]
+
+
+def split(text):
+    """"Nursing, surgical tech" is two jobs. "AI, SOC analyst" is left for the title search to read."""
+    if re.search(r'["()*|]|\bAND\b|\bOR\b|\bNOT\b', text) or word_search.share_role(text) != text:
+        return [text]
+    if "," in text or ";" in text:
+        return [p.strip() for p in re.split(r"[,;]", text) if p.strip()]
+    known = {plain(n) for f, others in OTHER_NAMES.items() for n in [f, *others.split(",")]} | {plain(t) for t in JOB_TITLES} | set(SAME_AS)
+    parts = [p.strip() for p in re.split(r"\s+(?:and|or|&)\s+|\s*/\s*", text, flags=re.I) if p.strip()]
+    # Only split "accounting and HR" when both sides are jobs, so "sales and customer success" stays whole.
+    return parts if len(parts) > 1 and plain(text) not in known and all(plain(p) in known for p in parts) else [text]
+
+
+def states(typed):
+    """Return ([states], message). "MD, VA" is two states. "Baltimore, MD" is one."""
+    parts = [p for p in re.split(r"[,;/]|\s+(?:and|or|&)\s+", typed) if p.strip()]
+    read = [state(p) for p in parts]
+    # "Washington, D.C." and the ready-made choices have commas of their own.
+    if len(parts) < 2 or state(typed)[0] == DMV or plain(typed) in ("washington d c", "washington dc"):
+        one, note = state(typed)
+        return [one], note
+    codes = {c.lower() for c in personal_search.STATES.values()} | {plain(n) for n in personal_search.STATES} | {"dc", "d c", "washington dc", "washington d c", "dmv"}
+    real = [plain(p) in codes or "closest match" in r[1] for p, r in zip(parts, read)]
+    if sum(real) == 1:
+        one, note = state(next(p for p, ok in zip(parts, real) if ok))
+        return [one], note or f"Showing all of {one}. It can't search by city yet."
+    picked = [r[0] for r in read if r[0] != ANYWHERE]
+    unknown = [p.strip() for p, r in zip(parts, read) if r[0] == ANYWHERE]
+    note = f"I didn't recognize {', '.join(unknown)}, so it was left out." if unknown and picked else ""
+    return list(dict.fromkeys(picked)) or [ANYWHERE], note
+
+
 def hint(field):
     return {
         "Sales and customer success": "account executive", "Marketing and creative": "social media manager",
         "Finance and accounting": "accountant", "HR and recruiting": "recruiter", "Cybersecurity": "SOC analyst",
-        "IT support and networking": "help desk", "Data and AI": "data analyst",
+        "Surgery and operating room": "surgical assistant", "Nursing": "operating room nurse", "Medical assisting and patient care": "medical assistant",
+        "Therapy and behavioral health": "counselor", "Medical office and billing": "medical biller", "IT support and networking": "help desk", "Data and AI": "data analyst",
     }.get(field, "senior engineer")
 
 
@@ -79,6 +176,8 @@ def state(typed):
         return ANYWHERE, ""
     if words in ("dc", "d c", "washington dc", "washington d c", "district of columbia"):
         return "Washington, D.C.", ""
+    if words in ("dmv", "dc maryland and virginia", "d c maryland and virginia", "dc area", "washington dc area", "dc md va", "md dc va"):
+        return DMV, ""
     names = {plain(n): n for n in personal_search.STATES}
     codes = {c.lower(): n for n, c in personal_search.STATES.items()}
     # "Baltimore, MD" has the state at the end.

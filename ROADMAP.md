@@ -37,5 +37,11 @@ See the [field counts](fields/README.md) for the latest test.
 - [x] Boxes that search as you type and fix small typos
 - [ ] More hiring systems that publish job feeds: Recruitee, Personio, Pinpoint, Gem, Polymer, and Teamtailor
 - [ ] Feedback from people who work in each one
+- [x] 1,000 employers
+- [x] More than one job, state, or job type in a search
+- [x] Health care: surgery, nursing, patient care, therapy, and medical offices
+- [x] Certifications, shifts, and as-needed work for health jobs
+- [ ] Search by city or distance
+- [ ] USAJOBS, for VA and other federal jobs
+- [ ] More hospitals
 - [ ] More industries, chosen by where good public feeds exist
-- [ ] License, shift, and commute rules for jobs that need them

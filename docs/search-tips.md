@@ -19,6 +19,19 @@ Pick from the list, or type anything. Short names like "accounting" or "HR" show
 
 Short forms work too, like `sysadmin`, `sre`, `ir`, `dba`, `pm`, `sdr`, `csm`, and `hrbp`.
 
+## Choosing more than one
+
+- **Jobs:** use **Add_another_job**, or put commas between them, like `surgical tech, sterile processing`.
+- **States:** put commas between them, like `MD, VA`. There's a ready-made choice for D.C., Maryland, and Virginia.
+- **Job type:** pick a combined choice, or type two, like `part time, PRN`.
+
+## For surgical and other health jobs
+
+- "Surgical assistant" can mean a hospital first assistant or an assistant in an oral surgery office. Jobs that look like the second kind say **Oral surgery office**.
+- Certifications like CSFA, CSA, CST, and BLS show under **What they want**. They might be required or only preferred, so check the posting.
+- License rules are different in each state. Check with the state's health board before you apply across state lines.
+- Hospital jobs often stay open for months. If you see only a few, set **Posted_in_the_last** to 60 days.
+
 ## Reading your results
 
 - **Strong:** you meet the years it asks for, and it mentions several of your skills.
@@ -29,7 +42,7 @@ These are keyword checks, not a prediction. If you've done something a posting a
 
 ## Good to know
 
-- It checks 480 employers. Most are tech companies, with some agencies, retailers, media, and finance companies. [Other places to look](job-boards.md).
+- It checks 1,000 employers in technology, business, and health care. [Other places to look](job-boards.md).
 - Pay comes from the job feed or the posting itself. If it depends on location or level, you'll see the full range. Some employers don't list it.
 - **Lowest_pay_I_want** compares with the top of the range, and keeps jobs that don't list pay.
 - **Entry level** means the posting asks for 2 years or less, or the title says it's a starter job.
