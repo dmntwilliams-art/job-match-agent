@@ -13,6 +13,8 @@
 
 The only sites it asks for jobs are Greenhouse, Lever, Ashby, Workable, and SmartRecruiters. Those requests ask for public postings and include nothing you typed. It also downloads the project from GitHub, and a free PDF reader if your resume needs one.
 
+The feedback form is separate. It's a Google Form, so I do see and keep what you write there. It doesn't ask for your name or email.
+
 ## What I can't control
 
 - **Google runs the session.** You sign in with your Google account, and Google's own privacy terms cover that.

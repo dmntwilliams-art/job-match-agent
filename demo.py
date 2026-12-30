@@ -33,6 +33,7 @@ STYLE = """<style>
 .jobs tr{border-bottom:1px solid rgba(128,128,128,.35)}.jobs details div{margin-top:4px}.jobs summary{cursor:pointer}
 @media(max-width:640px){.jobs tr,.jobs td{display:block;max-width:none}.jobs th{display:none}.jobs td{padding:3px 0}.jobs tr{padding:12px 0}}
 </style>"""
+FEEDBACK = "https://docs.google.com/forms/d/e/1FAIpQLSeFFBZt1nO-HQwFl66_zD0kvqlvZYxXIxfKTR_TGpNF0l0DTA/viewform"
 e = html.escape
 session = {}
 
@@ -182,6 +183,7 @@ def show_results():
         print("- Use a shorter job title, or clear it and pick a field.")
         print("- Set State to Anywhere in the U.S.")
         print("- Open More options and look further back than 14 days.")
+        print(f"\nLooking for something that should be here? Tell me: {FEEDBACK}")
         return
     if not jobs and hidden:
         print(f"\nNo close matches, but there are {hidden} weaker ones. In More options, set What_to_show to Everything.")
@@ -212,6 +214,7 @@ def show_results():
         "<table class='jobs'><tr>" + "".join(f"<th>{h}</th>" for h in heads) + "</tr>"
         + "".join(row(i, j, skills, personal) for i, j in enumerate(jobs, 1)) + "</table>"
         "<p><b>Next:</b> click a job title to read it. If you like one, remember its number and go to Step 2.</p>"
+        f"<p><b>How did it do?</b> <a href='{FEEDBACK}' target='_blank' rel='noopener'>Tell me what to fix</a>. It takes 2 minutes.</p>"
         "<p><small>This compares keywords, so it can miss things. Always read the posting yourself.</small></p>"
     ))
 

@@ -182,3 +182,7 @@
 - The weekday run now reads all five hiring systems.
 - It adds new employers with working feeds to the public list, up to 10 a day.
 - It reports new feedback from GitHub each morning. It only reads it and never replies.
+
+## 2026-12-29: Feedback form
+
+- Added a Google Form that anyone can fill out without an account. It's linked under every set of results, on the main page, and at the bottom of the demo.

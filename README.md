@@ -94,7 +94,7 @@ python3 score_jobs.py jobs.example.csv rubric.example.json 2026-12-29
 
 ## Tested it?
 
-[Leave feedback](docs/feedback.md). Tell me what was wrong, what was missing, and what you'd change.
+[Leave feedback](https://docs.google.com/forms/d/e/1FAIpQLSeFFBZt1nO-HQwFl66_zD0kvqlvZYxXIxfKTR_TGpNF0l0DTA/viewform). It takes 2 minutes, and you don't need an account. Tell me what was confusing, what was wrong, and what you'd change.
 
 ## Follow the project
 
