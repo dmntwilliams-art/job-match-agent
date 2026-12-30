@@ -201,7 +201,7 @@ def show_results():
         notes.append("Some posts are older, so check that the job is still open.")
     if personal:
         key = (
-            f"<p>{pill('Strong', COLORS['Strong'])} you meet most of it &nbsp; {pill('Possible', COLORS['Possible'])} "
+            f"<p>{pill('Strong', COLORS['Strong'])} several of your skills match &nbsp; {pill('Possible', COLORS['Possible'])} "
             f"worth a look &nbsp; {pill('Stretch', COLORS['Stretch'])} asks for more than you listed</p>"
         )
     else:

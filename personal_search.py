@@ -62,14 +62,17 @@ def read_all(companies="companies.it.example.csv"):
     print("Reading job feeds. This takes a minute or two...")
     with open(os.path.join(HERE, companies), newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    jobs = []
+    find_jobs.BUSY_WAITS = (5, None)  # Someone is waiting, so give up sooner.
+    jobs, skipped = [], []
     for c in rows:
         try:
             data = find_jobs.fetch(c["system"], c["token"])
             jobs += [{"company": c["company"], **j} for j in find_jobs.read_jobs(c["system"], data, c["token"])]
         except Exception:  # One broken feed shouldn't stop the search.
-            print(f"Skipped {c['company']}. Its feed didn't answer.")
+            skipped.append(c["company"])
         time.sleep(0.3)
+    if skipped:
+        print(f"Couldn't reach {', '.join(skipped)} this time. Everyone else was checked.")
     _cache.update(jobs=jobs, read_at=time.time())
     return jobs
 

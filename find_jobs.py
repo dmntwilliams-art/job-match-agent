@@ -28,12 +28,13 @@ FEEDS = {
     "workable": "https://www.workable.com/api/accounts/{}?details=true",
     "smartrecruiters": "https://api.smartrecruiters.com/v1/companies/{}/postings?limit=100",
 }
+BUSY_WAITS = (20, 40, None)  # Seconds to wait when a site says to slow down.
 FIELDS = ["company", "title", "location", "posted", "pay", "url"]
 
 
 def fetch_page(url):
     request = urllib.request.Request(url, headers={"User-Agent": "job-match-agent"})
-    for wait in (20, 40, None):
+    for wait in BUSY_WAITS:
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
                 return json.load(response)
