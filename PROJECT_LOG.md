@@ -133,3 +133,8 @@
 - Every search marks jobs the person hasn't seen. Saving that between visits is off by default, because it needs access to Google Drive.
 - Added docs/verify.md so people can check the link and code before running it.
 - Fixed jobs in countries like Estonia showing up as U.S. remote.
+
+## 2026-12-29: Fixed the demo loading an old copy
+
+- The first real run in Colab failed. A page left open from an earlier visit kept its old copy of the project, which didn't have the new files.
+- The demo now gets the latest version every time someone presses play.

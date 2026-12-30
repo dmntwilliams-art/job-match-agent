@@ -179,14 +179,19 @@ class SeenJobs:
             with open(path, encoding="utf-8") as f:
                 self.seen = {**json.load(f), **self.seen}
 
-    def mark(self, jobs, today=None):
-        """Flag jobs not shown before. The first search has nothing to compare with."""
+    def mark(self, jobs, limit=None, today=None):
+        """Flag jobs not shown before, put them first, and keep up to the limit.
+
+        The first search has nothing to compare with, so it flags nothing.
+        """
         today = today or date.today()
         first = not self.seen
         jobs = [{**j, "new": not first and j["url"] not in self.seen} for j in jobs]
+        unseen = [j for j in jobs if j["url"] not in self.seen]
+        jobs = (unseen + [j for j in jobs if j["url"] in self.seen])[:limit]
         for j in jobs:
             self.seen.setdefault(j["url"], today.isoformat())
-        cutoff = (today - timedelta(days=60)).isoformat()
+        cutoff = (today - timedelta(days=365)).isoformat()
         self.seen = {u: d for u, d in self.seen.items() if d >= cutoff}
         if self.path:
             os.makedirs(os.path.dirname(self.path), exist_ok=True)
