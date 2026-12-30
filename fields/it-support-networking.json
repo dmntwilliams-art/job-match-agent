@@ -1,0 +1,24 @@
+{
+  "field": "Help desk, systems, and networking",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "help ?desk",
+    "service desk",
+    "desktop (support|engineer)",
+    "it support",
+    "technical support (engineer|specialist|analyst)",
+    "systems? admin",
+    "network (engineer|administrator|technician|operations)",
+    "(?-i:\\bIT\\b).*(specialist|technician|analyst|administrator|engineer|manager)",
+    "endpoint engineer"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "recruiter",
+    "account executive",
+    "sales",
+    "(?-i:\\bIT\\b) audit",
+    "neural"
+  ]
+}

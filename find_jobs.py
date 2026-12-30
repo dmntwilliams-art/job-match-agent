@@ -6,10 +6,13 @@ companies.csv needs three columns: company, system, token.
 The token is the last part of a careers link, for example:
   boards.greenhouse.io/TOKEN, jobs.lever.co/TOKEN, jobs.ashbyhq.com/TOKEN
 
+search.json can be a ready-made field file, such as fields/cloud-devops.json.
+
 This script only reads listings. It never opens or submits an application.
 """
 import csv
 import json
+import os
 import re
 import sys
 import time
@@ -89,15 +92,31 @@ def matches(job, search):
     def any_of(patterns, text):
         return any(re.search(p, text, re.I) for p in patterns)
 
+    # Some postings say "Remote" but name the country in the title.
+    places = job["location"]
+    if search.get("check_title_for_place"):
+        places += "; " + job["title"]
+
     return (
         any_of(search["title_include"], job["title"])
         and not any_of(search["title_exclude"], job["title"])
         and any_of(search["location_include"], job["location"])
         and not (
-            any_of(search["location_exclude"], job["location"])
+            any_of(search["location_exclude"], places)
             and not any_of(search["location_keep"], job["location"])
         )
     )
+
+
+def load_search(path):
+    """Read a search file. Field files share one location file, so it's edited once."""
+    with open(path, encoding="utf-8") as f:
+        search = json.load(f)
+    if "locations" in search:
+        shared = os.path.join(os.path.dirname(path), search["locations"])
+        with open(shared, encoding="utf-8") as f:
+            search = {**json.load(f), **search}
+    return search
 
 
 def main():
@@ -105,8 +124,7 @@ def main():
         sys.exit(__doc__)
     with open(sys.argv[1], newline="", encoding="utf-8") as f:
         companies = list(csv.DictReader(f))
-    with open(sys.argv[2], encoding="utf-8") as f:
-        search = json.load(f)
+    search = load_search(sys.argv[2])
     found, read, feeds = {}, 0, 0
     for c in companies:
         try:

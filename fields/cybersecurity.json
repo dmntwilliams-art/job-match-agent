@@ -1,0 +1,35 @@
+{
+  "field": "Cybersecurity",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "(security|cyber).*(analyst|operations|specialist|engineer|investigator|consultant|manager)",
+    "\\bsoc\\b.*(analyst|engineer|manager)",
+    "incident respon",
+    "threat (hunt|intel|detect|investigat|analyst)",
+    "detection (and|&|engineer)",
+    "insider (threat|risk|trust)",
+    "\\bgrc\\b",
+    "vulnerability",
+    "forensic",
+    "\\bdfir\\b"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "recruiter",
+    "account executive",
+    "sales",
+    "physical security",
+    "security guard",
+    "security officer",
+    "social security",
+    "food security",
+    "penetration",
+    "pen ?test",
+    "asic",
+    "silicon",
+    "data center security",
+    "manufacturing security",
+    "site specialist"
+  ]
+}

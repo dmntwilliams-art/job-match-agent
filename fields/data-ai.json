@@ -1,0 +1,21 @@
+{
+  "field": "Data and AI",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "data (engineer|analyst|scientist|architect)",
+    "analytics engineer",
+    "database (engineer|administrator)",
+    "\\bdba\\b",
+    "machine learning",
+    "\\b(ml|ai|ai/ml|mlops)\\b.*engineer",
+    "business intelligence",
+    "applied scientist"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "recruiter",
+    "account executive",
+    "sales"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "field": "Penetration testing and red team",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "penetration test",
+    "\\bpen[- ]?test",
+    "red team",
+    "offensive security",
+    "application security (tester|consultant)",
+    "adversary (emulation|simulation)",
+    "exploit develop",
+    "vulnerability research"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "recruiter",
+    "account executive",
+    "sales"
+  ]
+}

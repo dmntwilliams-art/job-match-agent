@@ -1,0 +1,22 @@
+{
+  "field": "Architecture",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "(security|cloud|enterprise|network|software|infrastructure|systems?|application|technical|data|platform) architect\\b",
+    "architect\\b.*(security|cloud|infrastructure|platform|machine learning)"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "recruiter",
+    "account executive",
+    "sales",
+    "solutions? architect",
+    "landscape",
+    "interior",
+    "facilit",
+    "physical",
+    "partner",
+    "pre-?sales"
+  ]
+}

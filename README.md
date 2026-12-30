@@ -19,7 +19,7 @@ It's most useful if you:
 
 **Can work with new settings:** other roles at companies that post jobs through Greenhouse, Lever, or Ashby, such as operations, finance, marketing, or customer support. Change the job titles and locations in `search.example.json` and the rules in `rubric.example.json`. I haven't tested these fields yet.
 
-**Coming next:** the rest of the IT field, including engineering, penetration testing, architecture, cloud, data, and IT support. See the [roadmap](ROADMAP.md).
+**New, early version:** ready-made settings for seven IT fields: cybersecurity, penetration testing, software engineering, cloud and DevOps, architecture, data and AI, and IT support and networking. [Pick your field here](fields/README.md). Penetration testing and architecture find very few jobs so far.
 
 **Not a good fit yet:**
 
@@ -82,6 +82,12 @@ Read live jobs from a few public employer feeds (Greenhouse, Lever, and Ashby):
 python3 find_jobs.py companies.example.csv search.example.json found.csv
 ```
 
+Looking for a specific IT field? Use one of the ready-made files:
+
+```
+python3 find_jobs.py companies.it.example.csv fields/software-engineering.json found.csv
+```
+
 Then rate the jobs and rank them. This example uses made-up jobs:
 
 ```
@@ -98,7 +104,7 @@ python3 score_jobs.py jobs.example.csv rubric.example.json 2026-12-29
 ## Progress
 
 - [PROJECT_LOG.md](PROJECT_LOG.md): decisions, changes, and lessons
-- [ROADMAP.md](ROADMAP.md): what's next, starting with the rest of the IT field
+- [ROADMAP.md](ROADMAP.md): what's built and what's next
 - [RUN_LOG.md](RUN_LOG.md): results of each run, as counts
 
 ## How it was built

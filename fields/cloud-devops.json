@@ -1,0 +1,23 @@
+{
+  "field": "Cloud, DevOps, and site reliability",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "devops",
+    "devsecops",
+    "site reliability",
+    "\\bsre\\b",
+    "cloud (engineer|administrator|operations|infrastructure)",
+    "platform engineer",
+    "infrastructure engineer",
+    "kubernetes",
+    "linux (engineer|administrator)"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "recruiter",
+    "account executive",
+    "sales",
+    "machine learning"
+  ]
+}

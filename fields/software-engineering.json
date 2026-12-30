@@ -1,0 +1,20 @@
+{
+  "field": "Software engineering",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "software (development )?engineer",
+    "software developer",
+    "(web|mobile|ios|android|java|python|application|game) developer",
+    "(full.?stack|front.?end|back.?end|mobile|ios|android|embedded).*(engineer|developer)",
+    "(engineer|developer).*(full.?stack|front.?end|back.?end)",
+    "member of technical staff"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "recruiter",
+    "account executive",
+    "sales",
+    "developer (relations|advocate|marketing|evangelist)"
+  ]
+}

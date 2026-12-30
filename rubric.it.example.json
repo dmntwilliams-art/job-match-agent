@@ -1,0 +1,15 @@
+{
+  "weights": {
+    "role_fit": 40,
+    "skills_match": 30,
+    "requirements_met": 20,
+    "freshness": 10
+  },
+  "rules": {
+    "clearance_held": "none",
+    "allow_engineering": true,
+    "minimum_pay": 0,
+    "max_age_days": 14
+  },
+  "auto_minimum_score": 80
+}

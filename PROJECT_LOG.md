@@ -88,3 +88,11 @@
 - Tested seven IT fields against the current feeds and found 177 recent jobs at 42 companies.
 - Coverage is uneven: 103 software engineering jobs, but only 2 in penetration testing. More sources come before more features.
 - Added ROADMAP.md with the results and what has to be built.
+
+## 2026-12-29: Settings for seven IT fields
+
+- Added a settings file for each field, one shared location file, a starter company list, and a rubric that allows engineering roles.
+- Widened the location rules from the D.C. area and remote to the whole U.S.
+- Results: 268 different recent jobs at 56 companies, up from 177 at 42 in the trial. Most of the increase comes from the wider location rules.
+- Fixed bad matches found in testing: chip design jobs labeled "SOC," building security jobs, and jobs marked "Remote" with another country in the title.
+- Architecture dropped from 18 to 1 after removing solutions architect jobs, many of them tied to sales.
