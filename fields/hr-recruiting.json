@@ -1,0 +1,37 @@
+{
+  "field": "HR and recruiting",
+  "skill_set": "hr",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "recruit(er|ing)",
+    "talent (acquisition|partner|associate|sourc)",
+    "\\bsourcer\\b",
+    "human resources?",
+    "\\bhr\\b",
+    "people (operations|partner|business partner|team|programs?|experience|generalist)",
+    "(compensation|benefits|total rewards) (analyst|manager|partner|specialist|lead|director|project)",
+    "head of.*(benefits|people|talent)",
+    "learning (and|&) (development|training)",
+    "employee (relations|experience)"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "software",
+    "\\b(ml|machine learning)\\b",
+    "data scientist",
+    "\\bengineer",
+    "security",
+    "marketing",
+    "growth manager",
+    "product manager",
+    "functional consultant",
+    "sales manager",
+    "architect",
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "deal desk"
+  ]
+}

@@ -6,6 +6,7 @@ import re
 from IPython.display import HTML, display
 
 import experience_match
+import find_jobs as feeds
 import personal_search
 import resume_help
 import resume_reader
@@ -18,6 +19,10 @@ FIELDS = {
     "Architecture": "architecture",
     "Data and AI": "data-ai",
     "IT support and networking": "it-support-networking",
+    "Sales and customer success": "sales",
+    "Marketing and creative": "marketing",
+    "Finance and accounting": "finance",
+    "HR and recruiting": "hr-recruiting",
 }
 MOST = 150  # Reading more postings than this at once takes too long.
 COLORS = {"Strong": "#1a7f37", "Possible": "#8a5a00", "Stretch": "#5f6368"}
@@ -166,7 +171,10 @@ def show_results():
         jobs = [j for j in jobs if j["new"]]
     if jobs:
         print("Comparing the postings...")
-    jobs = experience_match.add_matches(jobs, skills, years, options["clearance"], MOST)
+    # A typed job title could be from any industry, so check every skill.
+    rules = feeds.load_search(os.path.join(personal_search.HERE, "fields", field + ".json"))
+    skill_set = "" if basics["job_title"] else rules.get("skill_set", "it")
+    jobs = experience_match.add_matches(jobs, skills, years, options["clearance"], MOST, skill_set)
     jobs = [personal_search.tidy(j) for j in jobs]
     hidden = 0
     if personal and options["show"] != "Everything":

@@ -57,13 +57,20 @@ def place_pattern(state):
     return "|".join(parts)
 
 
-def read_all(companies="companies.it.example.csv"):
+COMPANY_LISTS = ("companies.it.example.csv", "companies.business.example.csv")
+
+
+def read_all(companies=COMPANY_LISTS):
     """Read every feed. Searches within 30 minutes reuse the results, then it reads again."""
     if _cache["jobs"] and time.time() - _cache["read_at"] < REFRESH_MINUTES * 60:
         return _cache["jobs"]
     print("Reading job feeds. This takes a minute or two...")
-    with open(os.path.join(HERE, companies), newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
+    rows = []
+    for name in companies:
+        with open(os.path.join(HERE, name), newline="", encoding="utf-8") as f:
+            rows += csv.DictReader(f)
+    # An employer can end up on both lists. Read it once.
+    rows = list({(r["system"], r["token"].lower()): r for r in rows}.values())
     find_jobs.BUSY_WAITS = (5, None)  # Someone is waiting, so give up sooner.
 
     def read_one(c):
@@ -120,8 +127,16 @@ def search(jobs, field_file, titles="", state="", remote="", level="", skip="", 
             and not (level == "Senior roles only" and not re.search(SENIOR, title, re.I))
             and (not in_state or is_remote or re.search(place_pattern(state), place, re.I))
         ):
-            # The same opening is sometimes posted twice.
-            found.setdefault((job["company"], title.strip().lower(), place), job)
+            # One job is often posted once per city. Show it once, with every city.
+            key = (job["company"], re.sub(r"\W+", " ", title.lower()).strip())
+            if key not in found:
+                found[key] = {**job, "places": [place]}
+            else:
+                found[key]["places"].append(place)
+                if job["posted"] > found[key]["posted"]:
+                    found[key]["posted"] = job["posted"]
+    for job in found.values():
+        job["location"] = "; ".join(dict.fromkeys(job.pop("places")))
     return sorted(found.values(), key=lambda j: j["posted"], reverse=True)
 
 

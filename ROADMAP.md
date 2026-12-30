@@ -10,12 +10,12 @@ Cybersecurity, AI governance, AI safety, trust and safety, and GRC roles in the 
 
 Each field has its own settings file, so a person picks one and doesn't have to write search rules. The seven files are built and tested on live jobs. See [fields/](fields/README.md) for the files and what each one found.
 
-On December 29, 2026, they found 320 different recent jobs at 73 companies, anywhere in the U.S. or remote.
+See the [field counts](fields/README.md) for the latest test.
 
 **What the test showed**
 
 - Software engineering, cybersecurity, and data have enough jobs to be useful now.
-- Penetration testing (4) and architecture (6) are still thin, even after adding 47 consulting firms, service providers, and government contractors.
+- Penetration testing and architecture are still thin, with fewer than 10 recent jobs each.
 - Penetration testing jobs stay open longer. Only 4 of 53 matches were posted in the last 14 days.
 - Titles can mislead. "SOC" can mean a security operations center or a computer chip, so each field needs its own rules.
 
@@ -29,3 +29,11 @@ On December 29, 2026, they found 320 different recent jobs at 73 companies, anyw
 - [x] A demo anyone can run in a browser
 - [ ] Other ways to reach firms whose hiring systems don't have a public job feed
 - [ ] A test with real job seekers in at least two other IT fields
+
+## Stage 3: Beyond IT (started)
+
+- [x] Sales, marketing, finance, and HR, each with its own title rules and skills list
+- [x] 158 more employers for those fields
+- [ ] Feedback from people who work in each one
+- [ ] More industries, chosen by where good public feeds exist
+- [ ] License, shift, and commute rules for jobs that need them

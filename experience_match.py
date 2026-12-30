@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 
 import find_jobs
+import industry_skills
 import word_search
 
 CLEARANCES = ["None", "Public Trust", "Secret", "Top Secret", "TS/SCI"]
@@ -41,7 +42,16 @@ SKILLS = {
     "dbt": "(?-i:dbt)", "Tableau": "tableau", "Power BI": "power ?bi", "Kafka": "kafka", "PostgreSQL": "postgres(?:ql)?",
     "Agile": "(?-i:Agile)", "Project management": "project management", "Customer support": "customer support|help ?desk|service desk",
 }
-SKILLS = {name: re.compile(rf"(?<![\w.])(?:{p})(?!\w)", re.I) for name, p in SKILLS.items()}
+GROUPS = {"it": SKILLS, **industry_skills.GROUPS}
+
+
+def compiled(patterns):
+    return {name: re.compile(rf"(?<![\w.])(?:{p})(?!\w)", re.I) for name, p in patterns.items()}
+
+
+# Every skill in every industry. Used for resumes, and when someone types their own job title.
+SKILLS = compiled({name: p for group in reversed(GROUPS.values()) for name, p in group.items()})
+SKILL_SETS = {group: set(patterns) for group, patterns in GROUPS.items()}
 YEARS = re.compile(r"\b(\d{1,2})\s*(?:\+|\(\d+\)|or more|plus)?\s*(?:(?:-|–|—|to)\s*(\d{1,2})\s*\+?\s*)?(?:years?|yrs?)\b", re.I)
 _texts = {}
 
@@ -106,12 +116,13 @@ def degree_asked(text):
     return "Bachelor's (some flexibility)" if either else "Bachelor's"
 
 
-def compare(text, skills=(), years=None, clearance=""):
+def compare(text, skills=(), years=None, clearance="", skill_set=""):
     """Say what the posting asks for, what the person has, and how close it looks."""
     if not text.strip():
         return {"match": "Couldn't read", "asks": "", "have": [], "missing": []}
     joined = re.sub(r"\s+", " ", text)
-    wanted = {name for name, p in SKILLS.items() if p.search(joined)}
+    names = SKILL_SETS.get(skill_set) or set(SKILLS)
+    wanted = {name for name, p in SKILLS.items() if name in names and p.search(joined)}
     mine = set()
     have = []
     for s in skills:
@@ -163,12 +174,12 @@ def compare(text, skills=(), years=None, clearance=""):
     return {"match": match, "asks": asks, "have": have, "missing": missing, "concerns": concerns + notes}
 
 
-def add_matches(jobs, skills=(), years=None, clearance="", limit=80):
+def add_matches(jobs, skills=(), years=None, clearance="", limit=80, skill_set=""):
     """Read up to 80 postings and add the comparison to each job."""
     with ThreadPoolExecutor(4) as pool:
         texts = list(pool.map(posting_text, jobs[:limit]))
     texts += [""] * (len(jobs) - len(texts))
-    return [{**j, **compare(t, skills, years, clearance)} for j, t in zip(jobs, texts)]
+    return [{**j, **compare(t, skills, years, clearance, skill_set)} for j, t in zip(jobs, texts)]
 
 
 class SeenJobs:

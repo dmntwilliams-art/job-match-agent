@@ -1,4 +1,4 @@
-![Job Match Agent. Recent jobs, filtered by your rules. 32,578 open jobs, 410 matches.](assets/banner.png)
+![Job Match Agent. Recent jobs, filtered by your rules. 42,851 open jobs, 944 matches.](assets/banner.png)
 
 # Job Match Agent
 
@@ -49,19 +49,25 @@ If a site's rules are unknown, the job goes to READY, never AUTO. No site has be
 
 | Field | Recent jobs found |
 |---|---|
-| Software engineering | 205 |
-| Cybersecurity | 88 |
-| Data and AI | 58 |
-| IT support and networking | 34 |
-| Cloud and DevOps | 32 |
-| Architecture | 7 |
+| Sales and customer success (new) | 313 |
+| Software engineering | 188 |
+| Marketing and creative (new) | 124 |
+| Cybersecurity | 83 |
+| Data and AI | 68 |
+| Finance and accounting (new) | 58 |
+| HR and recruiting (new) | 58 |
+| Cloud and DevOps | 33 |
+| IT support and networking | 31 |
+| Architecture | 8 |
 | Penetration testing | 7 |
 
-From a December 29, 2026 test of 240 employers with 32,578 open jobs. Counts are U.S. or remote jobs posted in the last 14 days. That's 410 different jobs, and some match more than one field. The list keeps growing, and the browser demo always uses the latest one. [See the settings](fields/README.md).
+From a December 30, 2026 test of 398 employers with 42,851 open jobs. Counts are U.S. or remote jobs posted in the last 14 days. That's 944 different jobs, and some match more than one field. A job posted in several cities counts once. The list keeps growing, and the browser demo always uses the latest one. [See the settings](fields/README.md), or [other places to look](docs/job-boards.md).
 
 ## Who it helps right now
 
-**Good fit:** people looking for IT, cybersecurity, AI governance, or trust and safety work in the U.S. who want recent posts only and want the final say on every application.
+**Good fit:** people in the U.S. looking for work in IT, cybersecurity, sales, marketing, finance, or HR who want recent posts only and want the final say on every application.
+
+The four new fields haven't been tried by people who work in them yet. Many of these employers are tech companies, so an accountant will see tech company jobs more than local firms. If something looks off, [tell me](docs/feedback.md).
 
 **Not a good fit yet:**
 

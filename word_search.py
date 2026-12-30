@@ -28,6 +28,9 @@ SHORT_FORMS = {
     "helpdesk": ["help desk", "service desk"], "noc": ["network operations"], "it": ["information technology"],
     "sr": ["senior"], "jr": ["junior"], "mgr": ["manager"], "asst": ["assistant"], "assoc": ["associate"], "coord": ["coordinator"],
     "hr": ["human resources"], "acct": ["accountant", "account"], "ops": ["operations"], "infra": ["infrastructure"],
+    "ae": ["account executive"], "sdr": ["sales development representative*"], "bdr": ["business development representative*"],
+    "csm": ["customer success manager"], "hrbp": ["hr business partner", "human resource* business partner", "people partner"],
+    "ap": ["accounts payable"], "ar": ["accounts receivable"], "pr": ["public relations", "communications"],
 }
 TOKEN = re.compile(r'"([^"]*)"|([(),|&])|([^\s(),|&"]+(?:&[^\s(),|&"]+)?)')
 

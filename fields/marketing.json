@@ -1,0 +1,38 @@
+{
+  "field": "Marketing and creative",
+  "skill_set": "marketing",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "marketing",
+    "\\bbrand (manager|strateg|designer|lead|director|filmmaker|marketing)",
+    "\\b(content|social media|communications?|public relations|\\bpr\\b)\\b.*(manager|specialist|strategist|lead|director|coordinator|associate|writer|producer|creator)",
+    "copywriter",
+    "graphic design",
+    "creative (director|producer|strategist|lead|manager)",
+    "\\bseo\\b",
+    "community manager",
+    "events? (manager|coordinator|marketing)"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "software",
+    "\\b(ml|machine learning)\\b",
+    "data scientist",
+    "engineer",
+    "developer",
+    "trust",
+    "moderat",
+    "security",
+    "account executive",
+    "recruiter",
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "sourcing",
+    "full.?stack",
+    "counsel",
+    "compliance"
+  ]
+}

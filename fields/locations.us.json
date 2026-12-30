@@ -111,7 +111,33 @@
     "south africa",
     "sri lanka",
     "dominican republic",
-    "hong kong"
+    "hong kong",
+    "milan",
+    "stockholm",
+    "copenhagen",
+    "oslo",
+    "helsinki",
+    "zurich",
+    "geneva",
+    "barcelona",
+    "krakow",
+    "bucharest",
+    "belgrade",
+    "istanbul",
+    "manila",
+    "jakarta",
+    "bogota",
+    "melbourne",
+    "brisbane",
+    "auckland",
+    "nairobi",
+    "lagos",
+    "cairo",
+    "doha",
+    "riyadh",
+    "buenos aires",
+    "sao paulo",
+    "cape town"
   ],
   "location_keep": [
     "united states",
@@ -121,5 +147,11 @@
     "(?-i:,\\s*(AL|AK|AZ|AR|CA|CO|CT|FL|GA|HI|ID|IL|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)\\b)",
     "san francisco|seattle|austin|boston|chicago|denver|atlanta|los angeles|\\bnyc\\b"
   ],
-  "check_title_for_place": true
+  "check_title_for_place": true,
+  "location_never": [
+    "(toronto|vancouver|ottawa|calgary|montr[eé]al), ca\\b",
+    "amsterdam, n",
+    "^(?!.*(\\bUSA?\\b|U\\.S\\.|United States)).*,\\s*(Canada|Mexico|Ireland|Colombia|India|Brazil|Argentina|Chile|Peru|Spain|France|Germany|Italy|Poland|Portugal|Netherlands|Belgium|Sweden|Israel|Singapore|Australia|Philippines|Turkey|T.rkiye|United Kingdom|UK|China|Japan|South Africa|Egypt|Vietnam|Thailand|Malaysia|Indonesia|Romania|Hungary|Czechia|Czech Republic|Greece|Costa Rica)\\s*$",
+    ", (ON|BC|QC|AB)(, (CA|Canada))?\\s*$"
+  ]
 }

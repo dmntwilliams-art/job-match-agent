@@ -160,6 +160,14 @@ def matches(job, search):
 
     # Some postings say "Remote" but name the country in the title.
     places = job["location"]
+    if search.get("location_never"):
+        # "Toronto, CA" means Canada, not California.
+        kept = [p for p in re.split(r"[;\u2022]", places) if not any_of(search["location_never"], p)]
+        # "Dublin, Ireland; Remote" means remote in Ireland.
+        named = [p for p in kept if p.strip().lower() not in ("", "remote", "hybrid")]
+        if places and not named and any(any_of(search["location_never"], p) for p in re.split(r"[;\u2022]", places)):
+            return False
+        places = "; ".join(p.strip() for p in kept)
     if search.get("check_title_for_place"):
         places += "; " + job["title"]
 

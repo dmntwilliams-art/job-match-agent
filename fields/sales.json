@@ -1,0 +1,30 @@
+{
+  "field": "Sales and customer success",
+  "skill_set": "sales",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "account (executive|manager|director)",
+    "(sales|business) development",
+    "\\b(sales|partnerships?)\\b.*(representative|specialist|associate|manager|lead|director|consultant|executive|supervisor)",
+    "(inside|field|regional|enterprise|outside|channel|retail|head of) sales",
+    "customer success",
+    "partner(ships?)? (manager|lead|director)",
+    "\\b(sdr|bdr)\\b"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "software",
+    "\\b(ml|machine learning)\\b",
+    "data scientist",
+    "\\bengineer",
+    "accountant",
+    "recruiter",
+    "sales (tax|enablement|operations|strategy|compensation|systems)",
+    "financial analyst",
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop"
+  ]
+}

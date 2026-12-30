@@ -13,8 +13,9 @@ You don't need any of this. A plain job title like `help desk` works fine. These
 | `(soc OR cyber*) AND analyst` | A cyber or SOC analyst |
 | `security NOT manager` | Security jobs, no managers |
 | `"data center"` | Those words together |
+| `accountant, payroll` | Accounting or payroll jobs |
 
-Short forms work too, like `sysadmin`, `sre`, `ir`, `dba`, and `pm`.
+Short forms work too, like `sysadmin`, `sre`, `ir`, `dba`, `pm`, `sdr`, `csm`, and `hrbp`.
 
 ## Reading your results
 
@@ -26,7 +27,7 @@ These are keyword checks, not a prediction. If you've done something a posting a
 
 ## Good to know
 
-- It checks more than 200 employers, mostly tech companies, security firms, and government contractors. IT jobs turn up the most.
+- It checks almost 400 employers. Most are tech companies, with some agencies, retailers, media, and finance companies. [Other places to look](job-boards.md).
 - Pay shows up only when the employer includes it.
 - To keep your choices for next time, choose **File > Save a copy in Drive**. Your answers and results are saved in that copy, so clear them before you share it.
 

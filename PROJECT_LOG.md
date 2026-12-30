@@ -186,3 +186,12 @@
 ## 2026-12-29: Feedback form
 
 - Added a Google Form that anyone can fill out without an account. It's linked under every set of results, on the main page, and at the bottom of the demo.
+
+## 2026-12-30: Sales, marketing, finance, and HR
+
+- Added four fields outside IT. Each has its own skills list, so an accountant is compared on things like GAAP and NetSuite, not firewalls.
+- Added 158 employers, found through workplace rankings and well-known names in each field. That makes 398. I read postings from the ones with common names, and left out feeds that belong to someone else.
+- A job posted in several cities now shows once with every city listed. That lowered some counts. Software engineering went from 205 to 188.
+- Fixed location mistakes. "Toronto, CA" was read as California, and Bogota, DC as Washington.
+- Added a list of other job boards by field.
+- Checked matching with made-up skills. Nobody who works in these fields has tested it yet.
