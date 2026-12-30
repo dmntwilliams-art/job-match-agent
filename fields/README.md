@@ -20,6 +20,14 @@ Pick the file that matches the job you want. Each one has the job titles to look
 | Medical assisting and patient care | [patient-care.json](patient-care.json) | 271 |
 | Medical office and billing | [medical-office.json](medical-office.json) | 69 |
 | Surgery and operating room | [surgical.json](surgical.json) | 25 |
+| Trades and maintenance | [trades.json](trades.json) | 157 |
+| Office and admin | [office-admin.json](office-admin.json) | 85 |
+| Cleaning and security | [cleaning-security.json](cleaning-security.json) | 78 |
+| Warehouse and driving | [warehouse-driving.json](warehouse-driving.json) | 74 |
+| Retail and stores | [retail.json](retail.json) | 67 |
+| Customer service | [customer-service.json](customer-service.json) | 53 |
+| Teaching and child care | [teaching-childcare.json](teaching-childcare.json) | 30 |
+| Food service | [food-service.json](food-service.json) | 22 |
 
 Counts are U.S. or remote jobs posted in the last 14 days, from 1,000 employers. Some jobs match more than one field. A job posted in several cities counts once.
 

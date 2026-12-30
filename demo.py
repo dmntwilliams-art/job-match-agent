@@ -29,6 +29,14 @@ FIELDS = {
     "Medical assisting and patient care": "patient-care",
     "Therapy and behavioral health": "therapy",
     "Medical office and billing": "medical-office",
+    "Retail and stores": "retail",
+    "Food service": "food-service",
+    "Warehouse and driving": "warehouse-driving",
+    "Trades and maintenance": "trades",
+    "Customer service": "customer-service",
+    "Office and admin": "office-admin",
+    "Teaching and child care": "teaching-childcare",
+    "Cleaning and security": "cleaning-security",
 }
 MOST = 150  # Reading more postings than this at once takes too long.
 LOOK_BACK = (30, 60, 90)  # Where "See more jobs" looks once a search runs out.

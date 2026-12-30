@@ -1,4 +1,4 @@
-![Job Match Agent. Recent jobs, filtered by your rules. 87,950 open jobs, 3,572 matches.](assets/banner.png)
+![Job Match Agent. Recent jobs, filtered by your rules. 87,950 open jobs, 4,075 matches.](assets/banner.png)
 
 # Job Match Agent
 
@@ -68,7 +68,7 @@ If a site's rules are unknown, the job goes to READY, never AUTO. No site has be
 | HR and recruiting | 237 |
 | Finance and accounting | 227 |
 
-**Health care (new)**
+**Health care**
 
 | Field | Recent jobs found |
 |---|---|
@@ -78,11 +78,24 @@ If a site's rules are unknown, the job goes to READY, never AUTO. No site has be
 | Medical office and billing | 69 |
 | Surgery and operating room | 25 |
 
-From a December 30, 2026 test of 1,000 employers with 87,950 open jobs. Counts are U.S. or remote jobs posted in the last 14 days. That's 3,572 different jobs, and some match more than one field. A job posted in several cities counts once. The list keeps growing, and the browser demo always uses the latest one. [See the settings](fields/README.md), or [other places to look](docs/job-boards.md).
+**Everyday work (new)**
+
+| Field | Recent jobs found |
+|---|---|
+| Trades and maintenance | 157 |
+| Office and admin | 85 |
+| Cleaning and security | 78 |
+| Warehouse and driving | 74 |
+| Retail and stores | 67 |
+| Customer service | 53 |
+| Teaching and child care | 30 |
+| Food service | 22 |
+
+From a December 30, 2026 test of 1,000 employers with 87,950 open jobs. Counts are U.S. or remote jobs posted in the last 14 days. That's 4,075 different jobs, and some match more than one field. A job posted in several cities counts once. The list keeps growing, and the browser demo always uses the latest one. [See the settings](fields/README.md), or [other places to look](docs/job-boards.md).
 
 ## Who it helps right now
 
-**Good fit:** people in the U.S. looking for work in technology, business, or health care who want recent posts only and want the final say on every application.
+**Good fit:** people in the U.S. looking for work in technology, business, health care, or everyday jobs like trades, office, and retail who want recent posts only and want the final say on every application.
 
 **Health care jobs show more detail:** certifications like CST, CSFA, or BLS, as-needed (PRN) work, and shifts when the posting says so.
 
@@ -134,3 +147,7 @@ python3 score_jobs.py jobs.example.csv rubric.example.json 2026-12-29
 ## How it was built
 
 I set the goal, the job criteria, and the project direction. Claude, Anthropic's AI model, proposed the workflow and wrote the code and first draft of these docs.
+
+## Ownership
+
+Copyright © 2026 Diamante Williams ([dmntwilliams-art](https://github.com/dmntwilliams-art)). All rights reserved. You're welcome to read it and use the demo. Ask before reusing the code. Outside data keeps its own license, credited in the [project log](PROJECT_LOG.md).

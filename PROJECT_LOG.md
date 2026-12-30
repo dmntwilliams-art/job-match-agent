@@ -230,3 +230,10 @@
 - Weaker matches used to be hidden with only a count. Now they're under a line people can open.
 - In a test with saved job lists, a cybersecurity search in D.C., Maryland, and Virginia went from 82 jobs to 390 over three presses, with no repeats.
 - Added two more state boxes, so people can pick up to three states from the list. Typing several with commas still works. The heading now says which states were searched.
+
+## 2026-12-30: Everyday jobs
+
+- Added eight fields: retail, food service, warehouse and driving, trades, customer service, office, teaching and child care, and cleaning and security. That makes 24.
+- These jobs were already in the feeds, just not labeled. The same test now finds 4,075 different recent matches, up from 3,572.
+- Added 13 job titles to the list, like electrician, nanny, and security guard, and 39 everyday skills, like forklift, cash handling, and HVAC.
+- Food service, teaching, and retail are still thin. Many of those employers use hiring systems without a public feed.

@@ -23,6 +23,14 @@ OTHER_NAMES = {
     "Medical assisting and patient care": "medical, patient care, health, healthcare, health care, hospital, medical assisting",
     "Therapy and behavioral health": "therapy, therapist, mental health, behavioral health, counseling",
     "Medical office and billing": "medical office, medical billing, billing and coding, medical coding",
+    "Retail and stores": "retail, store, stores, shop, retail sales",
+    "Food service": "food, restaurant, restaurants, kitchen, cooking, food services",
+    "Warehouse and driving": "warehouse, driving, delivery, logistics, shipping",
+    "Trades and maintenance": "trades, trade, maintenance, construction, skilled trades, manufacturing, factory",
+    "Customer service": "customer support, customer care, call center, service rep",
+    "Office and admin": "office, admin, administrative, clerical, secretary",
+    "Teaching and child care": "teaching, education, child care, childcare, daycare, school",
+    "Cleaning and security": "cleaning, janitorial, housekeeping, custodial",
 }
 # Suggested in the list, next to the fields.
 JOB_TITLES = [
@@ -30,6 +38,7 @@ JOB_TITLES = [
     "Help desk", "HR generalist", "Marketing manager", "Payroll", "Recruiter", "Recruiting coordinator", "Sales associate",
     "Sales development representative", "SOC analyst", "Social media manager", "Software engineer", "Systems administrator",
     "Surgical assistant", "Surgical tech", "Sterile processing", "Operating room nurse", "Medical assistant", "Dental assistant", "Phlebotomist", "Medical biller",
+    "Administrative assistant", "Cook", "Custodian", "Customer service representative", "Delivery driver", "Electrician", "Maintenance technician", "Nanny", "Receptionist", "Security guard", "Store manager", "Teacher", "Warehouse associate",
 ]
 # Jobs with several names. The search looks for all of them, as exact phrases.
 SAME_JOB = {
@@ -39,6 +48,9 @@ SAME_JOB = {
     "Operating room nurse": '"or rn" OR "or registered" OR "or nurse*" OR "or circulator" OR "operating room r*" OR "rn circulator" OR "rn operating room" OR "rn or" OR "registered nurse or" OR "nurse operating room"',
     "Medical assistant": '"medical assistant*" OR "medical asst" OR cma OR ccma',
     "Phlebotomist": "phlebotom*",
+    "Security guard": '"security guard*" OR "unarmed security" OR "armed security" OR "retail security" OR "patrol officer*" OR "lobby security"',
+    "Custodian": "custodian* OR janitor* OR housekeep*", "Nanny": "nanny OR nannies OR babysitter*",
+    "Maintenance technician": '"maintenance tech*" OR "maintenance mechanic*"', "Delivery driver": '"delivery driver*" OR courier* OR "truck driver*"',
     "Medical biller": '"medical bill*" OR "billing special*" OR "medical cod*" OR "patient account*" OR "revenue cycle"',
 }
 SAME_AS = {
@@ -177,6 +189,14 @@ def hint(field):
         "Finance and accounting": "accountant", "HR and recruiting": "recruiter", "Cybersecurity": "SOC analyst",
         "Surgery and operating room": "surgical assistant", "Nursing": "operating room nurse", "Medical assisting and patient care": "medical assistant",
         "Therapy and behavioral health": "counselor", "Medical office and billing": "medical biller", "IT support and networking": "help desk", "Data and AI": "data analyst",
+        "Retail and stores": "store associate",
+        "Food service": "cook",
+        "Warehouse and driving": "forklift",
+        "Trades and maintenance": "electrician",
+        "Customer service": "customer service representative",
+        "Office and admin": "receptionist",
+        "Teaching and child care": "nanny",
+        "Cleaning and security": "custodian",
     }.get(field, "senior engineer")
 
 

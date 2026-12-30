@@ -41,6 +41,7 @@ See the [field counts](fields/README.md) for the latest test.
 - [x] More than one job, state, or job type in a search
 - [x] Health care: surgery, nursing, patient care, therapy, and medical offices
 - [x] Certifications, shifts, and as-needed work for health jobs
+- [x] Everyday work: retail, food, warehouse, trades, customer service, office, child care, cleaning, and security
 - [ ] Search by city or distance
 - [ ] USAJOBS, for VA and other federal jobs
 - [ ] More hospitals

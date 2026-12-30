@@ -73,8 +73,20 @@ HEALTH_TITLE = (
     r"surg(?!e\b)|scrub|first assist|operating room|sterile proc|nurs(?!ery)|\bRN\b|\bLPN\b|\bCNA\b|medical assist|patient|phlebotom|therapist|"
     r"radiolog|sonograph|hygienist|dental|caregiver|clinic(?:al)? (?!data|research|trial)|medical (?:bill|cod|recept|office)|behavior tech"
 )
+EVERYDAY = {
+    "Cash handling": "cash handling|handl(?:e|es|ing) cash|cash registers?", "Point of sale": "(?-i:POS)(?: systems?)?|point[- ]of[- ]sale", "Merchandising": "merchandising",
+    "Customer service": "customer service|guest service", "Inventory": "inventory", "Food safety": "food safety|food handl\\w*|servsafe", "Cooking": "cooking|food prep\\w*",
+    "Forklift": "forklifts?", "CDL": "(?-i:CDL)", "Driver's license": "driver.?s licen[cs]e", "Shipping and receiving": "shipping (?:and|&) receiving", "RF scanner": "rf scann\\w*|barcode",
+    "OSHA": "(?-i:OSHA)", "HVAC": "hvac", "EPA 608": "epa (?:section )?608|epa cert\\w*|universal epa", "Electrical": "electrical", "Plumbing": "plumbing", "Carpentry": "carpentry|drywall",
+    "Welding": "weld(?:ing|er)", "Blueprint reading": "blueprints?|schematics", "Hand and power tools": "power tools|hand tools", "Preventive maintenance": "prevent(?:at)?ive maintenance",
+    "PLCs": "(?-i:PLC)s?", "Lifting": "lift(?:ing)? (?:up to )?\\d+", "Microsoft Office": "microsoft office|ms office|microsoft word", "Excel": "(?-i:Excel)", "Data entry": "data entry",
+    "Calendar management": "calendar management|manag(?:e|es|ing) calendars?", "Phones": "multi-?line phones?|answer(?:ing)? phones|phone calls", "Scheduling": "scheduling", "Typing": "typing|(?-i:WPM)",
+    "Child care": "child ?care", "Lesson planning": "lesson plan\\w*", "Teaching certificate": "teach(?:er|ing) (?:certificat\\w*|licen\\w*)", "CPR": "(?-i:CPR)|first aid",
+    "Guard card": "guard (?:card|licen[cs]e)|security licen[cs]e", "Patrol": "patrols?", "Cleaning": "clean(?:ing|liness)|sanitiz\\w*", "Spanish": "spanish|bilingual",
+}
 GROUPS = {
     "health": {**HEALTH_LICENSES, **HEALTH},
     "sales": {**SHARED, **SALES}, "marketing": {**SHARED, **MARKETING},
     "finance": {**SHARED, **FINANCE}, "hr": {**SHARED, **HR},
+    "everyday": EVERYDAY,
 }

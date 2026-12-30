@@ -1,0 +1,40 @@
+{
+  "field": "Warehouse and driving",
+  "skill_set": "everyday",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(warehouse|forklift|material handler|picker|packer|order selector|courier|cdl|truck driver)\\b",
+    "\\bdriver\\b",
+    "\\b(shipping|receiving|fulfillment|dock|logistics|inventory)\\b.*(associate|clerk|specialist|coordinator|lead|worker|technician|supervisor|handler)"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "\\bengineer(ing)?\\b",
+    "software",
+    "\\bmarketing\\b",
+    "\\bstrateg",
+    "\\bfinance",
+    "\\bvice president\\b|\\bvp\\b",
+    "\\bdirector\\b",
+    "\\bproduct manager",
+    "\\bdata (scien|anal)",
+    "account executive",
+    "\\bcounsel\\b",
+    "architect",
+    "business development",
+    "\\brecruiter",
+    "\\banalyst",
+    "data warehouse",
+    "driver (software|develop)",
+    "\\bnurse",
+    "\\brn\\b",
+    "patient",
+    "insurance",
+    "pharmac(y|ist)"
+  ]
+}

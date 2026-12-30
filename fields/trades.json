@@ -1,0 +1,42 @@
+{
+  "field": "Trades and maintenance",
+  "skill_set": "everyday",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(electrician|plumber|carpenter|welder|mechanic|machinist|millwright|pipefitter|roofer|painter|assembler|laborer|foreman)\\b",
+    "\\bhvac\\b",
+    "\\bmaintenance\\b.*(tech|mechanic|worker|supervisor|manager|associate|person)",
+    "\\b(field )?service tech",
+    "\\bfield tech",
+    "\\b(solar|cable|fiber|equipment|alarm|flooring)\\b.*(installer|install tech)",
+    "\\b(production|manufacturing)\\b.*(operator|associate|technician|worker)",
+    "\\bconstruction (worker|superintendent|inspector)",
+    "\\bsuperintendent\\b"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "software",
+    "\\bmarketing\\b",
+    "\\bstrateg",
+    "\\bfinance",
+    "\\bvice president\\b|\\bvp\\b",
+    "\\bdirector\\b",
+    "\\bproduct manager",
+    "\\bdata (scien|anal)",
+    "account executive",
+    "\\bcounsel\\b",
+    "architect",
+    "business development",
+    "\\brecruiter",
+    "(?<!operating )\\bengineer(ing)?\\b",
+    "post.?production",
+    "video",
+    "\\bnurse",
+    "school superintendent"
+  ]
+}

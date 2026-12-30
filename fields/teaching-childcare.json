@@ -1,0 +1,40 @@
+{
+  "field": "Teaching and child care",
+  "skill_set": "everyday",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(teacher|tutor|paraprofessional|nanny|preschool|early childhood|childcare|child care|babysitter|teaching assistant|classroom|instructional (aide|assistant))\\b",
+    "\\binstructor\\b"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "\\bengineer(ing)?\\b",
+    "software",
+    "\\bmarketing\\b",
+    "\\bstrateg",
+    "\\bfinance",
+    "\\bvice president\\b|\\bvp\\b",
+    "\\bdirector\\b",
+    "\\bproduct manager",
+    "\\bdata (scien|anal)",
+    "account executive",
+    "\\bcounsel\\b",
+    "architect",
+    "business development",
+    "\\brecruiter",
+    "\\brn\\b",
+    "\\bnurse",
+    "clinical",
+    "\\bai tutor",
+    "cissp|security professional",
+    "technician instructional",
+    "automotive",
+    "telecom",
+    "membership"
+  ]
+}

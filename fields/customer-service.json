@@ -1,0 +1,42 @@
+{
+  "field": "Customer service",
+  "skill_set": "everyday",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\bcustomer (service|care|support|experience)\\b.*(rep|agent|associate|specialist|advisor|advocate|lead|supervisor|manager|coordinator|assistant)",
+    "\\b(call|contact) center\\b",
+    "\\b(member|guest|client|patient) (services?|support|experience)\\b.*(rep|agent|associate|specialist|advisor|lead|coordinator)",
+    "\\bsupport (representative|agent|specialist|associate)\\b",
+    "\\bconcierge\\b"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "\\bengineer(ing)?\\b",
+    "software",
+    "\\bmarketing\\b",
+    "\\bstrateg",
+    "\\bfinance",
+    "\\bvice president\\b|\\bvp\\b",
+    "\\bdirector\\b",
+    "\\bproduct manager",
+    "\\bdata (scien|anal)",
+    "account executive",
+    "\\bcounsel\\b",
+    "architect",
+    "business development",
+    "\\brecruiter",
+    "\\b(it|cloud|technical|peer|enrollment|family|behavioral|payroll|clinical|deployment|sales|desktop)\\b[^,]{0,20}support",
+    "strateg",
+    "partner manager",
+    "\\bsoc\\b",
+    "committee",
+    "tax processing",
+    "technology support",
+    "maintenance"
+  ]
+}

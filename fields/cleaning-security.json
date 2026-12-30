@@ -1,0 +1,41 @@
+{
+  "field": "Cleaning and security",
+  "skill_set": "everyday",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(housekeep(er|ing)|janitor(ial)?|custodian|custodial|cleaner|room attendant|environmental services|evs|groundskeeper|landscap(er|ing))\\b",
+    "\\b(security guard|patrol)\\b",
+    "\\b(unarmed|armed|lobby|mobile|retail|plant|site|event)\\b.*\\bsecurity officer\\b",
+    "^security officer\\b"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "\\bengineer(ing)?\\b",
+    "software",
+    "\\bmarketing\\b",
+    "\\bstrateg",
+    "\\bfinance",
+    "\\bvice president\\b|\\bvp\\b",
+    "\\bdirector\\b",
+    "\\bproduct manager",
+    "\\bdata (scien|anal)",
+    "account executive",
+    "\\bcounsel\\b",
+    "architect",
+    "business development",
+    "\\brecruiter",
+    "information system",
+    "\\bisso\\b",
+    "facility security officer",
+    "\\bfso\\b",
+    "contractor program",
+    "\\bcyber",
+    "industrial security",
+    "health,? safety"
+  ]
+}

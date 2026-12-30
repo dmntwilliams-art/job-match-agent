@@ -1,0 +1,37 @@
+{
+  "field": "Office and admin",
+  "skill_set": "everyday",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(administrative|executive|office|personal) (assistant|coordinator|administrator|manager|specialist|associate)\\b",
+    "\\breceptionist\\b",
+    "\\bdata entry\\b",
+    "\\bfront desk\\b",
+    "\\b(file|office|records|mail|general|law) clerk\\b",
+    "\\bvirtual assistant\\b"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "\\bengineer(ing)?\\b",
+    "software",
+    "\\bmarketing\\b",
+    "\\bstrateg",
+    "\\bfinance",
+    "\\bvice president\\b|\\bvp\\b",
+    "\\bdirector\\b",
+    "\\bproduct manager",
+    "\\bdata (scien|anal)",
+    "account executive",
+    "\\bcounsel\\b",
+    "architect",
+    "business development",
+    "\\brecruiter",
+    "\\bmedical assistant",
+    "phlebotom"
+  ]
+}

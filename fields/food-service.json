@@ -1,0 +1,38 @@
+{
+  "field": "Food service",
+  "skill_set": "everyday",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(cook|chef|bartender|barista|dishwasher|busser|baker|butcher|line cook)\\b",
+    "\\b(food|dining|banquet|catering|restaurant|kitchen)\\b.*(server|service|prep|runner|manager|lead|associate|attendant|worker|assistant|aide|staff|coordinator|supervisor|host|captain)",
+    "\\bcrew member\\b",
+    "\\bserver\\b.*(restaurant|dining|banquet)"
+  ],
+  "title_exclude": [
+    "\\bintern(ship)?\\b",
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "\\bengineer(ing)?\\b",
+    "software",
+    "\\bmarketing\\b",
+    "\\bstrateg",
+    "\\bfinance",
+    "\\bvice president\\b|\\bvp\\b",
+    "\\bdirector\\b",
+    "\\bproduct manager",
+    "\\bdata (scien|anal)",
+    "account executive",
+    "\\bcounsel\\b",
+    "architect",
+    "business development",
+    "\\brecruiter",
+    "\\bcook children",
+    "install",
+    "\\banalyst",
+    "recruit",
+    "account manager"
+  ]
+}
