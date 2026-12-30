@@ -137,6 +137,7 @@ Factory,ashby,factory
 Faculty,ashby,faculty
 Fanatics Betting & Gaming,greenhouse,fanaticsfbg
 Far Out Solutions,smartrecruiters,FarOutSolutions
+FAR.AI,ashby,far.ai
 Fastly,greenhouse,fastly
 Figma,greenhouse,figma
 Fireblocks,greenhouse,fireblocks
@@ -161,11 +162,13 @@ Gusto,greenhouse,gusto
 HackerOne,ashby,hackerone
 Hadrian Automation,ashby,hadrian-automation
 Handshake,ashby,handshake
+Harness,greenhouse,harnessinc
 Harvey,ashby,harvey
 Headway,ashby,headway
 HiddenLayer,greenhouse,hiddenlayer
 Hightouch,ashby,hightouch
 Horizon3.ai,ashby,horizon3ai
+Hugging Face,workable,huggingface
 HUMAN,ashby,human
 Huntress,greenhouse,huntress
 ID.me,greenhouse,idme
@@ -203,8 +206,10 @@ Maven AGI,ashby,maven-agi
 Meow,ashby,meow
 Mercor,ashby,mercor
 Mercury,greenhouse,mercury
+METR,lever,metr
 MetroStar,greenhouse,metrostarsystems
 Michels Corporation,greenhouse,michelscorporation
+Mission Lane,greenhouse,missionlane
 Mixpanel,greenhouse,mixpanel
 MKS2 Technologies,greenhouse,mks2technologies
 Modal,ashby,modal
@@ -234,6 +239,7 @@ Omada Health,greenhouse,omadahealth
 OneTrust,greenhouse,onetrust
 OpenAI,ashby,openai
 OpenArt AI,ashby,openart
+OpenRouter,ashby,openrouter
 Orca Security,greenhouse,orcasecurity
 Oscar Health,greenhouse,oscar
 PagerDuty,greenhouse,pagerduty
@@ -251,6 +257,7 @@ Pika,ashby,pika
 Pinecone,ashby,pinecone
 PingWind,lever,pingwind
 Pinterest,greenhouse,pinterest
+Plaid,ashby,plaid
 Planet,greenhouse,planetlabs
 PlanetScale,greenhouse,planetscale
 Pluribus Digital,greenhouse,pluribusdigital
@@ -296,6 +303,7 @@ Scan.com,ashby,scan-com
 Scout Motors,greenhouse,scoutmotors
 SeatGeek,greenhouse,seatgeek
 Semgrep,ashby,semgrep
+SentinelOne,greenhouse,sentinellabs
 Sentry,ashby,sentry
 Serval,ashby,serval
 Shift5,greenhouse,shift5
