@@ -6,6 +6,26 @@ An AI-assisted workflow that finds job postings, filters them against hard rules
 
 **Status:** Steps 1 to 3 have had a first test run. Step 4 works on sample data. Step 7 has a private tracker. A weekday run of steps 1 to 4 is scheduled, with its first run due December 30, 2026. Steps 5 and 6 are planned. Nothing here submits applications yet.
 
+## Who this helps right now
+
+**Best fit:** people looking for cybersecurity, AI governance, AI safety, trust and safety, or governance, risk, and compliance (GRC) work in the U.S. The sample settings are written for these roles, with a focus on remote jobs and the Washington, D.C. and Maryland area.
+
+It's most useful if you:
+
+- Check a lot of employer career pages and want one ranked list
+- Need to rule out jobs by clearance level, location, pay, or posting age
+- Want recent postings only, nothing older than 14 days
+- Want to decide for yourself what gets submitted
+
+**Can work with new settings:** other roles at companies that post jobs through Greenhouse, Lever, or Ashby, such as operations, finance, marketing, or customer support. Change the job titles and locations in `search.example.json` and the rules in `rubric.example.json`. I haven't tested these fields yet.
+
+**Not a good fit yet:**
+
+- Fields where most employers use other hiring systems. The feed reader only covers the three above.
+- Jobs that depend on a state license, shift, or commute distance. There are no rules for those.
+- Anyone who wants a ready-made app. You need to run Python commands and edit text files, and each job has to be rated by you or an AI tool before it can be ranked.
+- Anyone who wants applications sent for them. Nothing here submits applications.
+
 ## Why it doesn't auto-apply everywhere
 
 I first wanted an agent that applied to jobs for me on every platform. LinkedIn's User Agreement prohibits unauthorized bots, and an account can be restricted for using them. Blind auto-apply also sends applications nobody checked.

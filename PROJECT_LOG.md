@@ -76,3 +76,8 @@
 - Made posting age a hard rule. Anything older than 14 days is dropped, and so is any job with no posting date.
 - Within the two weeks, newer jobs score higher: 0 to 3 days, 4 to 7 days, then 8 to 14 days.
 - Added RUN_LOG.md so each run records its own results. It holds counts only.
+
+## 2026-12-29: Who the project helps
+
+- Added a README section on who can use this today, who could with new settings, and who it doesn't fit yet.
+- Limited the claims to what's been tested. So far that's cybersecurity, AI governance, and related roles in the U.S.
