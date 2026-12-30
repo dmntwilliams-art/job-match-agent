@@ -22,7 +22,7 @@ If the site's rules are unknown, the job goes to READY, never AUTO. [APPLY_RULES
 
 | Step | What happens | Who does it | Status |
 |---|---|---|---|
-| 1. Find | Search job boards and company career pages | AI | Tested |
+| 1. Find | Read public employer job feeds, plus job board searches | Script and AI | Tested |
 | 2. Filter | Drop jobs that break a hard rule | Script | Tested |
 | 3. Score | Rate each posting, then rank by weighted score | AI rates, script does the math | Tested |
 | 4. Sort | Assign AUTO, READY, or SKIP | Script | Tested on sample data |
@@ -52,7 +52,15 @@ Hard rules run first: clearance, engineering roles, location, and minimum pay. I
 
 ## Try it
 
-Needs Python 3 and nothing else. The sample jobs are made up.
+Needs Python 3 and nothing else.
+
+Read live jobs from a few public employer feeds (Greenhouse, Lever, and Ashby):
+
+```
+python3 find_jobs.py companies.example.csv search.example.json found.csv
+```
+
+Then rate the jobs and rank them. This example uses made-up jobs:
 
 ```
 python3 score_jobs.py jobs.example.csv rubric.example.json 2026-12-29
@@ -60,6 +68,7 @@ python3 score_jobs.py jobs.example.csv rubric.example.json 2026-12-29
 
 ## Known limits
 
+- The feed reader matches on title and location only. Someone still has to read each posting.
 - The 0-5 ratings are judgment calls made by an AI reading the posting. They can be wrong.
 - Listing sites can show jobs that have already closed. Check the employer's page before applying.
 - A high score measures fit on paper. It doesn't predict an interview.

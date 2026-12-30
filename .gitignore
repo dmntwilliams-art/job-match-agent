@@ -5,3 +5,4 @@ private/
 *.docx
 *.pdf
 __pycache__/
+found.csv

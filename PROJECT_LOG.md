@@ -59,3 +59,14 @@
 **Next**
 
 - Review the first week of runs for bad matches and missed jobs.
+
+## 2026-12-29: Direct employer feeds
+
+- Added find_jobs.py, which reads public job feeds from Greenhouse, Lever, and Ashby. It reads listings and never opens an application.
+- First run read 21,778 open jobs from 106 company feeds. Title and location filters kept 53.
+- Read the 10 most promising in full. Logged 5 and dropped 1 for clearance level.
+
+**What I learned**
+
+- One pass over the feeds found stronger matches than the job board searches did.
+- Applying everywhere can backfire. One employer limits candidates to 3 applications in 6 months, so ranking matters more than volume.

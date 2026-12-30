@@ -1,0 +1,129 @@
+"""Read open jobs from public employer job feeds and keep the relevant ones.
+
+Usage: python3 find_jobs.py <companies.csv> <search.json> <output.csv>
+
+companies.csv needs three columns: company, system, token.
+The token is the last part of a careers link, for example:
+  boards.greenhouse.io/TOKEN, jobs.lever.co/TOKEN, jobs.ashbyhq.com/TOKEN
+
+This script only reads listings. It never opens or submits an application.
+"""
+import csv
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+
+FEEDS = {
+    "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs",
+    "lever": "https://api.lever.co/v0/postings/{}?mode=json",
+    "ashby": "https://api.ashbyhq.com/posting-api/job-board/{}?includeCompensation=true",
+}
+FIELDS = ["company", "title", "location", "posted", "pay", "url"]
+
+
+def fetch(system, token):
+    request = urllib.request.Request(
+        FEEDS[system].format(token), headers={"User-Agent": "job-match-agent"}
+    )
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return json.load(response)
+
+
+def read_jobs(system, data):
+    """Turn each system's format into one common shape."""
+    if system == "greenhouse":
+        for j in data["jobs"]:
+            yield {
+                "title": j["title"],
+                "location": (j.get("location") or {}).get("name") or "",
+                "posted": (j.get("first_published") or j.get("updated_at") or "")[:10],
+                "pay": "",
+                "url": j["absolute_url"],
+            }
+    elif system == "lever":
+        for j in data:
+            c = j.get("categories") or {}
+            places = c.get("allLocations") or [c.get("location") or ""]
+            pay = j.get("salaryRange") or {}
+            created = j.get("createdAt")
+            yield {
+                "title": j["text"],
+                "location": "; ".join(places + [j.get("workplaceType") or ""]),
+                "posted": datetime.fromtimestamp(created / 1000, timezone.utc).date().isoformat()
+                if created
+                else "",
+                "pay": f"{pay['min']}-{pay['max']} {pay.get('interval', '')}"
+                if pay.get("min") and pay.get("max")
+                else "",
+                "url": j["hostedUrl"],
+            }
+    else:
+        for j in data["jobs"]:
+            if j.get("isListed") is False:
+                continue
+            places = [j.get("location") or ""]
+            places += [p.get("location") or "" for p in j.get("secondaryLocations") or []]
+            if j.get("isRemote"):
+                places.append("Remote")
+            yield {
+                "title": j["title"],
+                "location": "; ".join(places),
+                "posted": (j.get("publishedAt") or "")[:10],
+                "pay": (j.get("compensation") or {}).get("compensationTierSummary") or "",
+                "url": j["jobUrl"],
+            }
+
+
+def matches(job, search):
+    def any_of(patterns, text):
+        return any(re.search(p, text, re.I) for p in patterns)
+
+    return (
+        any_of(search["title_include"], job["title"])
+        and not any_of(search["title_exclude"], job["title"])
+        and any_of(search["location_include"], job["location"])
+        and not (
+            any_of(search["location_exclude"], job["location"])
+            and not any_of(search["location_keep"], job["location"])
+        )
+    )
+
+
+def main():
+    if len(sys.argv) != 4:
+        sys.exit(__doc__)
+    with open(sys.argv[1], newline="", encoding="utf-8") as f:
+        companies = list(csv.DictReader(f))
+    with open(sys.argv[2], encoding="utf-8") as f:
+        search = json.load(f)
+    found, read, feeds = {}, 0, 0
+    for c in companies:
+        try:
+            jobs = list(read_jobs(c["system"], fetch(c["system"], c["token"])))
+        except urllib.error.HTTPError as error:
+            print(f"{c['company']}: no feed found (HTTP {error.code})")
+            continue
+        except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as error:
+            print(f"{c['company']}: could not read feed ({error})")
+            continue
+        kept = [j for j in jobs if matches(j, search)]
+        read += len(jobs)
+        feeds += 1
+        print(f"{c['company']}: {len(jobs)} open, {len(kept)} relevant")
+        for j in kept:
+            found[j["url"]] = {"company": c["company"], **j}
+        time.sleep(0.5)  # Go easy on the feeds.
+    rows = sorted(found.values(), key=lambda j: j["posted"], reverse=True)
+    with open(sys.argv[3], "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"\nRead {read} jobs from {feeds} company feeds. Kept {len(rows)}.")
+
+
+if __name__ == "__main__":
+    main()
