@@ -176,3 +176,9 @@
 - Grew the public employer list from 65 to 240. Checked names by hand and left out feeds that belong to other companies or only hire outside the U.S.
 - Recent IT matches went from 320 to 410 across all seven fields.
 - Reads several hiring systems at once now, with a small limit on each. A full search took 33 seconds, down from about 50, with almost four times the employers.
+
+## 2026-12-29: The daily run does more
+
+- The weekday run now reads all five hiring systems.
+- It adds new employers with working feeds to the public list, up to 10 a day.
+- It reports new feedback from GitHub each morning. It only reads it and never replies.

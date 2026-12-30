@@ -57,7 +57,7 @@ If a site's rules are unknown, the job goes to READY, never AUTO. No site has be
 | Architecture | 7 |
 | Penetration testing | 7 |
 
-From a December 29, 2026 test of 240 employers with 32,578 open jobs. Counts are U.S. or remote jobs posted in the last 14 days. That's 410 different jobs, and some match more than one field. The browser demo checks the same 240 employers. [See the settings](fields/README.md).
+From a December 29, 2026 test of 240 employers with 32,578 open jobs. Counts are U.S. or remote jobs posted in the last 14 days. That's 410 different jobs, and some match more than one field. The list keeps growing, and the browser demo always uses the latest one. [See the settings](fields/README.md).
 
 ## Who it helps right now
 

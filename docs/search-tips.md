@@ -26,7 +26,7 @@ These are keyword checks, not a prediction. If you've done something a posting a
 
 ## Good to know
 
-- It checks 240 employers, mostly tech companies, security firms, and government contractors. IT jobs turn up the most.
+- It checks more than 200 employers, mostly tech companies, security firms, and government contractors. IT jobs turn up the most.
 - Pay shows up only when the employer includes it.
 - To keep your choices for next time, choose **File > Save a copy in Drive**. Your answers and results are saved in that copy, so clear them before you share it.
 
