@@ -440,7 +440,9 @@ def resume_for_job(number):
         + "<h3>How your resume fits</h3>" + review(found)
         + "<h3>Tailor your resume</h3><h4>1. Move these lines closer to the top</h4><p>They're already on your resume and fit this job best.</p>"
         + items(lead, "None of your lines mention the skills I found in this posting.")
-        + "<h4>2. They want these, and I didn't see them on your resume</h4><p>Add one only if you've really done it.</p>"
+        + "<h4>2. Have you done these?</h4><p>These are the gaps I see. If the answer is yes, add a line under the job where you did it: what you did, how many or how often, and what came of it.</p>"
+        + items([e(q) + (f"<br><small>Start your line with: <b>{e(s)}</b>...</small>" if s else "") for q, s in found["questions"]], "I don't see any big gaps.")
+        + "<h4>Skills they mention that I didn't see</h4><p>Add one to your Skills section only if you really have it.</p>"
         + f"<p>{e(', '.join(found['missing'])) or 'Nothing found.'}</p>"
         + "<h4>3. Your resume in general</h4>"
         + items([("&#10003; " if ok else "&#9888; ") + e(CHECKS[k][not ok].format(n=n)) for k, ok, n in found["check"]], "")

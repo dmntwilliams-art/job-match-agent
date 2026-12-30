@@ -1,5 +1,6 @@
 """Check the resume review on made-up resumes and jobs. No internet needed."""
 import find_jobs
+import resume_ask
 import resume_match as rm
 
 NURSE = """Jordan Lee
@@ -19,6 +20,14 @@ ER = """<h3>What you will do</h3><ul><li>Triage and treat patients in the emerge
 CODE = """<h3>What you will do</h3><ul><li>Build payment services in Go and Kubernetes</li></ul>
 <h3>Requirements</h3><ul><li>8+ years of software engineering experience</li><li>Strong Go, Kubernetes, and PostgreSQL</li><li>Bachelor's degree in computer science</li></ul>"""
 CLEARED = """<h3>Requirements</h3><ul><li>Active Top Secret clearance</li><li>Triage patients in the emergency department</li></ul>"""
+ASK = {
+    "Analyze endpoint telemetry and security logs to identify suspicious activity.": "Have you analyzed endpoint telemetry and security logs to identify suspicious activity?",
+    "5+ years of experience managing a team of sales reps": "Have you managed a team of sales reps?",
+    "Ability to operate a forklift and pallet jack": "Have you operated a forklift and pallet jack?",
+    "Strong knowledge of QuickBooks and payroll systems": "Have you worked with QuickBooks and payroll systems?",
+    "This is a non-exhaustive list; other profiles may also be great fits.": "", "Excellent written and verbal communication skills": "",
+}
+FLUFF = """<h3>Requirements</h3><ul><li>No single profile defines our ideal candidate. Here are some examples:</li><li>3+ years of retail experience</li><li>This is a non-exhaustive list; other profiles may also be great fits.</li><li>Comfortable using a point of sale system</li></ul>"""
 me = rm.read_resume(NURSE)
 good, bad, held = (rm.grade(rm.read_posting(x), me, t) for x, t in ((ER, "Emergency Room Registered Nurse"), (CODE, "Senior Software Engineer"), (CLEARED, "Nurse")))
 quoted = [x["proof"] for x in good["must"] + good["duty"] if x["proof"]]
@@ -33,6 +42,8 @@ checks = {
     "it quotes the resume": len(quoted) >= 3,
     "every quote is really on the resume": all(" ".join(q.split()) in flat for q in quoted),
     "years come from the resume": me["years"] == 6,
+    "requirements become plain questions": [(resume_ask.ask(x) or ("",))[0] for x in ASK] == list(ASK.values()),
+    "lines that aren't requirements are dropped": rm.read_posting(FLUFF)["must"] == ["3+ years of retail experience", "Comfortable using a point of sale system"],
     "jobs abroad stay out": not any(map(job, ("Vilnius; Kaunas; Remote", "Espoo; Remote", "London; Mexico City; Buenos Aires; S\u00e3o Paulo", "Pune; Remote", "MYS - Kuala Lumpur; Remote", "Kyiv; Remote"))),
     "pay in euros stays out": not job("Remote", "\u20ac3K \u2013 \u20ac5K per month"),
     "U.S. jobs stay in": all(map(job, ("Remote", "Remote - US", "SF Office; Remote", "Baltimore, MD", "United States or Canada (Remote)", "Anywhere; Remote", "Remote (East Coast, USA)", "Bowie, Maryland"))),

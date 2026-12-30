@@ -33,6 +33,11 @@ BOILER = re.compile(
     r"recruiting (?:agenc|fraud)|\b(?:medical|dental|vision|disability|pet) insurance|^life insurance\b|dependents? cover|benefits that|employee assistance|wellness (?:program|stipend)|is an? (?:leading|global|fast[- ]growing)|^(?:location|salary|schedule|shift|pay|hours|reports? to|status|department|travel|requisition[^:]*)\s*:|this (?:job )?description|not (?:intended|designed) to|other duties|duties as assigned|at-will|https?://|www\.", re.I)
 
 
+# Lines that introduce or explain. They aren't something a person can have or not have.
+NOT_ASKS = re.compile(
+    r"^(?:no (?:single|matter|two|prior|experience)|here (?:are|is)|this (?:is|list|opportunity|team|means)|the (?:above|following|team|company|successful|pay|base|range)\b(?!.*\b(?:requires?|must|has|have)\b)|if you|why\b|what\b|about\b|they\b|it.?s?\b|watch\b|whether\b|while\b|don.t\b|usd|follow us|for (?:more|additional)|to perform (?:the|this) job|these\b|there\b|today\b|our\b|come\b|check out|learn more|join (?:us|our)|as (?:a|an|the|part)\b[^,]{3,80}, (?:you|we)|we (?:are|believe|value|offer|provide|encourage|welcome|build|run|know|want|do|don|use|put|love|invest|understand|recogni[sz]e)\b|we.re (?:a|an|not|building|on|hiring)\b|(?:exceptionally talented|experienced|talented) \w+s? (?:at|who|with)\b)|non-exhaustive|other profiles|may also be (?:a )?great|no two days|text messages|video to learn|\brecogni[sz]es\b", re.I)
+
+
 def posting_lines(raw):
     """[(kind, text)] where kind is head, item, or text."""
     t = html.unescape(html.unescape(raw or ""))
@@ -89,7 +94,7 @@ def read_posting(raw):
             continue
         parts = [line] if kind == "item" or len(line) < 200 else re.split(r"(?<=[.;])\s+(?=[A-Z])", line)
         for part in parts:
-            if BOILER.search(part) or len(part) < 12:
+            if BOILER.search(part) or len(part) < 12 or (part.endswith(":") and not re.search(r"\d\+? *(?:\)? )?years?", part)) or (NOT_ASKS.search(part) and not re.search(r"\d\+? years|degree|licen[cs]e|certif|clearance", part, re.I)):
                 continue
             put = now
             if now == "must" and re.search(r"\b(?:is|are|would be)?\s*(?:a |strongly |highly )?(?:plus|preferred|nice to have|desired|bonus)\b", part, re.I) and not re.search(r"\brequired\b", part, re.I):

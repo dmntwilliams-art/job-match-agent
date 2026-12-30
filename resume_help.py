@@ -4,6 +4,7 @@ It sorts and quotes the person's own lines. It doesn't write new claims for them
 """
 import re
 
+import resume_ask
 import resume_match
 from experience_match import SKILLS, posting_text, raw_posting
 
@@ -47,9 +48,19 @@ def plan(resume_text, job):
             ranked.append((-len(hits), order, line, hits))
     ranked.sort()
     post, me = resume_match.read_posting(raw_posting(job)), resume_match.read_resume(resume_text)
+    review = resume_match.grade(post, me, job["title"])
+    # The gaps, as plain questions. Lines that can't be asked plainly are left out.
+    own = job["company"].split()[0].lower() if job["company"].split() else "-"
+    asked = {}
+    for status in ("missing", "partly"):
+        for x in review["must"] + review["duty"] + review["nice"]:
+            q = resume_ask.ask(x["text"]) if x["status"] == status and not x["why"].startswith(("degree", "clearance", "license")) else None
+            if q and own not in q[0].lower():
+                asked.setdefault(q[0], q[1])
     return {
+        "questions": list(asked.items())[:6],
         "post": post, "years": me["years"],
-        "review": resume_match.grade(post, me, job["title"]),
+        "review": review,
         "check": resume_match.resume_check(resume_text, me),
         "readable": bool(posting.strip()),
         "lead_with": [(line, hits) for _, _, line, hits in ranked[:6]],
