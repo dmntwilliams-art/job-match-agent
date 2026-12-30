@@ -160,6 +160,17 @@ def states(typed):
     return list(dict.fromkeys(picked)) or [ANYWHERE], note
 
 
+def all_states(*typed):
+    """Every state picked across the boxes. A real state beats "Anywhere," which is only the starting choice."""
+    read = [(t, *states(t)) for t in typed if t.strip()]
+    picked = list(dict.fromkeys(s for _, found, _ in read for s in found if s != ANYWHERE))
+    notes = [
+        f"I didn't recognize {t.strip()}, so it was left out." if picked and found == [ANYWHERE] else note
+        for t, found, note in read if note
+    ]
+    return picked or [ANYWHERE], notes
+
+
 def hint(field):
     return {
         "Sales and customer success": "account executive", "Marketing and creative": "social media manager",

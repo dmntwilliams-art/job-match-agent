@@ -31,6 +31,7 @@ FIELDS = {
     "Medical office and billing": "medical-office",
 }
 MOST = 150  # Reading more postings than this at once takes too long.
+LOOK_BACK = (30, 60, 90)  # Where "See more jobs" looks once a search runs out.
 COLORS = {"Strong": "#1a7f37", "Possible": "#8a5a00", "Stretch": "#5f6368"}
 ORDER = {"Strong": 0, "Possible": 1, "Stretch": 2, "Couldn't read": 3}
 DRIVE_FILE = "/content/drive/MyDrive/job-match-agent/seen_jobs.json"
@@ -51,7 +52,7 @@ session = {}
 
 def reset():
     session.clear()
-    session.update(basics=None, options=dict(DEFAULTS), resume=None, jobs=[], seen=experience_match.SeenJobs())
+    session.update(basics=None, options=dict(DEFAULTS), resume=None, jobs=[], done=set(), days=14, seen=experience_match.SeenJobs())
 
 
 reset()
@@ -126,7 +127,7 @@ def row(number, j, skills, personal):
     return "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
 
 
-def find_jobs(field, job_title="", state="", where="", use_my_resume=False, another_job=""):
+def find_jobs(field, job_title="", state="", where="", use_my_resume=False, another_job="", more_states=()):
     """Step 1. The first box takes a field or any job title."""
     if job_title.strip():  # Pages opened before December 30, 2026 have a separate box for this.
         wanted, notes = [("", job_title.strip())], []
@@ -134,8 +135,8 @@ def find_jobs(field, job_title="", state="", where="", use_my_resume=False, anot
         wanted, notes = form_help.jobs(field, another_job)
     if not wanted:
         return print(notes[0])
-    states, place_note = form_help.states(state)
-    for line in filter(None, (*notes, place_note)):
+    states, place_notes = form_help.all_states(state, *more_states)
+    for line in filter(None, (*notes, *place_notes)):
         print(line)
     session["basics"] = dict(wanted=wanted, states=states, where=where)
     if not use_my_resume:
@@ -158,7 +159,22 @@ def more_options(**choices):
     return show_results()
 
 
-def show_results():
+def more_jobs():
+    """The "See more jobs" box. Adds the next jobs from the same search, then looks further back."""
+    if not session["basics"]:
+        return print("Start with Step 1. Press its play button first, then come back here.")
+    return show_results(more=True)
+
+
+def table(jobs, start, skills, personal):
+    heads = ["#"] + (["Match"] if personal else []) + ["Job", "What they want", "Pay", "Posted"]
+    return (
+        "<table class='jobs'><tr>" + "".join(f"<th>{h}</th>" for h in heads) + "</tr>"
+        + "".join(row(i, j, skills, personal) for i, j in enumerate(jobs, start)) + "</table>"
+    )
+
+
+def show_results(more=False):
     basics, options, resume = session["basics"], session["options"], session["resume"]
     seen = session["seen"]
     if options["remember"] and not seen.path:
@@ -177,17 +193,19 @@ def show_results():
     years = int(number.group()) if number else (resume or {}).get("years")
     if options["years"].strip() and not number:
         print("Type your years as a number, like 5. They weren't used this time.")
-    if resume:
+    if resume and not more:
         print(f"Found on your resume: {', '.join(resume['skills']) or 'no skills I recognize'}.")
         if years is None:
             print("It doesn't say how many years you have. You can add that in More options.")
         elif not number:
             print(f"Using {years} years of experience, from your resume.")
     personal = bool(skills) or years is not None
-    if options != DEFAULTS:
+    if options != DEFAULTS and not more:
         print("Your choices in More options are on. To turn them off, set them back and press play there.")
 
-    days = 36500 if options["posted"] == "Any time" else int(options["posted"].split()[0])
+    if not more:
+        session.update(jobs=[], done=set())
+    days = session["days"] if more else 36500 if options["posted"] == "Any time" else int(options["posted"].split()[0])
     everything = personal_search.read_all()
 
     def look(within):
@@ -204,9 +222,25 @@ def show_results():
                     found.setdefault((j["company"], j["title"]), {**j, "group": group})
         return sorted(found.values(), key=lambda j: j["posted"], reverse=True)
 
-    jobs = look(days)
+    def left(within):
+        return [j for j in look(within) if (j["company"], j["title"]) not in session["done"]]
+
+    jobs = left(days) if more else look(days)
+    if more and not jobs:
+        for days in [d for d in LOOK_BACK if d > days]:
+            jobs = left(days)
+            if jobs:
+                print(f"You've seen everything newer, so these go back up to {days} days.")
+                break
+        else:
+            back = "" if days > 90 else f" from the last {days} days"
+            print(f"That's every match{back}. For more, try a wider state or add another job in Step 1.")
+            return
+    session["days"] = days
     total = len(jobs)
     first, jobs = seen.mark(jobs, MOST)
+    session["done"].update((j["company"], j["title"]) for j in jobs)
+    waiting = total - len(jobs)
     new_count = sum(j["new"] for j in jobs)
     if options["only_new"] and not first:
         jobs = [j for j in jobs if j["new"]]
@@ -227,51 +261,50 @@ def show_results():
     if asked_pay:
         jobs = [j for j in jobs if j["top_pay"] is None or j["top_pay"] >= asked_pay]
     if read and not jobs:
-        print(f"\nI found {read} jobs, but none fit your level, job type, or pay. Loosen one of those in More options.")
-        session["jobs"] = []
+        print(f"\nI read {read} jobs, but none fit your level, job type, or pay. Loosen one of those in More options, or press play on See more jobs.")
         return
-    hidden = 0
+    weaker = []
     if personal and options["show"] != "Everything":
         keep = ["Strong"] if options["show"] == "Strong only" else ["Strong", "Possible", "Couldn't read"]
-        hidden = len(jobs)
+        weaker = [j for j in jobs if j["match"] not in keep]
         jobs = [j for j in jobs if j["match"] in keep]
-        hidden -= len(jobs)
-    jobs.sort(key=lambda j: (ORDER.get(j["match"], 3), not j["new"], -len(j["have"])))
-    session["jobs"] = jobs
+    if more:  # They're all new to this page, so the label wouldn't help.
+        jobs, weaker = ([{**j, "new": False} for j in group] for group in (jobs, weaker))
+    for group in (jobs, weaker):
+        group.sort(key=lambda j: (ORDER.get(j["match"], 3), not j["new"], -len(j["have"])))
+    start = len(session["jobs"]) + 1
+    session["jobs"] += jobs + weaker
 
     names = [title or field for field, title in basics["wanted"]]
-    name = e(" + ".join(names))
+    places = [s for s in basics["states"] if s != form_help.ANYWHERE]
+    name = e(" + ".join(names) + (f" in {', '.join(places)}" if places else ""))
     if not total:
         print(f"\nNo matches this time. I checked {len(everything):,} open jobs. Try one of these:")
         print("- Use a shorter job title, or pick a field from the list.")
         print("- Set State to Anywhere in the U.S.")
         older = len(look(60)) if days < 60 else 0
         found_older = f" That finds {older} from the last 60 days." if older else ""
-        print(f"- Open More options and look further back than {days} days.{found_older}")
+        if days < 90:
+            print(f"- Open More options and look further back than {days} days.{found_older}")
         print(f"\nLooking for something that should be here? Tell me: {FEEDBACK}")
         return
-    if not jobs and hidden:
-        print(f"\nNo close matches, but there are {hidden} weaker ones. In More options, set What_to_show to Everything.")
-        return
-    if not jobs:
+    if not jobs and not weaker:
         print(f"\nNothing new. You've already seen all {total} matches. Job lists refresh every 30 minutes.")
         return
 
     notes = []
-    if not first:
+    if not first and not more:
         notes.append(f"{new_count} new since your last search.")
-    if hidden:
-        notes.append(f"{hidden} weaker matches are hidden.")
-    if total > MOST and len(jobs) + hidden >= MOST:
-        notes.append(f"Read {MOST} of {total}. Check Only_new_jobs in More options and run it again for the rest.")
-    if asked_pay and any(j["top_pay"] is None for j in jobs):
+    if waiting:
+        notes.append(f"{waiting} more are waiting. Press play on See more jobs to read them.")
+    if asked_pay and any(j["top_pay"] is None for j in jobs + weaker):
         notes.append("Jobs that don't list pay are still shown.")
-    if any(j["licenses"] for j in jobs):
+    if any(j["licenses"] for j in jobs + weaker):
         notes.append("Certifications can be required or just preferred, so check the posting. License rules vary by state.")
-    if days == 14 and total < 15:
+    if days == 14 and total < 15 and not more:
         older = len(look(60)) - total
         if older > 0:
-            notes.append(f"{older} more were posted in the last 60 days. To see them, change Posted_in_the_last in More options.")
+            notes.append(f"{older} more were posted in the last 60 days. Press play on See more jobs to see them.")
     if days > 14:
         notes.append("Some posts are older, so check that the job is still open.")
     if personal:
@@ -281,11 +314,19 @@ def show_results():
         )
     else:
         key = "<p><b>Want to know which ones fit you?</b> Check <b>Use_my_resume</b> in Step 1 and press play again.</p>"
-    heads = ["#"] + (["Match"] if personal else []) + ["Job", "What they want", "Pay", "Posted"]
+    count = len(jobs) if jobs else len(weaker)
+    kind = "more " if more else ""
+    heading = f"{count} {kind}job{'s' if count != 1 else ''} for you" if jobs else f"no close matches, but {count} weaker one{'s' if count != 1 else ''}"
+    lower = ""
+    if weaker:
+        lower = (
+            f"<details{'' if jobs else ' open'} style='margin:14px 0'><summary style='cursor:pointer'><b>Show {len(weaker)} weaker "
+            f"match{'es' if len(weaker) != 1 else ''}</b></summary>{table(weaker, start + len(jobs), skills, personal)}</details>"
+        )
     display(HTML(
-        STYLE + f"<h3>{name}: {len(jobs)} job{'s' if len(jobs) != 1 else ''} for you</h3>{key}<p>{e(' '.join(notes))}</p>"
-        "<table class='jobs'><tr>" + "".join(f"<th>{h}</th>" for h in heads) + "</tr>"
-        + "".join(row(i, j, skills, personal) for i, j in enumerate(jobs, 1)) + "</table>"
+        STYLE + f"<h3>{name}: {heading}</h3>{key}<p>{e(' '.join(notes))}</p>"
+        + (table(jobs, start, skills, personal) if jobs else "") + lower
+        + "<p><b>Want more jobs?</b> Press play on <b>See more jobs</b>, right below this list.</p>"
         "<p><b>Next:</b> click a job title to read it. If you like one, remember its number and go to Step 2.</p>"
         f"<p><b>How did it do?</b> <a href='{FEEDBACK}' target='_blank' rel='noopener'>Tell me what to fix</a>. It takes 2 minutes.</p>"
         "<p><small>This compares keywords, so it can miss things. Always read the posting yourself.</small></p>"

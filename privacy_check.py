@@ -76,14 +76,16 @@ def main():
         # Use this copy of the project and skip the download from GitHub.
         code = code[:code.index("PROJECT = ")] + code[code.index("import demo"):]
         code = set_values(code, Use_my_resume=True)
-        extra = set_values("".join(cells[3]["source"]), My_skills="zzskillzz, Splunk", Security_clearance="Secret")
-        step_two = set_values("".join(cells[2]["source"]), Job_number=1)
-        erase = set_values("".join(cells[4]["source"]), Yes_erase_it=True)
+        extra = set_values("".join(cells[4]["source"]), My_skills="zzskillzz, Splunk", Security_clearance="Secret")
+        more = "".join(cells[2]["source"])
+        step_two = set_values("".join(cells[3]["source"]), Job_number=1)
+        erase = set_values("".join(cells[5]["source"]), Yes_erase_it=True)
         builtins.open, urllib.request.urlopen = watch_open, watch_url
         space = {}
         try:
             exec(code, space)
             exec(extra, space)
+            exec(more, space)
             exec(step_two, space)
         finally:
             builtins.open, urllib.request.urlopen = real_open, real_urlopen

@@ -223,3 +223,10 @@
 - People can search several jobs, states, and job types at once.
 - Fixed mix-ups: "CST" is a surgical certification and a time zone, and "OR" is an operating room and a word.
 - Surgery is still thin, with 25 recent jobs. Most big hospitals use hiring systems without a public feed.
+
+## 2026-12-30: See more jobs
+
+- Added a **See more jobs** box. It adds the next 150 postings from the same search, then looks back 30, 60, and 90 days.
+- Weaker matches used to be hidden with only a count. Now they're under a line people can open.
+- In a test with saved job lists, a cybersecurity search in D.C., Maryland, and Virginia went from 82 jobs to 390 over three presses, with no repeats.
+- Added two more state boxes, so people can pick up to three states from the list. Typing several with commas still works. The heading now says which states were searched.
