@@ -4,15 +4,15 @@ Pick the file that matches the job you want. Each one has the job titles to look
 
 | Field | File | Recent jobs, Dec. 29, 2026 |
 |---|---|---|
-| Software engineering | [software-engineering.json](software-engineering.json) | 158 |
-| Cybersecurity | [cybersecurity.json](cybersecurity.json) | 66 |
-| Data and AI | [data-ai.json](data-ai.json) | 49 |
-| Cloud, DevOps, and site reliability | [cloud-devops.json](cloud-devops.json) | 24 |
-| Help desk, systems, and networking | [it-support-networking.json](it-support-networking.json) | 28 |
-| Architecture | [architecture.json](architecture.json) | 6 |
-| Penetration testing and red team | [penetration-testing.json](penetration-testing.json) | 4 |
+| Software engineering | [software-engineering.json](software-engineering.json) | 205 |
+| Cybersecurity | [cybersecurity.json](cybersecurity.json) | 88 |
+| Data and AI | [data-ai.json](data-ai.json) | 58 |
+| Cloud, DevOps, and site reliability | [cloud-devops.json](cloud-devops.json) | 32 |
+| Help desk, systems, and networking | [it-support-networking.json](it-support-networking.json) | 34 |
+| Architecture | [architecture.json](architecture.json) | 7 |
+| Penetration testing and red team | [penetration-testing.json](penetration-testing.json) | 7 |
 
-Counts are U.S. or remote jobs posted in the last 14 days, from 153 company feeds. Some jobs match more than one field. The starter list in this repo is shorter, so it finds fewer. It has 65 companies.
+Counts are U.S. or remote jobs posted in the last 14 days, from 240 employers. Some jobs match more than one field.
 
 ## Use one
 

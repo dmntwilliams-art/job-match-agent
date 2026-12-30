@@ -1,4 +1,4 @@
-![Job Match Agent. Recent jobs, filtered by your rules. 25,480 open jobs, 320 matches.](assets/banner.png)
+![Job Match Agent. Recent jobs, filtered by your rules. 32,578 open jobs, 410 matches.](assets/banner.png)
 
 # Job Match Agent
 
@@ -49,15 +49,15 @@ If a site's rules are unknown, the job goes to READY, never AUTO. No site has be
 
 | Field | Recent jobs found |
 |---|---|
-| Software engineering | 158 |
-| Cybersecurity | 66 |
-| Data and AI | 49 |
-| IT support and networking | 28 |
-| Cloud and DevOps | 24 |
-| Architecture | 6 |
-| Penetration testing | 4 |
+| Software engineering | 205 |
+| Cybersecurity | 88 |
+| Data and AI | 58 |
+| IT support and networking | 34 |
+| Cloud and DevOps | 32 |
+| Architecture | 7 |
+| Penetration testing | 7 |
 
-From a December 29, 2026 test of 153 company feeds with 25,480 open jobs. Counts are U.S. or remote jobs posted in the last 14 days. That's 320 different jobs, and some match more than one field. The browser demo uses a shorter company list, so it finds fewer. [See the settings](fields/README.md).
+From a December 29, 2026 test of 240 employers with 32,578 open jobs. Counts are U.S. or remote jobs posted in the last 14 days. That's 410 different jobs, and some match more than one field. The browser demo checks the same 240 employers. [See the settings](fields/README.md).
 
 ## Who it helps right now
 

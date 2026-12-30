@@ -170,3 +170,9 @@
 - Found that Colab's "Run all" would have erased people's results. Erasing now needs a checkbox.
 - Every mistake I could think of gets a plain message with what to do next: no resume picked, wrong file type, steps out of order, no matches.
 - Results stack into cards on small screens.
+
+## 2026-12-29: 240 employers
+
+- Grew the public employer list from 65 to 240. Checked names by hand and left out feeds that belong to other companies or only hire outside the U.S.
+- Recent IT matches went from 320 to 410 across all seven fields.
+- Reads several hiring systems at once now, with a small limit on each. A full search took 33 seconds, down from about 50, with almost four times the employers.

@@ -6,6 +6,7 @@ import csv
 import os
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 import find_jobs
@@ -33,6 +34,7 @@ CITIES = {
     "Virginia": "reston|mclean|chantilly|herndon",
 }
 REFRESH_MINUTES = 30
+AT_ONCE = {"greenhouse": 4, "ashby": 3, "lever": 2}  # Requests at the same time, per system.
 _cache = {"jobs": [], "read_at": 0}
 
 
@@ -63,16 +65,33 @@ def read_all(companies="companies.it.example.csv"):
     with open(os.path.join(HERE, companies), newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     find_jobs.BUSY_WAITS = (5, None)  # Someone is waiting, so give up sooner.
-    jobs, skipped = [], []
-    for c in rows:
+
+    def read_one(c):
         try:
             data = find_jobs.fetch(c["system"], c["token"])
-            jobs += [{"company": c["company"], **j} for j in find_jobs.read_jobs(c["system"], data, c["token"])]
+            found = [{"company": c["company"], **j} for j in find_jobs.read_jobs(c["system"], data, c["token"])]
         except Exception:  # One broken feed shouldn't stop the search.
-            skipped.append(c["company"])
+            found = None
         time.sleep(0.3)
+        return c["company"], found
+
+    # Each hiring system gets its own small line, so none of them is hit hard.
+    lines = {s: ThreadPoolExecutor(AT_ONCE.get(s, 1)) for s in {c["system"] for c in rows}}
+    waiting = [lines[c["system"]].submit(read_one, c) for c in rows]
+    jobs, skipped = [], []
+    for done, result in enumerate(waiting, 1):
+        company, found = result.result()
+        if found is None:
+            skipped.append(company)
+        else:
+            jobs += found
+        if done % 60 == 0:
+            print(f"Checked {done} of {len(rows)} employers...")
+    for line in lines.values():
+        line.shutdown()
     if skipped:
-        print(f"Couldn't reach {', '.join(skipped)} this time. Everyone else was checked.")
+        shown = ", ".join(skipped[:3]) + (f" and {len(skipped) - 3} more" if len(skipped) > 3 else "")
+        print(f"Couldn't reach {shown} this time. Everyone else was checked.")
     _cache.update(jobs=jobs, read_at=time.time())
     return jobs
 
