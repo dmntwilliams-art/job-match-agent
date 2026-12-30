@@ -33,8 +33,15 @@ FIELDS = ["company", "title", "location", "posted", "pay", "url"]
 
 def fetch_page(url):
     request = urllib.request.Request(url, headers={"User-Agent": "job-match-agent"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return json.load(response)
+    for wait in (20, 40, None):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            # 429 means "slow down," so wait before asking again, then give up.
+            if error.code != 429 or wait is None:
+                raise
+            time.sleep(wait)
 
 
 def fetch(system, token):
@@ -176,7 +183,8 @@ def main():
         try:
             jobs = list(read_jobs(c["system"], fetch(c["system"], c["token"])))
         except urllib.error.HTTPError as error:
-            print(f"{c['company']}: no feed found (HTTP {error.code})")
+            problem = "busy, try again later" if error.code == 429 else "no feed found"
+            print(f"{c['company']}: {problem} (HTTP {error.code})")
             continue
         except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as error:
             print(f"{c['company']}: could not read feed ({error})")

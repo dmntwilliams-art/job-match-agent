@@ -24,5 +24,7 @@ On December 29, 2026, they found 320 different recent jobs at 73 companies, anyw
 - [x] A settings file for each field
 - [ ] Rules for experience level and certifications
 - [x] First 47 feeds from consulting firms, IT service providers, and government contractors
-- [ ] Support for more hiring systems, since most service providers don't use the three this project reads. Workable and SmartRecruiters come first, because both document a public job feed
+- [x] Support for Workable and SmartRecruiters
+- [x] A demo anyone can run in a browser
+- [ ] Other ways to reach firms whose hiring systems don't have a public job feed
 - [ ] A test with real job seekers in at least two other IT fields

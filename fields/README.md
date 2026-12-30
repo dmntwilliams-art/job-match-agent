@@ -12,9 +12,11 @@ Pick the file that matches the job you want. Each one has the job titles to look
 | Architecture | [architecture.json](architecture.json) | 6 |
 | Penetration testing and red team | [penetration-testing.json](penetration-testing.json) | 4 |
 
-Counts are U.S. or remote jobs posted in the last 14 days, from 153 company feeds. Some jobs match more than one field. The starter list in this repo has 62 of those companies, so it finds fewer.
+Counts are U.S. or remote jobs posted in the last 14 days, from 153 company feeds. Some jobs match more than one field. The starter list in this repo is shorter, so it finds fewer. It has 65 companies.
 
 ## Use one
+
+The easiest way is the [browser demo](https://colab.research.google.com/github/dmntwilliams-art/job-match-agent/blob/main/try_it.ipynb). To run it on your own computer instead:
 
 From the main project folder, with Python 3 installed:
 

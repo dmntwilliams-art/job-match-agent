@@ -111,3 +111,11 @@
 - Workable and SmartRecruiters document public job feeds that need no login. They're next to add.
 - Not built yet. Both need to be tested on live jobs first.
 - No single system covers most of these firms, so some will still need a web search.
+
+## 2026-12-29: Browser demo and two more hiring systems
+
+- Added try_it.ipynb, a page that runs in Google Colab. Pick a field, press play, and see recent jobs. Nothing to install.
+- The demo's code returned 25 cybersecurity jobs in 47 seconds in a local test. The page loads in Colab, but a full run there hasn't been checked yet.
+- Added support for Workable and SmartRecruiters.
+- The payoff was small: 3 more firms, 39 open jobs, and 1 new match. Adding hiring systems one at a time isn't a fast way to reach small service providers.
+- Workable limits how fast it can be read. The finder now waits and tries again when a site says to slow down, then moves on.
