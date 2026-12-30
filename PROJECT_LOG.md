@@ -138,3 +138,11 @@
 
 - The first real run in Colab failed. A page left open from an earlier visit kept its old copy of the project, which didn't have the new files.
 - The demo now gets the latest version every time someone presses play.
+
+## 2026-12-29: Boolean search and optional resume
+
+- Job titles now take AND, OR, NOT, brackets, quotes, and a star for any ending. About 60 short forms work too, like "sre" for site reliability.
+- Whole words match by default. Before this, "soc" could match "social."
+- People can upload a resume (PDF, Word, or text) to fill in skills and stated years. It's off by default, read in the person's own session, and the uploaded copy is deleted.
+- It doesn't guess total years from job dates, because overlapping jobs and gaps make that unreliable.
+- Searches can go past 14 days, up to any time.

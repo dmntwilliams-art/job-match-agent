@@ -35,15 +35,18 @@ Everything it runs is public:
 
 - [try_it.ipynb](../try_it.ipynb): the page you use
 - [personal_search.py](../personal_search.py) and [find_jobs.py](../find_jobs.py): find the jobs
+- [word_search.py](../word_search.py): understands searches like `cyber* NOT manager`
 - [experience_match.py](../experience_match.py): compares postings with what you type
+- [resume_reader.py](../resume_reader.py): reads your resume, only if you choose to add it
 
 In Colab, click **Show code** to see it before you press play.
 
 ## What it does and doesn't do
 
 - **Reads** public job listings from five hiring systems: Greenhouse, Lever, Ashby, Workable, and SmartRecruiters.
-- **Doesn't ask** for your resume, name, email, password, or payment.
-- **Doesn't send** what you type to me or to employers.
+- **Doesn't ask** for your name, email, password, or payment.
+- **Resume is optional.** If you check `use_my_resume`, your file is read in your own Google session for skills and stated years. The uploaded copy is deleted right after, and what it found is forgotten when the session ends or you uncheck the box.
+- **Doesn't send** what you type or upload to me or to employers.
 - **Doesn't apply** to anything.
 
 ## Two Google messages you may see

@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 
 import find_jobs
+import word_search
 
 CLEARANCES = ["None", "Public Trust", "Secret", "Top Secret", "TS/SCI"]
 # Name shown: pattern to look for. Case matters where a plain word would confuse it.
@@ -105,21 +106,22 @@ def degree_asked(text):
     return "Bachelor's (some flexibility)" if either else "Bachelor's"
 
 
-def skill_pattern(name):
-    return re.compile(r"(?<!\w)" + re.escape(name) + r"(?!\w)", re.I)
-
-
 def compare(text, skills=(), years=None, clearance=""):
     """Say what the posting asks for, what the person has, and how close it looks."""
     if not text.strip():
         return {"match": "Couldn't read", "asks": "", "have": [], "missing": []}
-    wanted = {name for name, p in SKILLS.items() if p.search(text)}
+    joined = re.sub(r"\s+", " ", text)
+    wanted = {name for name, p in SKILLS.items() if p.search(joined)}
     mine = set()
     have = []
     for s in skills:
-        known = {name for name, p in SKILLS.items() if p.fullmatch(s) or name.lower() == s.lower()}
+        spellings = [s, *word_search.SHORT_FORMS.get(s.lower(), [])]
+        known = {
+            name for name, p in SKILLS.items()
+            if any(p.fullmatch(x) or word_search.found(x, name) and "*" in x or name.lower() == x.lower() for x in spellings)
+        }
         mine |= known
-        if known & wanted or skill_pattern(s).search(text):
+        if known & wanted or word_search.term_found(s, joined):
             have.append(s)
     missing = sorted(wanted - mine)
     asked = years_asked(text)
@@ -144,11 +146,13 @@ def compare(text, skills=(), years=None, clearance=""):
     # Clearances that can come later are worth a note, not a "Stretch."
     notes = ["may need a higher clearance"] if held is not None and level > held and later else []
     enough_years = not (years is not None and asked and years < asked[-1])
+    # A long list, like a whole resume, overlaps with almost anything, so ask for more.
+    hits_needed = 3 if len(skills) <= 8 else 5
     share = len(have) / (len(have) + len(missing)) if have or missing else 0
     if concerns:
         match = "Stretch"
     elif enough_years and not notes and (
-        (len(have) >= 2 and share >= 0.4) or (len(have) >= 3 and share >= 0.15)
+        (len(have) >= 2 and share >= 0.4) or (len(have) >= hits_needed and share >= 0.15)
     ):
         match = "Strong"
     elif skills and (have or len(missing) < 3) or not skills:

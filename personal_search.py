@@ -9,6 +9,7 @@ import time
 from datetime import date
 
 import find_jobs
+import word_search
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SENIOR = r"\b(senior|sr|staff|principal|lead|head|director|manager|chief|vp|vice president|iii|iv)\b"
@@ -52,11 +53,6 @@ def place_pattern(state):
     return "|".join(parts)
 
 
-def has_phrase(phrase, title):
-    """True if every word in the phrase starts a word in the title, in any order."""
-    return all(re.search(r"(?<!\w)" + re.escape(w), title, re.I) for w in phrase.split())
-
-
 def read_all(companies="companies.it.example.csv"):
     """Read every feed. Searches within 30 minutes reuse the results, then it reads again."""
     if _cache["jobs"] and time.time() - _cache["read_at"] < REFRESH_MINUTES * 60:
@@ -79,7 +75,8 @@ def read_all(companies="companies.it.example.csv"):
 def search(jobs, field_file, titles="", state="", remote="", level="", skip="", days=14, today=None):
     today = today or date.today()
     rules = find_jobs.load_search(os.path.join(HERE, "fields", field_file + ".json"))
-    if words(titles):
+    wanted, skipped = word_search.parse(titles), word_search.parse(skip)
+    if wanted:
         # Their own titles replace the ready-made ones.
         rules = {**rules, "title_include": [""], "title_exclude": []}
     found = {}
@@ -90,8 +87,8 @@ def search(jobs, field_file, titles="", state="", remote="", level="", skip="", 
         if (
             find_jobs.recent(job, days, today)
             and find_jobs.matches(job, rules)
-            and (not words(titles) or any(has_phrase(t, title) for t in words(titles)))
-            and not any(has_phrase(s, title) for s in words(skip))
+            and (not wanted or wanted(title))
+            and not (skipped and skipped(title))
             and not (remote == "Remote only" and not is_remote)
             and not (remote == "In person or hybrid" and is_remote)
             and not (level == "Skip senior roles" and re.search(SENIOR, title, re.I))
