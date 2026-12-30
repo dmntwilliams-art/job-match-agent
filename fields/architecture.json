@@ -3,7 +3,7 @@
   "max_age_days": 14,
   "locations": "locations.us.json",
   "title_include": [
-    "(security|cloud|enterprise|network|software|infrastructure|systems?|application|technical|data|platform) architect\\b",
+    "(security|tech|app|data solutions?|cloud|enterprise|network|software|infrastructure|systems?|application|technical|data|platform) architect\\b",
     "architect\\b.*(security|cloud|infrastructure|platform|machine learning)"
   ],
   "title_exclude": [
@@ -11,12 +11,16 @@
     "recruiter",
     "account executive",
     "sales",
-    "solutions? architect",
+    "(?<!data )solutions? architect",
     "landscape",
     "interior",
     "facilit",
     "physical",
     "partner",
-    "pre-?sales"
+    "pre-?sales",
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop"
   ]
 }

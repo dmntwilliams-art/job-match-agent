@@ -96,3 +96,11 @@
 - Results: 268 different recent jobs at 56 companies, up from 177 at 42 in the trial. Most of the increase comes from the wider location rules.
 - Fixed bad matches found in testing: chip design jobs labeled "SOC," building security jobs, and jobs marked "Remote" with another country in the title.
 - Architecture dropped from 18 to 1 after removing solutions architect jobs, many of them tied to sales.
+
+## 2026-12-29: Security firms and government contractors
+
+- Checked 147 managed security providers from the company list, plus about 90 consulting firms and contractors, for public job feeds.
+- Added 47 feeds with 3,707 open jobs. Only 10 came from the 147 providers, so most of them use a hiring system this project can't read yet, or a feed name I didn't find.
+- Checked short feed names by reading the postings. Left out two that belonged to other companies.
+- Totals went from 268 recent jobs at 56 companies to 320 at 73. IT support gained the most ground, from 17 to 28.
+- Found that the 14-day limit hides most penetration testing jobs. 53 matched with no age limit, 4 with it.

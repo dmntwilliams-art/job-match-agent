@@ -1,16 +1,63 @@
 company,system,token
-baseten,ashby,baseten
-bishopfox,greenhouse,bishopfox
-coinbase,greenhouse,coinbase
-coreweave,greenhouse,coreweave
-databricks,greenhouse,databricks
-dragos,greenhouse,dragos
-elastic,greenhouse,elastic
-gitlab,greenhouse,gitlab
-mongodb,greenhouse,mongodb
-okta,greenhouse,okta
-pinterest,greenhouse,pinterest
-roblox,greenhouse,roblox
-socure,ashby,socure
-stripe,greenhouse,stripe
-twilio,greenhouse,twilio
+Abacus,greenhouse,abacus
+Accenture Federal Services,greenhouse,accenturefederalservices
+Ad Hoc,ashby,ad-hoc
+Agile Defense,lever,agile-defense
+AHEAD,lever,thinkahead
+AnaVation,lever,anavationllc
+Axonius,greenhouse,axonius
+Baseten,ashby,baseten
+Bishop Fox,greenhouse,bishopfox
+Black Canyon Consulting,greenhouse,blackcanyonconsulting
+Bugcrowd,greenhouse,bugcrowd
+Caylent,greenhouse,caylent
+CivicActions,greenhouse,civicactions
+Coalfire,lever,coalfire
+Cobalt,greenhouse,cobaltio
+Coinbase,greenhouse,coinbase
+Contact Government Services,lever,cgsfederal
+CoreWeave,greenhouse,coreweave
+Custom Computer Specialists,greenhouse,customcomputerspecialists
+CyberSheath,greenhouse,cybersheath
+Cyderes,lever,cyderes
+Dark Wolf Solutions,greenhouse,darkwolfsolutions
+Databricks,greenhouse,databricks
+Defense Unicorns,ashby,defenseunicorns
+DOT Security,ashby,dotsecurity
+Dragos,greenhouse,dragos
+Elastic,greenhouse,elastic
+Exiger,greenhouse,exiger
+GitLab,greenhouse,gitlab
+GuidePoint Security,greenhouse,guidepointsecurity
+HackerOne,ashby,hackerone
+Horizon3.ai,ashby,horizon3ai
+ID.me,greenhouse,idme
+Insight Enterprises,greenhouse,insight
+MetroStar,greenhouse,metrostarsystems
+MongoDB,greenhouse,mongodb
+Nava,greenhouse,navapbc
+Oddball,greenhouse,oddball
+Okta,greenhouse,okta
+PDI Technologies,lever,pditechnologies
+PingWind,lever,pingwind
+Pinterest,greenhouse,pinterest
+Pluribus Digital,greenhouse,pluribusdigital
+Praetorian,greenhouse,praetorian
+Raft,greenhouse,raft
+RegScale,ashby,regscale
+Rhymetec,greenhouse,rhymetec
+Rise8,greenhouse,rise8
+Roblox,greenhouse,roblox
+Shift5,greenhouse,shift5
+SIXGEN,greenhouse,sixgeninc
+Socure,ashby,socure
+SonicWall,greenhouse,sonicwall
+SpecterOps,greenhouse,specterops
+Sprocket Security,greenhouse,sprocketsecurity
+Stripe,greenhouse,stripe
+Synack,greenhouse,synack
+Trace3,greenhouse,trace3
+Twilio,greenhouse,twilio
+Two Six Technologies,greenhouse,twosixtechnologies
+UltraViolet Cyber,lever,uvcyber
+Virtru,greenhouse,virtru

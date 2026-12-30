@@ -19,7 +19,7 @@ It's most useful if you:
 
 **Can work with new settings:** other roles at companies that post jobs through Greenhouse, Lever, or Ashby, such as operations, finance, marketing, or customer support. Change the job titles and locations in `search.example.json` and the rules in `rubric.example.json`. I haven't tested these fields yet.
 
-**New, early version:** ready-made settings for seven IT fields: cybersecurity, penetration testing, software engineering, cloud and DevOps, architecture, data and AI, and IT support and networking. [Pick your field here](fields/README.md). Penetration testing and architecture find very few jobs so far.
+**New, early version:** ready-made settings for seven IT fields: cybersecurity, penetration testing, software engineering, cloud and DevOps, architecture, data and AI, and IT support and networking. [Pick your field here](fields/README.md). Penetration testing and architecture still find few recent jobs.
 
 **Not a good fit yet:**
 

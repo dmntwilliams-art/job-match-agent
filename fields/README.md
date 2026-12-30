@@ -4,15 +4,15 @@ Pick the file that matches the job you want. Each one has the job titles to look
 
 | Field | File | Recent jobs, Dec. 29, 2026 |
 |---|---|---|
-| Software engineering | [software-engineering.json](software-engineering.json) | 150 |
-| Cybersecurity | [cybersecurity.json](cybersecurity.json) | 50 |
-| Data and AI | [data-ai.json](data-ai.json) | 41 |
-| Cloud, DevOps, and site reliability | [cloud-devops.json](cloud-devops.json) | 20 |
-| Help desk, systems, and networking | [it-support-networking.json](it-support-networking.json) | 17 |
-| Penetration testing and red team | [penetration-testing.json](penetration-testing.json) | 3 |
-| Architecture | [architecture.json](architecture.json) | 1 |
+| Software engineering | [software-engineering.json](software-engineering.json) | 158 |
+| Cybersecurity | [cybersecurity.json](cybersecurity.json) | 66 |
+| Data and AI | [data-ai.json](data-ai.json) | 49 |
+| Cloud, DevOps, and site reliability | [cloud-devops.json](cloud-devops.json) | 24 |
+| Help desk, systems, and networking | [it-support-networking.json](it-support-networking.json) | 28 |
+| Architecture | [architecture.json](architecture.json) | 6 |
+| Penetration testing and red team | [penetration-testing.json](penetration-testing.json) | 4 |
 
-Counts are U.S. or remote jobs posted in the last 14 days, from 106 company feeds. Some jobs match more than one field. The starter company list in this repo is shorter, so it finds fewer.
+Counts are U.S. or remote jobs posted in the last 14 days, from 153 company feeds. Some jobs match more than one field. The starter list in this repo has 62 of those companies, so it finds fewer.
 
 ## Use one
 
@@ -35,5 +35,6 @@ Open `found.csv` to see the matches. To rank them, rate each job and use `rubric
 - Matching uses the title and location only. Read the posting before you apply.
 - A job listed as just "Remote" stays in, even if the employer means another country.
 - The architecture file leaves out "solutions architect," because the ones found in testing were mostly at software vendors, where the job is often tied to sales. If you want those jobs, delete the `solutions? architect` line.
-- Penetration testing and architecture need more company feeds.
+- Penetration testing jobs often stay open for months. With no age limit, the search finds 53 instead of 4. To see more, raise `max_age_days` in that file. Check that an older posting is still open before you apply.
+- Standing ads like "future opportunity" and "evergreen" are left out, because they aren't a specific opening.
 - There are no filters for experience level or certifications yet.
