@@ -70,3 +70,9 @@
 
 - One pass over the feeds found stronger matches than the job board searches did.
 - Applying everywhere can backfire. One employer limits candidates to 3 applications in 6 months, so ranking matters more than volume.
+
+## 2026-12-29: Two-week limit
+
+- Made posting age a hard rule. Anything older than 14 days is dropped, and so is any job with no posting date.
+- Within the two weeks, newer jobs score higher: 0 to 3 days, 4 to 7 days, then 8 to 14 days.
+- Added RUN_LOG.md so each run records its own results. It holds counts only.

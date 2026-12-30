@@ -15,7 +15,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 FEEDS = {
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs",
@@ -40,7 +40,7 @@ def read_jobs(system, data):
             yield {
                 "title": j["title"],
                 "location": (j.get("location") or {}).get("name") or "",
-                "posted": (j.get("first_published") or j.get("updated_at") or "")[:10],
+                "posted": (j.get("first_published") or "")[:10],
                 "pay": "",
                 "url": j["absolute_url"],
             }
@@ -78,6 +78,13 @@ def read_jobs(system, data):
             }
 
 
+def recent(job, max_age_days, today):
+    """Keep only fresh postings. A job with no date can't be confirmed, so it's out."""
+    if not job["posted"]:
+        return False
+    return (today - date.fromisoformat(job["posted"])).days <= max_age_days
+
+
 def matches(job, search):
     def any_of(patterns, text):
         return any(re.search(p, text, re.I) for p in patterns)
@@ -110,7 +117,11 @@ def main():
         except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as error:
             print(f"{c['company']}: could not read feed ({error})")
             continue
-        kept = [j for j in jobs if matches(j, search)]
+        kept = [
+            j
+            for j in jobs
+            if matches(j, search) and recent(j, search["max_age_days"], date.today())
+        ]
         read += len(jobs)
         feeds += 1
         print(f"{c['company']}: {len(jobs)} open, {len(kept)} relevant")

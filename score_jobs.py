@@ -19,7 +19,7 @@ from datetime import date
 CLEARANCE_ORDER = ["none", "secret", "top secret", "ts/sci"]
 
 
-def failed_rules(job, rules):
+def failed_rules(job, rules, today):
     """Return every hard rule this job breaks. An empty list means it passes."""
     reasons = []
     needed = CLEARANCE_ORDER.index(job["clearance_required"].lower())
@@ -30,6 +30,11 @@ def failed_rules(job, rules):
         reasons.append("engineering role")
     if job["location_ok"].lower() != "yes":
         reasons.append("outside location rules")
+    # An unknown posting date fails, because it can't be shown to be recent.
+    if not job["posted"]:
+        reasons.append("no posting date")
+    elif (today - date.fromisoformat(job["posted"])).days > rules["max_age_days"]:
+        reasons.append(f"posted more than {rules['max_age_days']} days ago")
     # Unknown pay passes, so a missing number never hides a good job.
     if job["pay_max"] and float(job["pay_max"]) < rules["minimum_pay"]:
         reasons.append("top of pay range is below the minimum")
@@ -37,17 +42,13 @@ def failed_rules(job, rules):
 
 
 def freshness(posted, today):
-    """Newer postings score higher. An unknown date gets the lowest score."""
-    if not posted:
-        return 1
+    """Newer postings score higher. Old ones were already dropped by the hard rules."""
     age = (today - date.fromisoformat(posted)).days
-    if age <= 14:
+    if age <= 3:
         return 5
-    if age <= 30:
-        return 3
-    if age <= 60:
-        return 2
-    return 1
+    if age <= 7:
+        return 4
+    return 3
 
 
 def score(job, weights, today):
@@ -90,7 +91,7 @@ def main():
 
     kept, dropped = [], []
     for job in jobs:
-        reasons = failed_rules(job, rubric["rules"])
+        reasons = failed_rules(job, rubric["rules"], today)
         if reasons:
             dropped.append((job, reasons))
         else:

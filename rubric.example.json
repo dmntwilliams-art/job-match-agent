@@ -8,7 +8,8 @@
   "rules": {
     "clearance_held": "none",
     "allow_engineering": false,
-    "minimum_pay": 70000
+    "minimum_pay": 70000,
+    "max_age_days": 14
   },
   "auto_minimum_score": 80
 }

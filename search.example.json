@@ -1,4 +1,5 @@
 {
+  "max_age_days": 14,
   "title_include": ["safeguard", "trust (&|and) safety", "responsible ai", "\\bai\\b.*(governance|policy|risk|safety|compliance)", "(governance|policy|risk|safety).*\\bai\\b", "\\bgrc\\b", "insider (threat|risk)", "policy enforcement", "abuse", "misuse", "usage policy", "security (risk|compliance|governance|assurance)", "threat intelligence", "integrity"],
   "title_exclude": ["engineer", "developer", "architect", "scientist", "software", "counsel", "attorney", "intern\\b", "sales", "account executive", "recruit", "\\bvp\\b", "vice president", "director", "head of", "chief", "data integrity"],
   "location_include": ["remote", "united states", "\\busa?\\b", "washington", "\\bd\\.?c\\.?\\b", "maryland", "\\bmd\\b", "baltimore", "arlington", "mclean", "reston"],

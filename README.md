@@ -48,7 +48,7 @@ If the site's rules are unknown, the job goes to READY, never AUTO. [APPLY_RULES
 | Requirements met | 20 |
 | Freshness of posting | 10 |
 
-Hard rules run first: clearance, engineering roles, location, and minimum pay. If pay isn't listed, the job stays in. A job needs a score of at least 80 to reach AUTO.
+Hard rules run first: posting age, clearance, engineering roles, location, and minimum pay. Jobs posted more than 14 days ago are dropped, and so are jobs with no posting date. If pay isn't listed, the job stays in. A job needs a score of at least 80 to reach AUTO.
 
 ## Try it
 
@@ -72,6 +72,11 @@ python3 score_jobs.py jobs.example.csv rubric.example.json 2026-12-29
 - The 0-5 ratings are judgment calls made by an AI reading the posting. They can be wrong.
 - Listing sites can show jobs that have already closed. Check the employer's page before applying.
 - A high score measures fit on paper. It doesn't predict an interview.
+
+## Progress
+
+- [PROJECT_LOG.md](PROJECT_LOG.md): decisions, changes, and lessons
+- [RUN_LOG.md](RUN_LOG.md): results of each run, as counts
 
 ## How it was built
 
