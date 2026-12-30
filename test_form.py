@@ -41,6 +41,6 @@ wrong += [f"{t}: {form_help.all_states(*t)[0]}" for t, want in BOXES.items() if 
 wrong += [f"{t!r}: {form_help.job_types(t)}" for t, want in TYPES.items() if form_help.job_types(t) != want]
 wrong += [f"{t!r}: {form_help.job(t)[:2]}" for t, want in JOBS.items() if form_help.job(t)[:2] != want]
 wrong += [f"{t!r}: {form_help.state(t)[0]}" for t, want in STATES.items() if form_help.state(t)[0] != want]
-total = sum(map(len, (JOBS, STATES, MANY, PLACES, TYPES, RIGHT)))
+total = sum(map(len, (JOBS, STATES, MANY, PLACES, TYPES, RIGHT, BOXES)))
 print(*wrong, f"{total - len(wrong)} of {total} form checks passed.", sep="\n")
 raise SystemExit(bool(wrong))
