@@ -14,7 +14,10 @@
     "behavioral health",
     "(physical|occupational|speech).*(therap|patholog)",
     "speech.language",
-    "\\bSLP\\b"
+    "\\bSLP\\b",
+    "\\b(autism|crisis|behavior(al)?|mental health|substance use|recovery) (specialist|responder|tech\\w*|coach|counselor|interventionist)\\b",
+    "\\bteletherap",
+    "\\bclinical director\\b"
   ],
   "title_exclude": [
     "veterin",

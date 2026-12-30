@@ -9,7 +9,9 @@
     "(assistant|general) (store )?manager.*\\bstore",
     "\\bstock(er| associate)\\b",
     "\\bbudtender\\b",
-    "\\bsales associate\\b"
+    "\\bsales associate\\b",
+    "\\b(visual|store|shift|floor|department) (lead|supervisor|merchandiser)\\b",
+    "\\bmerchandis(er|ing) (associate|specialist|manager|coordinator)\\b"
   ],
   "title_exclude": [
     "\\bintern(ship)?\\b",

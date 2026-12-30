@@ -16,7 +16,9 @@
     "treasury",
     "\\btax\\b",
     "accounts (payable|receivable)",
-    "billing (specialist|manager|analyst|coordinator|associate)"
+    "billing (specialist|manager|analyst|coordinator|associate)",
+    "\\b(investment|trading|portfolio|credit|private equity|capital markets|wealth|treasury|loan servicing) (associate|analyst|manager|trader|advisor|specialist|officer)\\b",
+    "\\b(trader|actuar\\w*|pricing analyst|revenue accountant)\\b"
   ],
   "title_exclude": [
     "\\bintern(ship)?\\b",

@@ -10,7 +10,9 @@
     "machine learning",
     "\\b(ml|ai|ai/ml|mlops)\\b.*engineer",
     "business intelligence",
-    "applied scientist"
+    "applied scientist",
+    "\\b(inference|model|research|prompt|applied ai|ai) engineer\\b",
+    "\\bresearch scientist\\b.*(\\bai\\b|\\bml\\b|model|learning|speech|language)"
   ],
   "title_exclude": [
     "\\bintern(ship)?\\b",

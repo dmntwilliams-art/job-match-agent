@@ -1,0 +1,31 @@
+{
+  "field": "Real estate and property",
+  "skill_set": "business",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(leasing|property|real estate|apartment|realtor|escrow|title|mortgage|loan) (consultant|manager|agent|specialist|associate|coordinator|analyst|officer|processor|director|assistant|closer|examiner|underwriter|servicing|partner|advisor)\\b",
+    "\\bassistant property manager\\b",
+    "\\b(leasing|realtor|loan officer|underwriter|appraiser|land (acquisition|development))\\b",
+    "\\breal estate\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "software",
+    "engineer",
+    "counsel",
+    "intellectual",
+    "car ",
+    "data",
+    "equipment leasing",
+    "insurance",
+    "account executive",
+    "marketing",
+    "product manager"
+  ]
+}

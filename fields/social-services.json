@@ -1,0 +1,29 @@
+{
+  "field": "Social services and home care",
+  "skill_set": "health",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\bdirect (support|care)\\b",
+    "\\b(dsp|caregiver|home helper|home health aide|personal care (aide|assistant)|companion|hab tech|peer support|peer specialist|youth (worker|counselor|care)|residential (counselor|aide|advisor)|community health worker|care coordinator|care navigator|patient navigator|community (support|outreach)|housing (specialist|navigator)|employment specialist|job coach|activities (assistant|director|coordinator)|victim advocate|family (advocate|support))\\b",
+    "\\b(case|care) manage(r|ment)\\b",
+    "\\bsocial work(er)?\\b",
+    "\\bmsw\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "software",
+    "engineer",
+    "sales",
+    "account",
+    "product manager",
+    "marketing",
+    "legal",
+    "data"
+  ]
+}

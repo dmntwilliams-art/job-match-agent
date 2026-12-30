@@ -12,7 +12,12 @@
     "\\b(solar|cable|fiber|equipment|alarm|flooring)\\b.*(installer|install tech)",
     "\\b(production|manufacturing)\\b.*(operator|associate|technician|worker)",
     "\\bconstruction (worker|superintendent|inspector)",
-    "\\bsuperintendent\\b"
+    "\\bsuperintendent\\b",
+    "\\bfacilit(y|ies) (tech|maint|associate|specialist|supervisor|manager|coordinator)",
+    "\\brepair tech",
+    "\\bsheet metal\\b",
+    "\\b(installer|handyman|groundskeeper|landscap\\w*|irrigation|locksmith)\\b",
+    "\\bdata center (operations )?tech"
   ],
   "title_exclude": [
     "\\bintern(ship)?\\b",

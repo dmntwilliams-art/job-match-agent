@@ -11,7 +11,9 @@
     "systems? admin",
     "network (engineer|administrator|technician|operations)",
     "(?-i:\\bIT\\b).*(specialist|technician|analyst|administrator|engineer|manager)",
-    "endpoint engineer"
+    "endpoint engineer",
+    "\\b(mobile device|systems?|endpoint|network|database|jamf|it) admin",
+    "\\bbusiness systems analyst\\b"
   ],
   "title_exclude": [
     "\\bintern(ship)?\\b",

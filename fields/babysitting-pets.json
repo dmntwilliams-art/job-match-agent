@@ -1,0 +1,25 @@
+{
+  "field": "Babysitting and pet care",
+  "skill_set": "everyday",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(baby ?sit\\w*|nanny|nannies|sitters?|au pair|mother.?s helper|house ?sit\\w*)\\b",
+    "\\b(dog|cat|pet|animal|kennel|canine|feline) (walk\\w*|sit\\w*|groom\\w*|train\\w*|care|handler|attendant|assistant|associate|bather|daycare|caretaker|tech\\w*|specialist|shelter)\\b",
+    "\\b(groomer|dog bather|kennel|zookeeper|animal caretaker|veterinary assistant|vet assistant)\\b",
+    "\\b(child ?care|daycare|day care|after.?school|playroom|camp) (attendant|assistant|associate|worker|aide|counselor|provider|leader)\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "software",
+    "engineer",
+    "petroleum",
+    "sales",
+    "marketing",
+    "data",
+    "product manager",
+    "insurance",
+    "babysitter studio"
+  ]
+}

@@ -52,9 +52,13 @@ def fetch(system, token):
     data = fetch_page(url)
     # SmartRecruiters sends 100 jobs at a time. The others send everything at once.
     if system == "smartrecruiters":
-        while len(data["content"]) < data["totalFound"]:
+        # A few chains list more than 10,000 store jobs. Read 30 pages spread across the newest ones,
+        # so many cities show up and their site isn't asked for everything.
+        total, start = data["totalFound"], 100
+        spots = range(100, total, 100) if total <= 3000 else range(300, min(total, 9300), 300)
+        for start in spots:
             time.sleep(0.5)
-            page = fetch_page(f"{url}&offset={len(data['content'])}")["content"]
+            page = fetch_page(f"{url}&offset={start}")["content"]
             if not page:
                 break
             data["content"] += page

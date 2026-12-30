@@ -1,0 +1,28 @@
+{
+  "field": "Legal",
+  "skill_set": "legal",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(counsel|attorney|lawyer|paralegal|litigation|law clerk|legal)\\b",
+    "\\bcontracts? (manager|administrator|specialist|analyst|negotiator|associate)\\b",
+    "\\bdocket"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "software",
+    "engineer",
+    "sales",
+    "account executive",
+    "product manager",
+    "marketing",
+    "recruiter",
+    "developer",
+    "counsell?or"
+  ]
+}

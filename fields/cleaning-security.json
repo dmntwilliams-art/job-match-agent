@@ -7,7 +7,9 @@
     "\\b(housekeep(er|ing)|janitor(ial)?|custodian|custodial|cleaner|room attendant|environmental services|evs|groundskeeper|landscap(er|ing))\\b",
     "\\b(security guard|patrol)\\b",
     "\\b(unarmed|armed|lobby|mobile|retail|plant|site|event)\\b.*\\bsecurity officer\\b",
-    "^security officer\\b"
+    "^security officer\\b",
+    "\\b(gsoc|security) (shift )?(supervisor|officer|guard|operator)\\b",
+    "\\b(asset|loss) (protection|prevention)\\b"
   ],
   "title_exclude": [
     "\\bintern(ship)?\\b",

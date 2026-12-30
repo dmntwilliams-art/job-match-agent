@@ -257,3 +257,9 @@
 - It also checks the resume itself: contact details, sections, numbers, weak openings, length, and dates.
 - Jobs in other countries stay out of the results, even when the posting says "Vilnius; Remote" or pays in euros. Dozens had been getting through.
 - Added `test_match.py`, which checks the grades, the quotes, and the places. It needs no internet.
+
+## 2026-12-30: Plain questions and 18 more kinds of work
+
+- Step 2 now asks about gaps as plain questions, like "Have you managed a team of sales reps?", and shows how to start the resume line. Lines that only introduce or describe the company don't count as requirements anymore.
+- Added 18 fields: engineering, legal, compliance and policy, operations, project and product management, design, science, manufacturing, construction, auto repair, real estate, social services, hospitality, doctors and other providers, solutions engineering, internships, and babysitting and pet care.
+- Added 65 employers with store, restaurant, school, and care jobs. Chains now show each store's job separately.

@@ -10,7 +10,13 @@
     "(inside|field|regional|enterprise|outside|channel|retail|head of) sales",
     "customer success",
     "partner(ships?)? (manager|lead|director)",
-    "\\b(sdr|bdr)\\b"
+    "\\b(sdr|bdr)\\b",
+    "\\bterritory manager\\b",
+    "\\bsales (enablement|agent|consultant|specialist|supervisor|trainer)\\b",
+    "\\bclient (partner|executive|director|manager|lead)\\b",
+    "\\b(alliances?|partnerships?|partner) (manager|director|lead|executive|associate|specialist)\\b",
+    "\\bnational accounts?\\b",
+    "\\bdeal desk\\b"
   ],
   "title_exclude": [
     "\\bintern(ship)?\\b",

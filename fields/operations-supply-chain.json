@@ -1,0 +1,38 @@
+{
+  "field": "Operations and supply chain",
+  "skill_set": "business",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\boperations (manager|director|analyst|associate|specialist|lead|coordinator|supervisor|trainee)\\b",
+    "\\b(director|head|vp|vice president),? (of )?.{0,24}operations\\b",
+    "\\b(business|strategy|revenue|sales|market|gtm)( &| and)? ?(strategy|operations|ops)\\b",
+    "\\bstrategy (&|and) operations\\b",
+    "supply chain",
+    "\\b(sourcing|procurement|purchasing|supply|commodity|inventory|logistics|category|supplier)\\b.*(manager|specialist|analyst|lead|planner|associate|coordinator|agent|director|supervisor)",
+    "\\bbuyer\\b",
+    "\\b(material|materials|demand|production|supply|master) (planner|scheduler)\\b",
+    "\\bplanner\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "software",
+    "engineer(?!ing operations)",
+    "developer",
+    "security operations",
+    "data scientist",
+    "recruiter",
+    "counsel",
+    "media buyer",
+    "media planner",
+    "event planner",
+    "\\bnurs",
+    "surgical",
+    "account executive"
+  ]
+}

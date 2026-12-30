@@ -1,0 +1,36 @@
+{
+  "field": "Construction",
+  "skill_set": "everyday",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\bconstruction\\b",
+    "\\b(estimator|superintendent|foreman|rigger|surveyor|ironworker|concrete|crane operator|heavy equipment|equipment operator|pipeline|pipelayer|lineman|lineworker|drywall|framer|glazier|mason|roofer|solar installer|window installer|scaffold\\w*)\\b",
+    "\\b(site|field) (manager|supervisor|superintendent|coordinator)\\b",
+    "\\bsafety (manager|specialist|coordinator|officer|technician|director)\\b",
+    "\\behs\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "software",
+    "developer",
+    "data pipeline",
+    "pipeline (generation|manager, marketing|marketing)",
+    "sales",
+    "marketing",
+    "counsel",
+    "school superintendent",
+    "clinical",
+    "\\bnurs",
+    "trust",
+    "ai safety",
+    "patient",
+    "drug safety",
+    "engineer, data"
+  ]
+}

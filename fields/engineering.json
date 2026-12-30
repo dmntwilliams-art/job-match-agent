@@ -1,0 +1,40 @@
+{
+  "field": "Engineering",
+  "skill_set": "engineering",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(mechanical|electrical|civil|structural|chemical|aerospace|manufacturing|industrial|process|quality|controls?|test|systems?|hardware|design|project|field|propulsion|avionics|thermal|rf|power|electronics|optical|materials?|welding|tooling|equipment|facilities|environmental|reliability|sustaining|validation|verification|integration|production|launch|structures|fluids?|robotics|mechatronics|biomedical|nuclear|petroleum|geotechnical|transportation|water|stress|gnc|pcba?|packaging|automation|safety|npi|supplier|vehicle|battery|energy|substation|transmission|application|applications|r&d|product development|construction)\\b[^,|(]*\\bengineer(ing)?\\b",
+    "\\bengineering tech(nician)?\\b",
+    "\\b(cad|autocad) (designer|drafter|technician|operator)\\b",
+    "\\bdrafter\\b",
+    "\\bland surveyor\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "\\b(software|firmware|front.?end|back.?end|full.?stack|machine learning|ml|data|cloud|security|devops|network|site reliability|platform|ios|android)\\b",
+    "\\bsoftware\\b",
+    "developer",
+    "sales engineer",
+    "solutions? engineer",
+    "deployed",
+    "recruiter",
+    "account executive",
+    "\\bcyber",
+    "\\b(sre|sdet)\\b",
+    "information (systems|technology)",
+    "test automation",
+    "\\bqa\\b",
+    "backend",
+    "salesforce",
+    "integrations? engineer",
+    "applied ai",
+    "\\bai\\b",
+    "prompt"
+  ]
+}

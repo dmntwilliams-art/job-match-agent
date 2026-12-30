@@ -53,51 +53,89 @@ If a site's rules are unknown, the job goes to READY, never AUTO. No site has be
 
 | Field | Recent jobs found |
 |---|---|
-| Software engineering | 378 |
+| Software engineering | 422 |
+| Solutions and sales engineering | 280 |
 | Data and AI | 175 |
-| Cybersecurity | 164 |
-| IT support and networking | 114 |
-| Cloud and DevOps | 79 |
+| Cybersecurity | 166 |
+| IT support and networking | 118 |
+| Cloud and DevOps | 76 |
 | Architecture | 23 |
-| Penetration testing | 13 |
+| Penetration testing | 12 |
 
 **Business**
 
 | Field | Recent jobs found |
 |---|---|
-| Sales and customer success | 696 |
-| Marketing and creative | 378 |
-| HR and recruiting | 237 |
-| Finance and accounting | 227 |
+| Sales and customer success | 886 |
+| Marketing and creative | 431 |
+| Operations and supply chain | 370 |
+| HR and recruiting | 275 |
+| Finance and accounting | 253 |
+| Project and program management | 208 |
+| Product management | 131 |
+| Office and admin | 119 |
+| Real estate and property | 31 |
 
-**Health care**
+**Law and policy**
 
 | Field | Recent jobs found |
 |---|---|
-| Nursing | 440 |
-| Therapy and behavioral health | 359 |
-| Medical assisting and patient care | 271 |
-| Medical office and billing | 69 |
+| Legal | 106 |
+| Compliance and policy | 85 |
+
+**Engineering and design**
+
+| Field | Recent jobs found |
+|---|---|
+| Engineering | 446 |
+| Design | 84 |
+
+**Health and care**
+
+| Field | Recent jobs found |
+|---|---|
+| Nursing | 461 |
+| Therapy and behavioral health | 433 |
+| Doctors and other providers | 293 |
+| Medical assisting and patient care | 285 |
+| Social services and home care | 207 |
+| Science and labs | 87 |
+| Medical office and billing | 83 |
 | Surgery and operating room | 25 |
 
-**Everyday work (new)**
+**Hands-on work**
 
 | Field | Recent jobs found |
 |---|---|
-| Trades and maintenance | 157 |
-| Office and admin | 85 |
-| Cleaning and security | 78 |
-| Warehouse and driving | 74 |
-| Retail and stores | 67 |
-| Customer service | 53 |
-| Teaching and child care | 30 |
-| Food service | 22 |
+| Warehouse and driving | 1,015 |
+| Trades and maintenance | 244 |
+| Auto repair and detailing | 171 |
+| Manufacturing and production | 165 |
+| Construction | 88 |
 
-From a December 30, 2026 test of 1,000 employers with 87,950 open jobs. Counts are U.S. or remote jobs posted in the last 14 days. That's 4,075 different jobs, and some match more than one field. A job posted in several cities counts once. The list keeps growing, and the browser demo always uses the latest one. [See the settings](fields/README.md), or [other places to look](docs/job-boards.md).
+**Stores, food, and service**
+
+| Field | Recent jobs found |
+|---|---|
+| Customer service | 904 |
+| Food service | 312 |
+| Teaching and child care | 275 |
+| Retail and stores | 238 |
+| Hospitality and events | 162 |
+| Cleaning and security | 95 |
+| Babysitting and pet care | 23 |
+
+**Just starting out**
+
+| Field | Recent jobs found |
+|---|---|
+| Internships | 138 |
+
+From a December 30, 2026 test of 1,072 employers with 101,636 open jobs. Counts are U.S. or remote jobs posted in the last 14 days. That's 9,248 different jobs, and some match more than one field. The list keeps growing, and the browser demo always uses the latest one. [See the settings](fields/README.md), or [other places to look](docs/job-boards.md).
 
 ## Who it helps right now
 
-**Good fit:** people in the U.S. looking for work in technology, business, health care, or everyday jobs like trades, office, and retail who want recent posts only and want the final say on every application.
+**Good fit:** people in the U.S. looking for work in technology, business, health care, engineering, law, or everyday jobs like food service, retail, trades, and child care who want recent posts only and want the final say on every application.
 
 **Health care jobs show more detail:** certifications like CST, CSFA, or BLS, as-needed (PRN) work, and shifts when the posting says so.
 

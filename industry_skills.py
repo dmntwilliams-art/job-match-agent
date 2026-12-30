@@ -84,7 +84,26 @@ EVERYDAY = {
     "Child care": "child ?care", "Lesson planning": "lesson plan\\w*", "Teaching certificate": "teach(?:er|ing) (?:certificat\\w*|licen\\w*)", "CPR": "(?-i:CPR)|first aid",
     "Guard card": "guard (?:card|licen[cs]e)|security licen[cs]e", "Patrol": "patrols?", "Cleaning": "clean(?:ing|liness)|sanitiz\\w*", "Spanish": "spanish|bilingual",
 }
+BUSINESS = {
+    "Product roadmaps": "roadmaps?", "Agile": "agile", "Scrum": "scrum", "PMP": "(?-i:PMP)", "Smartsheet": "smartsheet", "Microsoft Project": "(?:ms|microsoft) project", "Stakeholder management": "stakeholders?",
+    "User research": "user (?:research|interviews?)", "Risk management": "risk management|risk registers?", "Process improvement": "process improvements?|continuous improvement", "Lean": "(?-i:Lean)(?! into)", "Six Sigma": "six sigma",
+    "ERP": "(?-i:ERP)", "SAP": "(?-i:SAP)", "NetSuite": "netsuite", "Procurement": "procurement|purchasing", "Strategic sourcing": "sourcing", "Inventory management": "inventory", "Logistics": "logistics", "Contract negotiation": "negotiat(?:e|ion|ing|ions)",
+    "Supply planning": "(?:supply|demand|production|material) planning|(?-i:MRP|S&OP)", "Leasing": "leas(?:es|ing)", "Fair housing": "fair housing", "Yardi": "yardi", "Property management": "property management", "Underwriting": "underwriting",
+}
+LEGAL = {
+    "Bar admission": "bar admission|admitted to (?:the|practice)|licensed to practice law|state bar", "Contract drafting": "draft(?:ing)?[^.]{0,30}(?:contracts?|agreements?)|contracts? (?:drafting|review)", "Litigation": "litigation", "Legal research": "legal research|westlaw|lexis\\w*",
+    "Commercial contracts": "commercial (?:contracts?|agreements?|transactions?)", "Intellectual property": "intellectual property|(?-i:IP) (?:law|matters|rights)|patents?|trademarks?", "Employment law": "employment law", "Corporate governance": "corporate governance",
+    "Privacy law": "(?-i:GDPR|CCPA)|privacy laws?", "Regulatory compliance": "regulatory (?:compliance|requirements|affairs)", "AML/KYC": "(?-i:AML|KYC)|anti-money", "Risk assessment": "risk assessments?", "Policy writing": "polic(?:y|ies) (?:writing|development|drafting)|(?:write|draft|develop)[^.]{0,20}polic(?:y|ies)",
+    "Investigations": "investigations?", "Audits": "audits?|auditing", "AI governance": "ai (?:governance|policy|safety|risk)|responsible ai", "Trust and safety": "trust (?:and|&) safety|content moderation", "eDiscovery": "e-?discovery", "Case management": "case management", "Export controls": "export controls?|(?-i:ITAR|EAR99)",
+}
+ENGINEERING = {
+    "SolidWorks": "solidworks", "AutoCAD": "autocad", "CATIA": "catia", "Siemens NX": "(?:siemens|unigraphics) nx|(?-i:NX)", "Creo": "(?-i:Creo)", "MATLAB": "matlab", "Simulink": "simulink", "ANSYS": "ansys", "Finite element analysis": "finite element|(?-i:FEA)", "GD&T": "gd&t|geometric dimensioning",
+    "PLCs": "(?-i:PLCs?)|programmable logic", "LabVIEW": "labview", "Altium": "altium", "PCB design": "(?-i:PCBA?s?)|circuit board", "Python": "python", "C++": "c\\+\\+", "CNC machining": "(?-i:CNC)|machining", "Welding": "weld(?:ing|s)?", "Soldering": "solder(?:ing)?", "Root cause analysis": "root cause",
+    "Lean manufacturing": "lean manufacturing|(?-i:Lean)(?! into)|six sigma", "Design for manufacturing": "design for manufactur\\w*|(?-i:DFM)", "FMEA": "(?-i:FMEA)", "PE license": "professional engineer|(?-i:PE) licen[cs]e", "EIT": "(?-i:EIT|FE exam)", "Systems engineering": "systems engineering", "Requirements management": "requirements (?:management|definition)|(?-i:DOORS)",
+    "Test procedures": "test (?:procedures?|plans?|equipment)", "Quality control": "quality (?:control|assurance|systems?)|iso ?9001|as ?9100", "Blueprint reading": "blueprints?|engineering drawings?|schematics?", "Thermal analysis": "thermal (?:analysis|management|modeling)", "RF": "(?-i:RF)", "Power systems": "power (?:systems?|distribution|electronics)", "Revit": "revit", "Civil 3D": "civil 3d",
+}
 GROUPS = {
+    "business": {**SHARED, **BUSINESS}, "legal": {**SHARED, **LEGAL}, "engineering": ENGINEERING,
     "health": {**HEALTH_LICENSES, **HEALTH},
     "sales": {**SHARED, **SALES}, "marketing": {**SHARED, **MARKETING},
     "finance": {**SHARED, **FINANCE}, "hr": {**SHARED, **HR},

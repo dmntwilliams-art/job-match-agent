@@ -4,30 +4,48 @@ Pick the file that matches the job you want. Each one has the job titles to look
 
 | Field | File | Recent jobs, Dec. 30, 2026 |
 |---|---|---|
-| Software engineering | [software-engineering.json](software-engineering.json) | 378 |
-| Cybersecurity | [cybersecurity.json](cybersecurity.json) | 164 |
+| Warehouse and driving | [warehouse-driving.json](warehouse-driving.json) | 1,015 |
+| Customer service | [customer-service.json](customer-service.json) | 904 |
+| Sales and customer success | [sales.json](sales.json) | 886 |
+| Nursing | [nursing.json](nursing.json) | 461 |
+| Engineering | [engineering.json](engineering.json) | 446 |
+| Therapy and behavioral health | [therapy.json](therapy.json) | 433 |
+| Marketing and creative | [marketing.json](marketing.json) | 431 |
+| Software engineering | [software-engineering.json](software-engineering.json) | 422 |
+| Operations and supply chain | [operations-supply-chain.json](operations-supply-chain.json) | 370 |
+| Food service | [food-service.json](food-service.json) | 312 |
+| Doctors and other providers | [providers.json](providers.json) | 293 |
+| Medical assisting and patient care | [patient-care.json](patient-care.json) | 285 |
+| Solutions and sales engineering | [solutions-engineering.json](solutions-engineering.json) | 280 |
+| HR and recruiting | [hr-recruiting.json](hr-recruiting.json) | 275 |
+| Teaching and child care | [teaching-childcare.json](teaching-childcare.json) | 275 |
+| Finance and accounting | [finance.json](finance.json) | 253 |
+| Trades and maintenance | [trades.json](trades.json) | 244 |
+| Retail and stores | [retail.json](retail.json) | 238 |
+| Project and program management | [project-program.json](project-program.json) | 208 |
+| Social services and home care | [social-services.json](social-services.json) | 207 |
 | Data and AI | [data-ai.json](data-ai.json) | 175 |
-| Cloud, DevOps, and site reliability | [cloud-devops.json](cloud-devops.json) | 79 |
-| Help desk, systems, and networking | [it-support-networking.json](it-support-networking.json) | 114 |
-| Architecture | [architecture.json](architecture.json) | 23 |
-| Penetration testing and red team | [penetration-testing.json](penetration-testing.json) | 13 |
-| Sales and customer success | [sales.json](sales.json) | 696 |
-| Marketing and creative | [marketing.json](marketing.json) | 378 |
-| Finance and accounting | [finance.json](finance.json) | 227 |
-| HR and recruiting | [hr-recruiting.json](hr-recruiting.json) | 237 |
-| Nursing | [nursing.json](nursing.json) | 440 |
-| Therapy and behavioral health | [therapy.json](therapy.json) | 359 |
-| Medical assisting and patient care | [patient-care.json](patient-care.json) | 271 |
-| Medical office and billing | [medical-office.json](medical-office.json) | 69 |
+| Auto repair and detailing | [auto-repair.json](auto-repair.json) | 171 |
+| Cybersecurity | [cybersecurity.json](cybersecurity.json) | 166 |
+| Manufacturing and production | [manufacturing.json](manufacturing.json) | 165 |
+| Hospitality and events | [hospitality-events.json](hospitality-events.json) | 162 |
+| Internships | [internships.json](internships.json) | 138 |
+| Product management | [product-management.json](product-management.json) | 131 |
+| Office and admin | [office-admin.json](office-admin.json) | 119 |
+| IT support and networking | [it-support-networking.json](it-support-networking.json) | 118 |
+| Legal | [legal.json](legal.json) | 106 |
+| Cleaning and security | [cleaning-security.json](cleaning-security.json) | 95 |
+| Construction | [construction.json](construction.json) | 88 |
+| Science and labs | [science-labs.json](science-labs.json) | 87 |
+| Compliance and policy | [compliance-policy.json](compliance-policy.json) | 85 |
+| Design | [design-ux.json](design-ux.json) | 84 |
+| Medical office and billing | [medical-office.json](medical-office.json) | 83 |
+| Cloud and DevOps | [cloud-devops.json](cloud-devops.json) | 76 |
+| Real estate and property | [real-estate.json](real-estate.json) | 31 |
 | Surgery and operating room | [surgical.json](surgical.json) | 25 |
-| Trades and maintenance | [trades.json](trades.json) | 157 |
-| Office and admin | [office-admin.json](office-admin.json) | 85 |
-| Cleaning and security | [cleaning-security.json](cleaning-security.json) | 78 |
-| Warehouse and driving | [warehouse-driving.json](warehouse-driving.json) | 74 |
-| Retail and stores | [retail.json](retail.json) | 67 |
-| Customer service | [customer-service.json](customer-service.json) | 53 |
-| Teaching and child care | [teaching-childcare.json](teaching-childcare.json) | 30 |
-| Food service | [food-service.json](food-service.json) | 22 |
+| Architecture | [architecture.json](architecture.json) | 23 |
+| Babysitting and pet care | [babysitting-pets.json](babysitting-pets.json) | 23 |
+| Penetration testing | [penetration-testing.json](penetration-testing.json) | 12 |
 
 Counts are U.S. or remote jobs posted in the last 14 days, from 1,000 employers. Some jobs match more than one field. A job posted in several cities counts once.
 

@@ -1,0 +1,37 @@
+{
+  "field": "Doctors and other providers",
+  "skill_set": "health",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(physician|doctor|surgeon|psychiatrist|hospitalist|anesthesiologist|dermatologist|pediatrician|radiologist|cardiologist|optometrist|ophthalmologist|dentist|orthodontist|podiatrist|chiropractor|veterinarian|pharmacist|dietitian|dietician|nutritionist|midwife|crna|audiologist)\\b",
+    "\\bnurse practitioner\\b",
+    "\\b(np|aprn|pmhnp|fnp|pa-c)\\b",
+    "\\bphysician (assistant|associate)\\b",
+    "\\bmedical director\\b",
+    "\\b(pharmacy tech\\w*|dental hygienist|veterinary (tech\\w*|assistant))\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "software",
+    "engineer",
+    "sales",
+    "account",
+    "recruiter",
+    "marketing",
+    "\\bmanager, physician",
+    "relations",
+    "liaison",
+    "product",
+    "data",
+    "counsel",
+    "scheduler",
+    "billing",
+    "coder"
+  ]
+}

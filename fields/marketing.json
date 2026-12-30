@@ -12,7 +12,12 @@
     "creative (director|producer|strategist|lead|manager)",
     "\\bseo\\b",
     "community manager",
-    "events? (manager|coordinator|marketing)"
+    "events? (manager|coordinator|marketing)",
+    "\\bcampaign (manager|specialist|lead|coordinator)\\b",
+    "\\b(reporter|journalist|editor|writer|communications)\\b",
+    "\\bcreative studio",
+    "\\bdemand generation\\b",
+    "\\b(growth|media) (manager|lead|strateg|buyer|planner|director)"
   ],
   "title_exclude": [
     "\\bintern(ship)?\\b",

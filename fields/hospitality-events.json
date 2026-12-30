@@ -1,0 +1,39 @@
+{
+  "field": "Hospitality and events",
+  "skill_set": "everyday",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(hotel|hospitality|front desk|guest (service|services|experience|relations)|concierge|housekeep\\w*|banquet|catering|event|events|venue|bellhop|bell attendant|valet|travel (agent|coordinator|consultant|advisor)|flight attendant|tour guide|lifeguard|recreation|fitness|personal trainer|yoga|pilates|spa|esthetician|cosmetolog\\w*|hair ?stylist|barber|nail tech\\w*|massage therapist)\\b",
+    "\\b(assistant|head|swim|fitness|sports?) coach\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "software",
+    "engineer",
+    "event-driven",
+    "data",
+    "security (event|information)",
+    "adverse event",
+    "counsel",
+    "account executive",
+    "life ?cycle",
+    "spark",
+    "agile",
+    "space",
+    "sales coach",
+    "event stream",
+    "product manager",
+    "\\bae\\b",
+    "managing director",
+    "hiring event",
+    "webinar",
+    "olympics",
+    "project manager"
+  ]
+}

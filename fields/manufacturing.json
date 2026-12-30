@@ -1,0 +1,41 @@
+{
+  "field": "Manufacturing and production",
+  "skill_set": "everyday",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(production|manufacturing|assembly|fabrication|integration|test|composites?|machine|cnc|press|extrusion|coating|packaging|quality|avionics|launch|lab|calibration|electronics?|electro-?mechanical|electrical|mechanical|additive|3d print\\w*|cultivation|bottling|plant)\\b[^,|(]*\\b(technician|tech|operator|associate|worker|specialist|inspector|assembler|supervisor|lead|manager|machinist)\\b",
+    "\\b(assembler|machinist|fabricator|machine operator|line lead|press operator|solderer|quality inspector|ndt|toolmaker|tool and die)\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "software",
+    "engineer",
+    "video",
+    "post.?production",
+    "media",
+    "marketing",
+    "account",
+    "sales",
+    "\\bnurs",
+    "surgical",
+    "patient",
+    "medical lab",
+    "content",
+    "creative",
+    "data",
+    "events?\\b",
+    "studio",
+    "quality assurance analyst",
+    "customer",
+    "expansion",
+    "robotaxi",
+    "launch (&|and)",
+    "integration manager"
+  ]
+}

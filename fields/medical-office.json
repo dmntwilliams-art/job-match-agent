@@ -14,7 +14,10 @@
     "prior auth",
     "insurance verif",
     "care coordinator",
-    "\\b(CPC|RHIT|RHIA)\\b"
+    "\\b(CPC|RHIT|RHIA)\\b",
+    "\\b(patient|treatment|intake|referral|scheduling|unit) coordinator\\b",
+    "\\bpatient (access|services?|experience|care) (rep\\w*|specialist|associate|coordinator)\\b",
+    "\\bclaims (rep\\w*|examiner|processor|specialist)\\b"
   ],
   "title_exclude": [
     "veterin",

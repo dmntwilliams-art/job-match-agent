@@ -5,7 +5,8 @@
   "locations": "locations.us.json",
   "title_include": [
     "\\b(teacher|tutor|paraprofessional|nanny|preschool|early childhood|childcare|child care|babysitter|teaching assistant|classroom|instructional (aide|assistant))\\b",
-    "\\binstructor\\b"
+    "\\binstructor\\b",
+    "\\b(student success|admissions|academic|enrollment|curriculum|instructional|tutor\\w*|faculty|professor|instructor|principal of school)\\b"
   ],
   "title_exclude": [
     "\\bintern(ship)?\\b",
@@ -35,6 +36,14 @@
     "technician instructional",
     "automotive",
     "telecom",
-    "membership"
+    "membership",
+    "software",
+    "engineer",
+    "sales",
+    "account",
+    "customer",
+    "product",
+    "\\bnurs",
+    "principal (?!of)"
   ]
 }

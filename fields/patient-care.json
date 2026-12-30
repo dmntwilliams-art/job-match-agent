@@ -21,7 +21,8 @@
     "dialysis tech",
     "respiratory therapist",
     "dental (assistant|hygienist)",
-    "hygienist"
+    "hygienist",
+    "\\b(x-?ray|radiolog\\w*|mri|ct|ultrasound|echo\\w*|sonograph\\w*|ekg|imaging) tech"
   ],
   "title_exclude": [
     "veterin",

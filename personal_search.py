@@ -59,7 +59,8 @@ def place_pattern(state):
     return "|".join(parts)
 
 
-COMPANY_LISTS = ("companies.it.example.csv", "companies.business.example.csv", "companies.health.example.csv")
+COMPANY_LISTS = ("companies.it.example.csv", "companies.business.example.csv", "companies.health.example.csv", "companies.everyday.example.csv")
+BY_STORE = "companies.everyday.example.csv"  # Chains hire store by store, so each store's job stays separate.
 
 
 def read_all(companies=COMPANY_LISTS):
@@ -70,15 +71,15 @@ def read_all(companies=COMPANY_LISTS):
     rows = []
     for name in companies:
         with open(os.path.join(HERE, name), newline="", encoding="utf-8") as f:
-            rows += csv.DictReader(f)
+            rows += [{**r, "store": name == BY_STORE} for r in csv.DictReader(f)]
     # An employer can end up on both lists. Read it once.
-    rows = list({(r["system"], r["token"].lower()): r for r in rows}.values())
+    rows = list({(r["system"], r["token"].lower()): r for r in reversed(rows)}.values())
     find_jobs.BUSY_WAITS = (5, None)  # Someone is waiting, so give up sooner.
 
     def read_one(c):
         try:
             data = find_jobs.fetch(c["system"], c["token"])
-            found = [{"company": c["company"], **j} for j in find_jobs.read_jobs(c["system"], data, c["token"])]
+            found = [{"company": c["company"], "store": c["store"], **j} for j in find_jobs.read_jobs(c["system"], data, c["token"])]
         except Exception:  # One broken feed shouldn't stop the search.
             found = None
         time.sleep(0.3)
@@ -132,7 +133,7 @@ def search(jobs, field_file, titles="", state="", remote="", level="", skip="", 
             and (not area or is_remote or re.search(area, place, re.I))
         ):
             # One job is often posted once per city. Show it once, with every city.
-            key = (job["company"], re.sub(r"\W+", " ", title.lower()).strip())
+            key = (job["company"], re.sub(r"\W+", " ", title.lower()).strip(), place if job.get("store") else "")
             if key not in found:
                 found[key] = {**job, "places": [place]}
             else:

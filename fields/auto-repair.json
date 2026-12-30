@@ -1,0 +1,28 @@
+{
+  "field": "Auto repair and detailing",
+  "skill_set": "everyday",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\bauto(motive)?\\b.*(tech|repair|mechanic|body|paint|detail|inspect|glass|parts)",
+    "\\b(auto|automotive|car) (detailer|porter|appraiser|advocate|technician|mechanic)\\b",
+    "\\b(car detailer|detailer|lot attendant|body tech\\w*|dent repair|wheel repair|brake and tire|tire tech\\w*|lube tech\\w*|service advisor|collision|vehicle (tech\\w*|inspector|detailer|prep\\w*)|diesel (tech\\w*|mechanic)|mobile mechanic|fleet (tech\\w*|mechanic)|reconditioning)\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "software",
+    "engineer",
+    "marketing",
+    "automation",
+    "data",
+    "account executive",
+    "counsel",
+    "autonomous",
+    "product manager"
+  ]
+}

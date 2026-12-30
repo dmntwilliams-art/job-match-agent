@@ -1,0 +1,28 @@
+{
+  "field": "Design",
+  "skill_set": "marketing",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(product|ux|ui|ux/ui|ui/ux|visual|graphic|web|interaction|experience|brand|motion|interior|fashion|industrial|apparel|service|game|communication|instructional|presentation|packaging|digital|footwear|textile|lighting|set) design(er|ers)?\\b",
+    "\\bdesigner\\b",
+    "\\bux (research|writer|strateg|lead)\\w*",
+    "\\b(director|head|vp|manager),? (of )?(product |ux |brand |experience )?design\\b",
+    "\\bcontent design",
+    "\\bart director\\b",
+    "\\b(illustrator|animator|video editor|photographer|videographer)\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "engineer",
+    "\\b(electrical|mechanical|pcb|power|asic|circuit|rf|fpga|piping|hvac|structural|substation|cad|chip|layout|hardware|electronics?|controls?|plumbing|fire|electro)\\b",
+    "software",
+    "sales",
+    "recruiter"
+  ]
+}

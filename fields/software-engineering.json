@@ -8,7 +8,11 @@
     "(web|mobile|ios|android|java|python|application|game) developer",
     "(full.?stack|front.?end|back.?end|mobile|ios|android|embedded).*(engineer|developer)",
     "(engineer|developer).*(full.?stack|front.?end|back.?end)",
-    "member of technical staff"
+    "member of technical staff",
+    "\\b(ios|android|web|application|mobile|sap|servicenow|salesforce|java|python|ui|game|blockchain) developer\\b",
+    "\\b(lead|senior|staff|principal|junior) developer\\b",
+    "\\bengineering manager\\b",
+    "\\b(compiler|firmware|embedded|blockchain|kernel|graphics) engineer\\b"
   ],
   "title_exclude": [
     "\\bintern(ship)?\\b",
@@ -19,6 +23,7 @@
     "evergreen",
     "future opportunit",
     "talent (network|pool|community)",
-    "resume drop"
+    "resume drop",
+    "\\b(manufacturing|mechanical|electrical|hardware|systems) engineering manager"
   ]
 }

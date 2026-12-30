@@ -1,0 +1,23 @@
+{
+  "field": "Product management",
+  "skill_set": "business",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\bproduct (manager|owner|management|lead|operations)\\b",
+    "\\b(head|director|vp|vice president) of product\\b(?! (marketing|design|security|market))",
+    "\\bchief product officer\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "marketing",
+    "\\bproduction\\b",
+    "counsel",
+    "recruiter"
+  ]
+}

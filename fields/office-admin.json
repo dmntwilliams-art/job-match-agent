@@ -9,7 +9,12 @@
     "\\bdata entry\\b",
     "\\bfront desk\\b",
     "\\b(file|office|records|mail|general|law) clerk\\b",
-    "\\bvirtual assistant\\b"
+    "\\bvirtual assistant\\b",
+    "\\b(executive|personal|administrative) (administrator|assistant|business partner)\\b",
+    "\\bassistant to\\b",
+    "\\boffice (service|services|coordinator|specialist|associate)\\b",
+    "\\bdocument control\\b",
+    "\\bworkplace (experience|associate|coordinator|manager)\\b"
   ],
   "title_exclude": [
     "\\bintern(ship)?\\b",

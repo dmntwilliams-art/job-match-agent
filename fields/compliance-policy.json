@@ -1,0 +1,31 @@
+{
+  "field": "Compliance and policy",
+  "skill_set": "legal",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\bcompliance\\b",
+    "\\b(risk|governance|ethics|privacy|regulatory|sanctions|fraud|aml|anti-?money|kyc|safeguards|trust (&|and) safety|responsible ai|ai safety|ai governance)\\b.*(manager|analyst|specialist|lead|officer|associate|director|head|investigator|advisor|consultant|coordinator|strategist|affairs|operations|partner|program)",
+    "\\b(policy|public policy|government (affairs|relations)|regulatory affairs)\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "software",
+    "engineer",
+    "developer",
+    "account executive",
+    "\\bnurs",
+    "insurance policy",
+    "policy service",
+    "sales",
+    "marketing",
+    "recruiter",
+    "scientist",
+    "robot"
+  ]
+}

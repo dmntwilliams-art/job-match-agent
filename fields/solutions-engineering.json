@@ -1,0 +1,36 @@
+{
+  "field": "Solutions and sales engineering",
+  "skill_set": "it",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(solutions?|sales|pre-?sales|forward.?deployed|customer|support|implementation|integration|integrations|partner|value|field|onboarding|gtm|deployment) (engineer|engineering|architect|consultant|specialist)\\b",
+    "\\bfde\\b",
+    "\\b(technical account|technical success|implementation|deployment|professional services|customer solutions) (manager|lead|consultant|director)\\b",
+    "\\btechnical (consultant|support engineer)\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "mechanical",
+    "electrical",
+    "hardware",
+    "manufacturing",
+    "satellite",
+    "spacecraft",
+    "avionics",
+    "vehicle",
+    "recruiter",
+    "marketing",
+    "\\bnurs",
+    "facility",
+    "launch",
+    "test engineer",
+    "clinical",
+    "human resources"
+  ]
+}

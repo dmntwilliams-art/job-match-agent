@@ -12,7 +12,11 @@
     "\\bgrc\\b",
     "vulnerability",
     "forensic",
-    "\\bdfir\\b"
+    "\\bdfir\\b",
+    "\\binformation systems? security (officer|manager)\\b",
+    "\\bisso\\b",
+    "\\bissm\\b",
+    "\\bthreat\\b.*(analyst|lead|head|manager|researcher)"
   ],
   "title_exclude": [
     "\\bintern(ship)?\\b",

@@ -1,0 +1,40 @@
+{
+  "field": "Science and labs",
+  "skill_set": "health",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(scientist|chemist|biologist|microbiologist|geologist|physicist|toxicologist|epidemiologist|ecologist|statistician|biostatistician|economist)\\b",
+    "\\b(laboratory|lab|research|medical|molecular|clinical|histo\\w*|cyto\\w*) (technician|tech|technologist|assistant|associate|scientist|coordinator|manager|specialist|supervisor)\\b",
+    "\\bclinical (research|trial|data)",
+    "\\b(histotech\\w*|cytotech\\w*|phlebotom\\w*|bioinformatic\\w*|scientific|genetic counselor)\\b",
+    "medical science liaison"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "data scientist",
+    "machine learning",
+    "\\bml\\b",
+    "\\bai\\b",
+    "applied scientist",
+    "decision scientist",
+    "engineer",
+    "software",
+    "sales",
+    "account",
+    "market research",
+    "ux",
+    "user research",
+    "computer",
+    "medical assistant",
+    "quantitative",
+    "language",
+    "speech",
+    "\\brl\\b"
+  ]
+}

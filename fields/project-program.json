@@ -1,0 +1,25 @@
+{
+  "field": "Project and program management",
+  "skill_set": "business",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(project|program|programme|portfolio) (manager|coordinator|lead|director|management|administrator|associate|analyst|specialist)\\b",
+    "\\bscrum master\\b",
+    "\\bagile coach\\b",
+    "\\bpmo\\b",
+    "\\bproject controls\\b",
+    "\\bchief of staff\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\bintern(ship)?\\b",
+    "counsel",
+    "recruiter",
+    "software engineer"
+  ]
+}

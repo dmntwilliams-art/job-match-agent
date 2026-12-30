@@ -1,0 +1,28 @@
+{
+  "field": "Internships",
+  "skill_set": "business",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\bintern(s|ship|ships)?\\b",
+    "\\b(co-?op)\\b",
+    "\\bapprentice(ship)?\\b",
+    "\\bnew grad(uate)?\\b",
+    "\\b(trainee|fellowship|fellow)\\b",
+    "\\bearly career\\b",
+    "\\buniversity grad"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "general (application|interest)",
+    "\\binternal\\b",
+    "international",
+    "manager of intern",
+    "recruiter",
+    "medical fellow",
+    "postdoc"
+  ]
+}
