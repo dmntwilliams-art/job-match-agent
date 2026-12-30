@@ -19,6 +19,8 @@ It's most useful if you:
 
 **Can work with new settings:** other roles at companies that post jobs through Greenhouse, Lever, or Ashby, such as operations, finance, marketing, or customer support. Change the job titles and locations in `search.example.json` and the rules in `rubric.example.json`. I haven't tested these fields yet.
 
+**Coming next:** the rest of the IT field, including engineering, penetration testing, architecture, cloud, data, and IT support. See the [roadmap](ROADMAP.md).
+
 **Not a good fit yet:**
 
 - Fields where most employers use other hiring systems. The feed reader only covers the three above.
@@ -96,6 +98,7 @@ python3 score_jobs.py jobs.example.csv rubric.example.json 2026-12-29
 ## Progress
 
 - [PROJECT_LOG.md](PROJECT_LOG.md): decisions, changes, and lessons
+- [ROADMAP.md](ROADMAP.md): what's next, starting with the rest of the IT field
 - [RUN_LOG.md](RUN_LOG.md): results of each run, as counts
 
 ## How it was built

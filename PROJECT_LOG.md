@@ -81,3 +81,10 @@
 
 - Added a README section on who can use this today, who could with new settings, and who it doesn't fit yet.
 - Limited the claims to what's been tested. So far that's cybersecurity, AI governance, and related roles in the U.S.
+
+## 2026-12-29: Plan to cover all of IT
+
+- Decided to expand from cybersecurity and AI governance to the whole IT field.
+- Tested seven IT fields against the current feeds and found 177 recent jobs at 42 companies.
+- Coverage is uneven: 103 software engineering jobs, but only 2 in penetration testing. More sources come before more features.
+- Added ROADMAP.md with the results and what has to be built.
