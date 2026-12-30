@@ -1,0 +1,6 @@
+title,company,posted,pay_max,clearance_required,engineering_role,location_ok,role_fit,skills_match,requirements_met,automation_allowed,human_check,answers_ready,notes
+AI Policy Analyst,Example Company A,2026-12-20,110000,none,no,yes,5,4,4,yes,no,yes,Made-up sample
+Trust and Safety Analyst,Example Company B,2026-11-20,95000,none,no,yes,4,4,5,unknown,unknown,yes,Made-up sample
+AI Risk Analyst,Example Company E,2026-12-18,120000,none,no,yes,5,4,4,yes,yes,yes,Made-up sample
+Security Control Assessor,Example Company C,2026-12-22,130000,TS/SCI,no,yes,3,5,3,unknown,unknown,no,Made-up sample
+AI Platform Engineer,Example Company D,2026-12-27,180000,none,yes,yes,2,2,1,unknown,unknown,no,Made-up sample

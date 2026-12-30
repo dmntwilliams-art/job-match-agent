@@ -1,2 +1,69 @@
-# job-match-agent
-AI-assisted job search workflow that finds, filters, and ranks roles, with a person approving every application.
+# Job Match Agent
+
+An AI-assisted workflow that finds job postings, filters them against hard rules, ranks what's left, and sorts each job by how it can be applied to.
+
+**Goal:** Automate as much of the job search as site rules allow. If a site asks for human verification, the agent moves on.
+
+**Status:** Steps 1 to 3 have had a first test run. Step 4 works on sample data. Steps 5 to 7 are planned. Nothing here submits applications yet.
+
+## Why it doesn't auto-apply everywhere
+
+I first wanted an agent that applied to jobs for me on every platform. LinkedIn's User Agreement prohibits unauthorized bots, and an account can be restricted for using them. Blind auto-apply also sends applications nobody checked.
+
+So I changed the design. Every job gets one of three lanes:
+
+- **AUTO:** The site permits automation, there's no human check, the answers are ready, and the score is high enough.
+- **READY:** The application is prepared and I submit it.
+- **SKIP:** The site asks for human verification. The agent doesn't try to solve it or retry. It logs the job and moves on.
+
+If the site's rules are unknown, the job goes to READY, never AUTO.
+
+## How it works
+
+| Step | What happens | Who does it | Status |
+|---|---|---|---|
+| 1. Find | Search job boards and company career pages | AI | Tested |
+| 2. Filter | Drop jobs that break a hard rule | Script | Tested |
+| 3. Score | Rate each posting, then rank by weighted score | AI rates, script does the math | Tested |
+| 4. Sort | Assign AUTO, READY, or SKIP | Script | Tested on sample data |
+| 5. Tailor | Draft a resume version from real experience only | AI drafts, person edits | Planned |
+| 6. Apply | AUTO jobs go out under rules I approved. I submit READY jobs | Agent and person | Planned |
+| 7. Track | Log status and follow-up dates | AI and person | Planned |
+
+## Safeguards
+
+- **Human control:** I approve the rules and the standard answers before anything can go out automatically.
+- **No verification workarounds:** A human check ends the attempt.
+- **Platform rules:** No bots, scraping, or workarounds on sites that prohibit them.
+- **No invented experience:** Resume drafts can only use facts the person supplied.
+- **Visible reasons:** Every dropped job is listed with the rule it broke.
+- **Privacy:** Resumes, pay requirements, and real job lists stay in a `private/` folder that Git ignores.
+
+## Scoring
+
+| Factor | Weight |
+|---|---|
+| Role fit | 40 |
+| Skills match | 30 |
+| Requirements met | 20 |
+| Freshness of posting | 10 |
+
+Hard rules run first: clearance, engineering roles, location, and minimum pay. If pay isn't listed, the job stays in. A job needs a score of at least 80 to reach AUTO.
+
+## Try it
+
+Needs Python 3 and nothing else. The sample jobs are made up.
+
+```
+python3 score_jobs.py jobs.example.csv rubric.example.json 2026-12-29
+```
+
+## Known limits
+
+- The 0-5 ratings are judgment calls made by an AI reading the posting. They can be wrong.
+- Listing sites can show jobs that have already closed. Check the employer's page before applying.
+- A high score measures fit on paper. It doesn't predict an interview.
+
+## How it was built
+
+I set the goal, the job criteria, and the project direction. Claude, Anthropic's AI model, proposed the workflow and wrote the code and first draft of these docs. See [PROJECT_LOG.md](PROJECT_LOG.md) for decisions and results.
