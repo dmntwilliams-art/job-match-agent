@@ -46,6 +46,6 @@ See the [field counts](fields/README.md) for the latest test.
 - [x] Suggest similar work when a job title finds little
 - [x] Hide jobs that need a degree
 - [x] A link to the same search on USAJOBS
-- [ ] Federal jobs inside the results, which needs a free USAJOBS key
+- [x] Federal jobs inside the results, read from USAJOBS once a day
 - [ ] More hospitals
 - [ ] More industries, chosen by where good public feeds exist

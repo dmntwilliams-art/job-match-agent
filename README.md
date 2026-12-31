@@ -16,11 +16,11 @@ Job searching means checking dozens of career pages and reading old posts that d
 
 Found one you like? **Step 2** sums up the job, then grades your resume against it from A to D. You see what they ask for next to the line on your resume that answers it, what's missing, and which lines to move up. It uses only what's already there and never makes up experience.
 
-Want more control? **More options** covers jobs with no degree, entry-level jobs, part-time or contract work, lowest pay, skills, years, clearance, posting age, and showing only new jobs. Job titles also take [searches like `(soc OR cyber*) AND analy*`](docs/search-tips.md).
+Want more control? **More options** covers sorting, jobs with no degree, entry-level jobs, part-time or contract work, lowest pay, skills, years, clearance, posting age, and showing only new jobs. Job titles also take [searches like `(soc OR cyber*) AND analy*`](docs/search-tips.md).
 
 **Your information isn't collected.** There's no server, account, or database behind this, so your details never come to me or to employers. [How that works, and what I can't control](docs/privacy.md).
 
-**Looking for federal work?** Every search also gives you a link to the same search on [USAJOBS](https://www.usajobs.gov), the government's own job site.
+**Federal jobs are included.** Public postings come from [USAJOBS](https://www.usajobs.gov), the government's own job site, once a day. Your search is never sent there. This project isn't run or endorsed by the government. Read the official announcement, and apply there.
 
 **Not sure about the link?** [Check it yourself](docs/verify.md) with VirusTotal, urlscan.io, or Google Safe Browsing, and see exactly what the code does.
 

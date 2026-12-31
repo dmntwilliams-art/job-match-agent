@@ -65,9 +65,15 @@ COLORS = {"Strong": "#1a7f37", "Possible": "#8a5a00", "Stretch": "#5f6368"}
 ORDER = {"Strong": 0, "Possible": 1, "Stretch": 2, "Couldn't read": 3}
 DRIVE_FILE = "/content/drive/MyDrive/job-match-agent/seen_jobs.json"
 # The choices in "More options," and what they mean if someone skips that box.
+SORTS = {
+    "Newest": lambda j: -int(re.sub(r"\D", "", j["posted"]) or 0),
+    "Closest": lambda j: j["miles"] if j.get("miles") is not None else 9999,
+    "Highest pay": lambda j: -(j["top_pay"] or 0),
+    "Closing soon": lambda j: j.get("closes") or "9999",
+}
 DEFAULTS = {
     "skip_words": "", "level": "Any level", "job_type": "Any type", "min_pay": "", "posted": "14 days", "skills": "", "years": "",
-    "clearance": "Prefer not to say", "show": "Strong and possible", "only_new": False, "remember": False, "no_degree": False,
+    "clearance": "Prefer not to say", "show": "Strong and possible", "only_new": False, "remember": False, "no_degree": False, "sort": "Best match",
 }
 STYLE = """<style>
 .jobs{border-collapse:collapse}.jobs td,.jobs th{text-align:left!important;vertical-align:top;padding:10px;max-width:420px}
@@ -209,6 +215,11 @@ def table(jobs, start, skills, personal):
     )
 
 
+def once(j):
+    """What makes a job the same job. Federal announcements often share a title and agency, so their link decides."""
+    return (j["company"], j["title"], j["url"] if j.get("federal") else "")
+
+
 def federal(basics):
     """A link to the same search on USAJOBS, the government's own job site. Nothing is sent unless they click it."""
     word = next((title or field.split(" and ")[0] for field, title in basics["wanted"]), "")
@@ -268,16 +279,22 @@ def show_results(more=False):
                 everything, file, form_help.search_for(title), basics["states"], basics["where"], options["level"], options["skip_words"], within,
             ):
                 if form_help.right_job(title, j["title"]):
-                    found.setdefault((j["company"], j["title"]), {**j, "group": group})
+                    found.setdefault(once(j), {**j, "group": group})
         found = list(found.values())
         if basics["home"]:
             for j in found:
                 j["miles"] = near.closest(j, basics["home"])
             found = [j for j in found if (j["miles"] is not None and j["miles"] <= basics["reach"]) or ("remote" in j["location"].lower() and basics["where"] != "In person or hybrid")]
-        return sorted(found, key=lambda j: j["posted"], reverse=True)
+        found.sort(key=lambda j: j["posted"], reverse=True)
+        # The page shows a limited number, so the order asked for decides which ones come first.
+        if options["sort"] == "Closest" and basics["home"]:
+            found.sort(key=lambda j: j["miles"] if j["miles"] is not None else 9999)
+        if options["sort"] == "Closing soon":
+            found.sort(key=lambda j: j.get("closes") or "9999")
+        return found
 
     def left(within):
-        return [j for j in look(within) if (j["company"], j["title"]) not in session["done"]]
+        return [j for j in look(within) if once(j) not in session["done"]]
 
     jobs = left(days) if more else look(days)
     if more and not jobs:
@@ -293,7 +310,7 @@ def show_results(more=False):
     session["days"] = days
     total = len(jobs)
     first, jobs = seen.mark(jobs, MOST)
-    session["done"].update((j["company"], j["title"]) for j in jobs)
+    session["done"].update(once(j) for j in jobs)
     waiting = total - len(jobs)
     new_count = sum(j["new"] for j in jobs)
     if options["only_new"] and not first:
@@ -328,6 +345,8 @@ def show_results(more=False):
         jobs, weaker = ([{**j, "new": False} for j in group] for group in (jobs, weaker))
     for group in (jobs, weaker):
         group.sort(key=lambda j: (ORDER.get(j["match"], 3), not j["new"], -len(j["have"])))
+        if order := SORTS.get(options["sort"]):
+            group.sort(key=order)
     start = len(session["jobs"]) + 1
     session["jobs"] += jobs + weaker
 

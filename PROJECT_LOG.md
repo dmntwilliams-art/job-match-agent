@@ -281,3 +281,12 @@
 - Added `test_near.py`, which checks places and distances.
 
 City data: [US-Cities-Database](https://github.com/kelvins/US-Cities-Database) by kelvins (MIT). ZIP code data: [free_zipcode_data](https://github.com/midwire/free_zipcode_data) by midwire, from [GeoNames](https://www.geonames.org) (CC BY 4.0).
+
+## 2026-12-31: Federal jobs and sorting
+
+- Federal jobs now show with everyone else's. The first run saved 6,347 public postings.
+- GitHub reads USAJOBS once a day with a key kept in the repository's secrets, and saves the postings to the `federal-jobs` branch. The demo reads that file, so no key and no search ever leaves a person's session.
+- Closed announcements are left out, and the whole list is ignored if it's more than 5 days old.
+- Bases use the location USAJOBS gives, so distance works for places that aren't cities.
+- **More options** can sort by best match, newest, closest, highest pay, or closing soon.
+- Added `test_federal.py`.

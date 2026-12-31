@@ -34,15 +34,18 @@ def read(item):
     """Turn one USAJOBS posting into the same shape the other feeds use. None if it isn't in the U.S."""
     d = item["MatchedObjectDescriptor"]
     more = (d.get("UserArea") or {}).get("Details") or {}
-    places = []
+    places, at = [], []
     for p in d.get("PositionLocation") or []:
         if p.get("CountryCode") in ("United States", "US", "USA"):
             name = re.sub(r"^Washington DC$|^Washington, District of Columbia$", "Washington, DC", (p.get("CityName") or p.get("LocationName") or "").strip())
             if name and name not in places:
                 places.append(name)
+                city, _, state = name.rpartition(", ")
+                if p.get("Latitude") and p.get("Longitude") and state:
+                    at.append([city, "DC" if state == "DC" else state, round(float(p["Latitude"]), 2), round(float(p["Longitude"]), 2)])
     remote = more.get("RemoteIndicator") is True or "remote job" in (d.get("PositionLocationDisplay") or "").lower()
     if remote:
-        places = ["Remote"]
+        places, at = ["Remote"], []
     if not places:
         return None
     pay = ""
@@ -60,9 +63,9 @@ def read(item):
     ]
     kinds = [x.get("Name") or SCHEDULE.get(str(x.get("Code")), "") for x in d.get("PositionSchedule") or []]
     return {
-        "company": plain(d.get("OrganizationName") or d.get("DepartmentName")), "title": plain(d["PositionTitle"]), "location": "; ".join(places[:25]),
+        "company": plain(d.get("OrganizationName") or d.get("DepartmentName")), "title": plain(d["PositionTitle"]), "location": "; ".join(places[:25]), "at": at[:25],
         "posted": (d.get("PublicationStartDate") or "")[:10], "closes": (d.get("ApplicationCloseDate") or "")[:10], "pay": pay, "type": ", ".join(kinds),
-        "url": f"https://www.usajobs.gov/job/{int(item['MatchedObjectId'])}", "text": "\n".join(f"{name}:\n{plain(x)[:2200]}" for name, x in parts if x), "federal": True,
+        "url": f"https://www.usajobs.gov/job/{int(item['MatchedObjectId'])}", "text": "\n".join(f"{name}:\n{plain(x)[:2200]}" for name, x in parts if x), "federal": True, "store": True,  # Each announcement stands alone, even with the same title and agency.
     }
 
 

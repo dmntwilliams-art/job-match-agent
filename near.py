@@ -99,7 +99,7 @@ def miles(a, b):
 
 def closest(job, home):
     """Miles from home to the nearest place in the posting, or None if it doesn't name a city."""
-    found = [miles(home[2:4], s) for s in spots(job["location"])]
+    found = [miles(home[2:4], s) for s in [a[2:4] for a in job.get("at") or []] or spots(job["location"])]
     return min(found) if found else None
 
 
