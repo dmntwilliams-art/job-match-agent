@@ -56,7 +56,7 @@ JOB_TITLES = [
     "Help desk", "HR generalist", "Marketing manager", "Payroll", "Recruiter", "Recruiting coordinator", "Sales associate",
     "Sales development representative", "SOC analyst", "Social media manager", "Software engineer", "Systems administrator",
     "Surgical assistant", "Surgical tech", "Sterile processing", "Operating room nurse", "Medical assistant", "Dental assistant", "Phlebotomist", "Medical biller",
-    "Administrative assistant", "Cook", "Custodian", "Customer service representative", "Delivery driver", "Electrician", "Maintenance technician", "Nanny", "Receptionist", "Security guard", "Store manager", "Teacher", "Warehouse associate",
+    "Administrative assistant", "Barista", "Cashier", "Cook", "Crew member", "Custodian", "Customer service representative", "Delivery driver", "Electrician", "Maintenance technician", "Nanny", "Receptionist", "Security guard", "Server", "Stocker", "Store manager", "Teacher", "Warehouse associate",
 ]
 # Jobs with several names. The search looks for all of them, as exact phrases.
 SAME_JOB = {
@@ -69,6 +69,13 @@ SAME_JOB = {
     "Security guard": '"security guard*" OR "unarmed security" OR "armed security" OR "retail security" OR "patrol officer*" OR "lobby security"',
     "Custodian": "custodian* OR janitor* OR housekeep*", "Nanny": "nanny OR nannies OR babysitter*",
     "Maintenance technician": '"maintenance tech*" OR "maintenance mechanic*"', "Delivery driver": '"delivery driver*" OR courier* OR "truck driver*"',
+    # Stores and restaurants rarely use the plain name. The person at the register is often a "team member" or "store associate."
+    "Cashier": 'cashier* OR "store associate*" OR "retail associate*" OR "retail sales associate*" OR "sales associate*" OR "team member*" OR "crew member*" OR "guest service*" OR "front end associate*"',
+    "Crew member": '"crew member*" OR "team member*" OR "restaurant crew" OR "food service work*" OR "food service associate*" OR "food service attendant*" OR "fast food" OR "quick service" OR "kitchen crew"',
+    "Cook": '"line cook*" OR cook OR cooks OR "prep cook*" OR "grill cook*" OR "pizza maker*" OR "kitchen staff" OR "kitchen team*"',
+    "Barista": 'barista* OR "cafe associate*" OR "cafe attendant*" OR "coffee shop"', "Server": '"food server*" OR "restaurant server*" OR waiter* OR waitress* OR "server assistant*" OR "banquet server*" OR "food runner*" OR busser*',
+    "Stocker": 'stocker* OR "stock associate*" OR "overnight stock*" OR "inventory associate*" OR merchandiser* OR "stockroom*" OR "replenishment"',
+    "Warehouse associate": '"warehouse associate*" OR "warehouse worker*" OR "warehouse team*" OR "warehouse operator*" OR "warehouse tech*" OR "material handler*" OR "order picker*" OR "picker*" OR packer* OR "forklift*" OR "fulfillment associate*" OR "package handler*"',
     "Medical biller": '"medical bill*" OR "billing special*" OR "medical cod*" OR "patient account*" OR "revenue cycle"',
 }
 SAME_AS = {

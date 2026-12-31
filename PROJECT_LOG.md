@@ -276,6 +276,7 @@
 - When a job title finds fewer than 8 jobs, the results name the kind of work it belongs to, like "Food service" for barista.
 - **More options** can hide jobs that need a bachelor's degree. Jobs that accept experience instead still show.
 - Every search has a link to the same search on USAJOBS. It opens only if you click it.
+- Searching for a cashier, crew member, cook, barista, server, stocker, or warehouse associate now also finds the other names employers use, like "team member" or "store associate."
 - Added 46 employers, for 1,118 in total: gas stations, clothing, eye care, hotels, gyms, phone stores, schools, senior care, and hospitals. Each feed was checked first, and accounts that only looked like a big brand were left out.
 - Added `test_near.py`, which checks places and distances.
 

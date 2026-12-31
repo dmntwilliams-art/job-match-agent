@@ -9,7 +9,7 @@ JOBS = {
     "security analyst jobs": ("", "security analyst"), "account manager": ("", "account manager"),
     "sales manager": ("", "sales manager"), "data engineer": ("", "data engineer"),
     "(soc OR cyber*) AND analy*": ("", "(soc OR cyber*) AND analy*"), "": ("", ""),
-    "teach": ("", "teach*"), "surg": ("", "surg*"), "electric": ("", "electric*"), "cook": ("", "Cook"), "chef": ("", "chef"),
+    "cashier": ("", "Cashier"), "cashier jobs": ("", "Cashier"), "barista": ("", "Barista"), "teach": ("", "teach*"), "surg": ("", "surg*"), "electric": ("", "electric*"), "cook": ("", "Cook"), "chef": ("", "chef"),
 }
 STATES = {
     "MD": "Maryland", "marylnd": "Maryland", "Baltimore, MD": "Maryland", "baltimore": "Maryland", "NYC": "New York",
