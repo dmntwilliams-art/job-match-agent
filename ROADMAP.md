@@ -42,7 +42,10 @@ See the [field counts](fields/README.md) for the latest test.
 - [x] Health care: surgery, nursing, patient care, therapy, and medical offices
 - [x] Certifications, shifts, and as-needed work for health jobs
 - [x] Everyday work: retail, food, warehouse, trades, customer service, office, child care, cleaning, and security
-- [ ] Search by city or distance
-- [ ] USAJOBS, for VA and other federal jobs
+- [x] Search by city or ZIP code and distance
+- [x] Suggest similar work when a job title finds little
+- [x] Hide jobs that need a degree
+- [x] A link to the same search on USAJOBS
+- [ ] Federal jobs inside the results, which needs a free USAJOBS key
 - [ ] More hospitals
 - [ ] More industries, chosen by where good public feeds exist

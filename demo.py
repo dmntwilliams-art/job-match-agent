@@ -2,12 +2,14 @@
 import html
 import os
 import re
+import urllib.parse
 
 from IPython.display import HTML, display
 
 import experience_match
 import find_jobs as feeds
 import form_help
+import near
 import personal_search
 import resume_help
 import resume_match
@@ -65,7 +67,7 @@ DRIVE_FILE = "/content/drive/MyDrive/job-match-agent/seen_jobs.json"
 # The choices in "More options," and what they mean if someone skips that box.
 DEFAULTS = {
     "skip_words": "", "level": "Any level", "job_type": "Any type", "min_pay": "", "posted": "14 days", "skills": "", "years": "",
-    "clearance": "Prefer not to say", "show": "Strong and possible", "only_new": False, "remember": False,
+    "clearance": "Prefer not to say", "show": "Strong and possible", "only_new": False, "remember": False, "no_degree": False,
 }
 STYLE = """<style>
 .jobs{border-collapse:collapse}.jobs td,.jobs th{text-align:left!important;vertical-align:top;padding:10px;max-width:420px}
@@ -146,7 +148,7 @@ def row(number, j, skills, personal):
     if personal:
         cells.append(pill(j["match"], COLORS.get(j["match"], "#5f6368")))
     cells += [
-        f"{new}{link}<br>{e(j['company'])} \u00b7 {e(j['location'])}",
+        f"{new}{link}<br>{e(j['company'])} \u00b7 {e(j['location'])}" + (f" ({round(j['miles'])} miles)" if (j.get("miles") or 0) >= 1 and j["miles"] <= 200 else ""),
         f"{wants}<details><summary>Details</summary>{more}</details>" if more else wants,
         e(j["pay"]) or "Pay not listed",
         f"<span style='white-space:nowrap'>{e(j['posted'])}</span>",
@@ -154,7 +156,7 @@ def row(number, j, skills, personal):
     return "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
 
 
-def find_jobs(field, job_title="", state="", where="", use_my_resume=False, another_job="", more_states=()):
+def find_jobs(field, job_title="", state="", where="", use_my_resume=False, another_job="", more_states=(), city="", within="25 miles"):
     """Step 1. The first box takes a field or any job title."""
     if job_title.strip():  # Pages opened before December 30, 2026 have a separate box for this.
         wanted, notes = [("", job_title.strip())], []
@@ -165,7 +167,13 @@ def find_jobs(field, job_title="", state="", where="", use_my_resume=False, anot
     states, place_notes = form_help.all_states(state, *more_states)
     for line in filter(None, (*notes, *place_notes)):
         print(line)
-    session["basics"] = dict(wanted=wanted, states=states, where=where)
+    home, reach = near.find(city), int((re.search(r"\d+", str(within)) or re.search("25", "25")).group())
+    if city.strip() and not home:
+        print(f"I didn't recognize {city.strip()!r}. Try a city and state, like Bowie, MD, or a ZIP code. Searching without it.")
+    if home:
+        print(f"Showing jobs within {reach} miles of {home[0]}, {home[1]}" + ("." if where == "In person or hybrid" else ", plus remote ones."))
+        states = [form_help.ANYWHERE]  # The city decides, so a job just over the state line still counts.
+    session["basics"] = dict(wanted=wanted, states=states, where=where, home=home, reach=reach)
     if not use_my_resume:
         session["resume"] = None  # Unchecking the box forgets it.
     elif not session["resume"]:
@@ -199,6 +207,20 @@ def table(jobs, start, skills, personal):
         "<table class='jobs'><tr>" + "".join(f"<th>{h}</th>" for h in heads) + "</tr>"
         + "".join(row(i, j, skills, personal) for i, j in enumerate(jobs, start)) + "</table>"
     )
+
+
+def federal(basics):
+    """A link to the same search on USAJOBS, the government's own job site. Nothing is sent unless they click it."""
+    word = next((title or field.split(" and ")[0] for field, title in basics["wanted"]), "")
+    word = re.sub(r"[*()\"]|\b(?:AND|OR|NOT)\b.*", " ", word).strip()
+    ask = {"k": word}
+    if basics["home"]:
+        state = next((n for n, c in personal_search.STATES.items() if c == basics["home"][1]), "District of Columbia")
+        ask |= {"l": f"{basics['home'][0]}, {state}", "r": min((5, 10, 25, 50, 75, 100, 200), key=lambda n: abs(n - basics["reach"]))}
+    elif len(basics["states"]) == 1 and basics["states"][0] in personal_search.STATES:
+        ask["l"] = basics["states"][0]
+    url = "https://www.usajobs.gov/search/results/?" + urllib.parse.urlencode({k: v for k, v in ask.items() if v})
+    return f"<p><b>Federal jobs:</b> <a href='{e(url, quote=True)}' target='_blank' rel='noopener'>See this search on USAJOBS</a>, the government's own site.</p>"
 
 
 def show_results(more=False):
@@ -247,7 +269,12 @@ def show_results(more=False):
             ):
                 if form_help.right_job(title, j["title"]):
                     found.setdefault((j["company"], j["title"]), {**j, "group": group})
-        return sorted(found.values(), key=lambda j: j["posted"], reverse=True)
+        found = list(found.values())
+        if basics["home"]:
+            for j in found:
+                j["miles"] = near.closest(j, basics["home"])
+            found = [j for j in found if (j["miles"] is not None and j["miles"] <= basics["reach"]) or ("remote" in j["location"].lower() and basics["where"] != "In person or hybrid")]
+        return sorted(found, key=lambda j: j["posted"], reverse=True)
 
     def left(within):
         return [j for j in look(within) if (j["company"], j["title"]) not in session["done"]]
@@ -285,10 +312,12 @@ def show_results(more=False):
         if "Full time" in kinds:  # Most full-time jobs don't say so.
             kinds.append("")
         jobs = [j for j in jobs if j["kind"] in kinds]
+    if options["no_degree"]:  # Jobs that take experience instead still show.
+        jobs = [j for j in jobs if "Bachelor's" not in j["asks"]]
     if asked_pay:
         jobs = [j for j in jobs if j["top_pay"] is None or j["top_pay"] >= asked_pay]
     if read and not jobs:
-        print(f"\nI read {read} jobs, but none fit your level, job type, or pay. Loosen one of those in More options, or press play on See more jobs.")
+        print(f"\nI read {read} jobs, but none fit your level, job type, pay, or degree choice. Loosen one of those in More options, or press play on See more jobs.")
         return
     weaker = []
     if personal and options["show"] != "Everything":
@@ -305,14 +334,19 @@ def show_results(more=False):
     names = [title or field for field, title in basics["wanted"]]
     places = [s for s in basics["states"] if s != form_help.ANYWHERE]
     name = e(" + ".join(names) + (f" in {', '.join(places)}" if places else ""))
+    kin = [k for k in dict.fromkeys(near.similar(title) for _, title in basics["wanted"] if title) if k] if total < 8 and not more else []
+    fed = federal(basics)
     if not total:
+        if kin:
+            print(f"\nSimilar work: type {' or '.join(kin)} in the first box to see more.")
         print(f"\nNo matches this time. I checked {len(everything):,} open jobs. Try one of these:")
         print("- Use a shorter job title, or pick a field from the list.")
-        print("- Set State to Anywhere in the U.S.")
+        print("- Look farther away." if basics["home"] else "- Set State to Anywhere in the U.S.")
         older = len(look(60)) if days < 60 else 0
         found_older = f" That finds {older} from the last 60 days." if older else ""
         if days < 90:
             print(f"- Open More options and look further back than {days} days.{found_older}")
+        display(HTML(fed))
         print(f"\nLooking for something that should be here? Tell me: {FEEDBACK}")
         return
     if not jobs and not weaker:
@@ -332,6 +366,8 @@ def show_results(more=False):
         older = len(look(60)) - total
         if older > 0:
             notes.append(f"{older} more were posted in the last 60 days. Press play on See more jobs to see them.")
+    if kin:
+        notes.append(f"Not many, so try similar work: type {' or '.join(kin)} in the first box.")
     if days > 14:
         notes.append("Some posts are older, so check that the job is still open.")
     if personal:
@@ -357,7 +393,7 @@ def show_results(more=False):
         STYLE + f"<h3>{name}: {heading}</h3>{key}<p>{e(' '.join(notes))}</p>"
         + (table(jobs, start, skills, personal) if jobs else "") + lower
         + "<p><b>Want more jobs?</b> Press play on <b>See more jobs</b>, right below this list.</p>"
-        "<p><b>Next:</b> click a job title to read it. If you like one, remember its number and go to Step 2.</p>"
+        + fed + "<p><b>Next:</b> click a job title to read it. If you like one, remember its number and go to Step 2.</p>"
         f"<p><b>How did it do?</b> <a href='{FEEDBACK}' target='_blank' rel='noopener'>Tell me what to fix</a>. It takes 2 minutes.</p>"
         "<p><small>This compares keywords, so it can miss things. Always read the posting yourself.</small></p>"
     ))

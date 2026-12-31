@@ -187,7 +187,7 @@ def states(typed):
     real = [plain(p) in codes or "closest match" in r[1] for p, r in zip(parts, read)]
     if sum(real) == 1:
         one, note = state(next(p for p, ok in zip(parts, real) if ok))
-        return [one], note or f"Showing all of {one}. It can't search by city yet."
+        return [one], note or f"Showing all of {one}. To search near a city, use the City or ZIP box."
     picked = [r[0] for r in read if r[0] != ANYWHERE]
     unknown = [p.strip() for p, r in zip(parts, read) if r[0] == ANYWHERE]
     note = f"I didn't recognize {', '.join(unknown)}, so it was left out." if unknown and picked else ""
@@ -255,10 +255,10 @@ def state(typed):
     last = plain(typed.split(",")[-1]) if "," in typed else words
     found = names.get(words) or codes.get(words) or names.get(last) or codes.get(last)
     if found:
-        return found, "" if words in names or words in codes else f"Showing all of {found}. It can't search by city yet."
+        return found, "" if words in names or words in codes else f"Showing all of {found}. To search near a city, use the City or ZIP box."
     for name, cities in personal_search.CITIES.items():
         if re.fullmatch(cities, words, re.I):
-            return name, f"Showing all of {name}. It can't search by city yet."
+            return name, f"Showing all of {name}. To search near a city, use the City or ZIP box."
     guess = closest(words, names)
     if guess:
         return names[guess], f'Showing {names[guess]}, the closest match to "{typed.strip()}".'

@@ -269,3 +269,14 @@
 - A posting that wants someone "currently enrolled" now counts being in school as a match. Before, it counted as a missing degree.
 - It compares majors and GPA when the posting names them.
 - "DaVinci Resolve," a video editor, is no longer read as robotic surgery.
+
+## 2026-12-31: Distance, similar work, and federal jobs
+
+- Search near a city or ZIP code, from 10 to 100 miles. Jobs just over a state line count, and each result shows how far it is. The lookup uses two files in `places/`, so where someone lives is never sent anywhere.
+- When a job title finds fewer than 8 jobs, the results name the kind of work it belongs to, like "Food service" for barista.
+- **More options** can hide jobs that need a bachelor's degree. Jobs that accept experience instead still show.
+- Every search has a link to the same search on USAJOBS. It opens only if you click it.
+- Added 46 employers, for 1,118 in total: gas stations, clothing, eye care, hotels, gyms, phone stores, schools, senior care, and hospitals. Each feed was checked first, and accounts that only looked like a big brand were left out.
+- Added `test_near.py`, which checks places and distances.
+
+City data: [US-Cities-Database](https://github.com/kelvins/US-Cities-Database) by kelvins (MIT). ZIP code data: [free_zipcode_data](https://github.com/midwire/free_zipcode_data) by midwire, from [GeoNames](https://www.geonames.org) (CC BY 4.0).

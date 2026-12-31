@@ -11,14 +11,16 @@ Job searching means checking dozens of career pages and reading old posts that d
 **New to this? It takes three clicks:**
 
 1. Click the button above and sign in with a free Google account.
-2. In **Step 1**, check **Use_my_resume** at the top if you want to see how well each job fits you. Then start typing a job, like "accounting" or "help desk," or pick one from the list. You can add more than one job and more than one state.
+2. In **Step 1**, check **Use_my_resume** at the top if you want to see how well each job fits you. Then start typing a job, like "accounting" or "help desk," or pick one from the list. You can add more than one job and more than one state, or search near a city or ZIP code.
 3. Press the play button (the circle with a triangle). Your jobs show up in a minute or two.
 
 Found one you like? **Step 2** sums up the job, then grades your resume against it from A to D. You see what they ask for next to the line on your resume that answers it, what's missing, and which lines to move up. It uses only what's already there and never makes up experience.
 
-Want more control? **More options** covers entry-level jobs, part-time or contract work, lowest pay, skills, years, clearance, posting age, and showing only new jobs. Job titles also take [searches like `(soc OR cyber*) AND analy*`](docs/search-tips.md).
+Want more control? **More options** covers jobs with no degree, entry-level jobs, part-time or contract work, lowest pay, skills, years, clearance, posting age, and showing only new jobs. Job titles also take [searches like `(soc OR cyber*) AND analy*`](docs/search-tips.md).
 
 **Your information isn't collected.** There's no server, account, or database behind this, so your details never come to me or to employers. [How that works, and what I can't control](docs/privacy.md).
+
+**Looking for federal work?** Every search also gives you a link to the same search on [USAJOBS](https://www.usajobs.gov), the government's own job site.
 
 **Not sure about the link?** [Check it yourself](docs/verify.md) with VirusTotal, urlscan.io, or Google Safe Browsing, and see exactly what the code does.
 
