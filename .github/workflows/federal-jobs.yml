@@ -1,0 +1,38 @@
+name: Federal jobs
+
+# Once a day, saves the public postings from USAJOBS to the federal-jobs branch.
+# The key and email live in this repository's secrets. They are never printed or saved.
+on:
+  schedule:
+    - cron: "37 9 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [federal.py, .github/workflows/federal-jobs.yml]
+
+permissions:
+  contents: write
+
+concurrency: federal-jobs
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read USAJOBS
+        env:
+          USAJOBS_KEY: ${{ secrets.USAJOBS_KEY }}
+          USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
+        run: |
+          if [ -z "$USAJOBS_KEY" ] || [ -z "$USAJOBS_EMAIL" ]; then echo "The two USAJOBS secrets aren't saved yet."; exit 1; fi
+          mkdir out && python3 federal.py out/federal.json.gz
+      - name: Save the list
+        run: |
+          cd out
+          echo "Public postings from USAJOBS, replaced once a day. Not affiliated with or endorsed by OPM. Check the official announcement and apply there." > README.md
+          git init -q -b federal-jobs
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Federal jobs, $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" federal-jobs

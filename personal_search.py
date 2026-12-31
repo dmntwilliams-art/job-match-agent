@@ -9,6 +9,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
+import federal
 import find_jobs
 import word_search
 
@@ -102,6 +103,7 @@ def read_all(companies=COMPANY_LISTS):
     if skipped:
         shown = ", ".join(skipped[:3]) + (f" and {len(skipped) - 3} more" if len(skipped) > 3 else "")
         print(f"Couldn't reach {shown} this time. Everyone else was checked.")
+    jobs += federal.load()
     _cache.update(jobs=jobs, read_at=time.time())
     return jobs
 

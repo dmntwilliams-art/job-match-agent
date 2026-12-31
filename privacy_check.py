@@ -20,7 +20,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ALLOWED = {
     "boards-api.greenhouse.io", "api.lever.co", "api.ashbyhq.com", "www.workable.com",
-    "apply.workable.com", "api.smartrecruiters.com",
+    "apply.workable.com", "api.smartrecruiters.com", "raw.githubusercontent.com",  # The last one holds the saved federal jobs.
 }
 MARKERS = ["Zebulon Quixworth", "zq.private@example.com", "555-0142", "Quixworth Labs", "zzskillzz", "37"]
 RESUME = (
