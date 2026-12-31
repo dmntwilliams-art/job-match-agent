@@ -7,7 +7,12 @@
     "\\b(cook|chef|bartender|barista|dishwasher|busser|baker|butcher|line cook)\\b",
     "\\b(food|dining|banquet|catering|restaurant|kitchen)\\b.*(server|service|prep|runner|manager|lead|associate|attendant|worker|assistant|aide|staff|coordinator|supervisor|host|captain)",
     "\\bcrew member\\b",
-    "\\bserver\\b.*(restaurant|dining|banquet)"
+    "\\bserver\\b.*(restaurant|dining|banquet)",
+    "\\bpizza maker\\b|\\bmaker ?/? ?csr\\b|\\bshift runner",
+    "\\b(prep|grill|fry) (cook|team|associate)\\b",
+    "\\brestaurant (team|general)\\b",
+    "\\bsandwich artist\\b",
+    "\\b(wendy|popeye|bojangle|subway|arby|dunkin|taco bell|kfc|burger king|mcdonald|pizza hut|cinnabon|auntie anne|jamba)\\w*\\W{0,2}s? (team member|crew|shift|cook|cashier)"
   ],
   "title_exclude": [
     "\\bintern(ship)?\\b",

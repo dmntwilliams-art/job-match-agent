@@ -48,6 +48,8 @@ OTHER_NAMES = {
     "Solutions and sales engineering": "solutions engineering, sales engineering, solutions architect, implementation",
     "Hospitality and events": "hospitality, hotel, hotels, events, travel, fitness",
     "Babysitting and pet care": "babysitting, babysitter, nanny jobs, dog walking, dog walker, pet sitting, pet care, pets, animals",
+    "Government and public service": "government, public service, public safety, police, federal, city jobs, county jobs, state jobs, law enforcement, military base",
+    "Management and leadership": "management, manager, leadership, supervisor, director, executive",
     "Internships": "intern, internship, interns, apprenticeship, new grad",
 }
 # Suggested in the list, next to the fields.
@@ -244,6 +246,8 @@ def hint(field):
         "Hospitality and events": "event coordinator",
         "Internships": "marketing intern",
         "Babysitting and pet care": "nanny",
+        "Government and public service": "police officer",
+        "Management and leadership": "general manager",
     }.get(field, "senior engineer")
 
 

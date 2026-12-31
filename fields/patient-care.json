@@ -22,7 +22,9 @@
     "respiratory therapist",
     "dental (assistant|hygienist)",
     "hygienist",
-    "\\b(x-?ray|radiolog\\w*|mri|ct|ultrasound|echo\\w*|sonograph\\w*|ekg|imaging) tech"
+    "\\b(x-?ray|radiolog\\w*|mri|ct|ultrasound|echo\\w*|sonograph\\w*|ekg|imaging) tech",
+    "\\bhealth technician\\b",
+    "\\bpersonal care (aide|assistant|worker)\\b"
   ],
   "title_exclude": [
     "veterin",

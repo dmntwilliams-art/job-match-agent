@@ -6,7 +6,11 @@
   "title_include": [
     "\\b(warehouse|forklift|material handler|picker|packer|order selector|courier|cdl|truck driver)\\b",
     "\\bdriver\\b",
-    "\\b(shipping|receiving|fulfillment|dock|logistics|inventory)\\b.*(associate|clerk|specialist|coordinator|lead|worker|technician|supervisor|handler)"
+    "\\b(shipping|receiving|fulfillment|dock|logistics|inventory)\\b.*(associate|clerk|specialist|coordinator|lead|worker|technician|supervisor|handler)",
+    "\\bdelivery expert\\b",
+    "\\bmaterials handler\\b",
+    "\\b(motor )?vehicle operator\\b",
+    "\\bsupply technician\\b"
   ],
   "title_exclude": [
     "\\bintern(ship)?\\b",

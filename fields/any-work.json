@@ -1,0 +1,16 @@
+{
+  "field": "Other work",
+  "skill_set": "it",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    ""
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "^\\W*(test|copy of|do not apply)\\b"
+  ]
+}

@@ -126,6 +126,8 @@ If a site's rules are unknown, the job goes to READY, never AUTO. No site has be
 | Hospitality and events | 162 |
 | Cleaning and security | 95 |
 | Babysitting and pet care | 23 |
+| Government and public service | New |
+| Management and leadership | New |
 
 **Just starting out**
 

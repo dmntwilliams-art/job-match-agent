@@ -1,0 +1,30 @@
+{
+  "field": "Management and leadership",
+  "skill_set": "business",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(assistant |associate |deputy |senior |sr\\.? |area |district |regional |division |branch |site |plant |shift |night |duty |operations )*(general )?manager\\b(?=\\s*(?:$|[-(,|/\\u2013#\\d]))",
+    "\\b(general|assistant|area|district|regional|branch|site|plant|operations|department|center|facility) manager\\b",
+    "\\b(assistant |associate |deputy |senior |sr\\.? |executive |managing |regional |national )*director\\b",
+    "\\bhead of\\b",
+    "\\b(vice president|svp|evp|avp|vp)\\b",
+    "\\bchief (\\w+ ){1,3}officer\\b|\\bchief of staff\\b|\\bc[efotmi]o\\b",
+    "\\b(team|shift) (leader|lead)\\b",
+    "\\bmanager in training\\b|\\bmanagement trainee\\b",
+    "\\bassistant principal\\b|\\bprincipal\\b(?=\\s*(?:$|[-(,|/]))"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "\\bintern(ship)?\\b",
+    "\\bart director\\b",
+    "\\bto the (ceo|director|vice president)\\b",
+    "\\bassistant to\\b",
+    "\\bfuneral director\\b",
+    "\\b(case|care|product|project|program|account|community|commodity|success|marketing|social media|partner|partnerships?|pay|category|brand|wealth|relationship|customer|portfolio|content|property|payroll|contracts?|event|engagement|campaign|people|talent|benefits|compliance|risk|data|commercial|solutions?|growth|sales) manager\\b",
+    "\\bprincipal,"
+  ]
+}

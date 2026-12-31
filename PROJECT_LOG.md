@@ -290,3 +290,8 @@ City data: [US-Cities-Database](https://github.com/kelvins/US-Cities-Database) b
 - Bases use the location USAJOBS gives, so distance works for places that aren't cities.
 - **More options** can sort by best match, newest, closest, highest pay, or closing soon.
 - Added `test_federal.py`.
+
+## 2026-12-31: Government and leadership jobs
+
+- Added two fields: government and public service, and management and leadership. That makes 44.
+- A check of 60,819 recent U.S. postings showed that about one in four matched no field. Store, restaurant, driving, and patient care titles now catch more, like "sales advisor," "pizza maker," and "delivery expert."

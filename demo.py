@@ -58,6 +58,8 @@ FIELDS = {
     "Hospitality and events": "hospitality-events",
     "Internships": "internships",
     "Babysitting and pet care": "babysitting-pets",
+    "Government and public service": "government",
+    "Management and leadership": "management",
 }
 MOST = 150  # Reading more postings than this at once takes too long.
 LOOK_BACK = (30, 60, 90)  # Where "See more jobs" looks once a search runs out.

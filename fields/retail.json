@@ -11,7 +11,12 @@
     "\\bbudtender\\b",
     "\\bsales associate\\b",
     "\\b(visual|store|shift|floor|department) (lead|supervisor|merchandiser)\\b",
-    "\\bmerchandis(er|ing) (associate|specialist|manager|coordinator)\\b"
+    "\\bmerchandis(er|ing) (associate|specialist|manager|coordinator)\\b",
+    "\\bsales (advisor|ambassador|consultant|lead|keyholder)\\b",
+    "\\b(floor|store|shift|team|department) (leader|manager)\\b",
+    "\\b(part|full).?time sales\\b|\\bcasual sales\\b|\\bseasonal sales\\b",
+    "\\b(grocery|produce|deli|bakery|front end) (clerk|associate|manager|team)\\b",
+    "\\bfuel attendant\\b|\\bstore worker\\b|\\btravel (center|store)\\b"
   ],
   "title_exclude": [
     "\\bintern(ship)?\\b",

@@ -45,6 +45,10 @@ Pick the file that matches the job you want. Each one has the job titles to look
 | Surgery and operating room | [surgical.json](surgical.json) | 25 |
 | Architecture | [architecture.json](architecture.json) | 23 |
 | Babysitting and pet care | [babysitting-pets.json](babysitting-pets.json) | 23 |
+| Government and public service | [government.json](government.json) | New |
+| Management and leadership | [management.json](management.json) | New |
+
+`any-work.json` has no title rules. It keeps every U.S. job, for counting what the fields above miss.
 | Penetration testing | [penetration-testing.json](penetration-testing.json) | 12 |
 
 Counts are U.S. or remote jobs posted in the last 14 days, from 1,000 employers. Some jobs match more than one field. A job posted in several cities counts once.

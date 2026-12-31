@@ -1,0 +1,33 @@
+{
+  "field": "Government and public service",
+  "skill_set": "business",
+  "max_age_days": 14,
+  "locations": "locations.us.json",
+  "title_include": [
+    "\\b(police|corrections?|correctional|customs|border patrol|deportation|detention|parole|probation|sheriff|deputy sheriff|transportation security|park|conservation|code enforcement) (officer|agent|guard|specialist|deputy|ranger|supervisor|dispatcher)\\b",
+    "\\b(firefighter|fire (fighter|captain|chief|protection|inspector)|911|dispatcher|emergency management|criminal investigator|special agent)\\b",
+    "\\b(program|management|budget|policy|legislative|intelligence|public affairs|government affairs|grants?|benefits?|claims|veterans?) (analyst|assistant|specialist|officer|examiner|representative)\\b",
+    "\\b(city|county|town|municipal|public works|public health|public safety|urban|transportation|community) (planner|clerk|manager|inspector|advisor|specialist|worker|officer|analyst|educator)\\b",
+    "\\b(deputy )?commissioner\\b|\\bbureau of\\b|\\boffice of the (mayor|commissioner)\\b",
+    "\\b\\(?title (32|5|10)\\)?\\b",
+    "\\bcontract (specialist|officer|administrator)\\b",
+    "\\b(postal|mail) (carrier|clerk)\\b|\\bcity carrier\\b",
+    "\\b(eligibility|caseworker|social insurance|passport|visa|immigration|asylum) ?(specialist|officer|worker|services officer)?\\b",
+    "\\boffice automation\\b",
+    "\\bpeace officer\\b|\\badministrative law judge\\b|\\bcongressional\\b"
+  ],
+  "title_exclude": [
+    "evergreen",
+    "future opportunit",
+    "talent (network|pool|community)",
+    "resume drop",
+    "\\bintern(ship)?\\b",
+    "\\bsales\\b",
+    "\\bsoftware\\b",
+    "\\baccount (executive|manager)\\b",
+    "\\bhealth insurance sales\\b",
+    "\\bmarketing\\b",
+    "\\bcommunity manager\\b",
+    "\\bsenior benefits\\b"
+  ]
+}
