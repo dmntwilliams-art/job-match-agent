@@ -295,3 +295,7 @@ City data: [US-Cities-Database](https://github.com/kelvins/US-Cities-Database) b
 
 - Added two fields: government and public service, and management and leadership. That makes 44.
 - A check of 60,819 recent U.S. postings showed that about one in four matched no field. Store, restaurant, driving, and patient care titles now catch more, like "sales advisor," "pizza maker," and "delivery expert."
+
+## 2026-12-31: 1,135 employers
+
+- The weekday run added 13 employers, and 4 more were added later in the day: Blank Street, SIXT, Western Digital, and Window Nation. The list went from 1,118 to 1,135.
