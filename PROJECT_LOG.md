@@ -303,3 +303,4 @@ City data: [US-Cities-Database](https://github.com/kelvins/US-Cities-Database) b
 ## 2026-12-31: 1,354 employers
 
 - Added 219 local and regional employers from every state and DC, in trades, factories, health care, home care, schools, engineering, insurance, and more. Each feed was read first and had a job posted in the last 30 days.
+- Added 11 more the same night: 9 health clinic groups and 2 casino resorts. That makes 1,365.
