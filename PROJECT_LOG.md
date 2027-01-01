@@ -299,3 +299,7 @@ City data: [US-Cities-Database](https://github.com/kelvins/US-Cities-Database) b
 ## 2026-12-31: 1,135 employers
 
 - The weekday run added 13 employers, and 4 more were added later in the day: Blank Street, SIXT, Western Digital, and Window Nation. The list went from 1,118 to 1,135.
+
+## 2026-12-31: 1,354 employers
+
+- Added 219 local and regional employers from every state and DC, in trades, factories, health care, home care, schools, engineering, insurance, and more. Each feed was read first and had a job posted in the last 30 days.
