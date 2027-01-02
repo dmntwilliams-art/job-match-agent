@@ -42,7 +42,7 @@ These are keyword checks, not a prediction. If you've done something a posting a
 
 ## Good to know
 
-- It checks 1,000 employers in technology, business, and health care. [Other places to look](job-boards.md).
+- It checks more than 1,300 employers in technology, business, and health care. [Other places to look](job-boards.md).
 - Pay comes from the job feed or the posting itself. If it depends on location or level, you'll see the full range. Some employers don't list it.
 - **Lowest_pay_I_want** compares with the top of the range, and keeps jobs that don't list pay.
 - **Entry level** means the posting asks for 2 years or less, or the title says it's a starter job.
